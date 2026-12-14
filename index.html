@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>조선 후기 역사 온라인 학습관 — 아관파천 (俄館播遷)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap');
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #f4f1ea;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif-kr {
+      font-family: 'Noto Serif KR', serif;
+    }
+
+    /* ── 핵심 단어 가리기(마스킹) ── */
+    .hl > strong {
+      transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    body.mask-on .hl > strong {
+      color: transparent !important;
+      background-color: #d6d3d1;
+      box-shadow: inset 0 0 0 1px #b8b2ab;
+      border-radius: 5px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    body.mask-on .hl > strong:hover {
+      background-color: #c7c2bd;
+    }
+    body.mask-on .hl.peek > strong {
+      color: inherit !important;
+      background-color: rgba(245, 158, 11, .12);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, .45);
+      text-decoration: underline;
+      text-decoration-color: #f59e0b;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    /* ── 미응답 문항 강조 ── */
+    .q-missing {
+      border: 2px solid #e11d48 !important;
+      box-shadow: 0 0 0 4px rgba(225, 29, 72, .12);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+        background: white;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+
+  <!-- 상단 헤더 -->
+  <header class="bg-[#1b2a4a] text-white sticky top-0 z-30 shadow-md no-print">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-amber-500/20 border border-amber-300/40 text-amber-300 flex items-center justify-center text-lg sm:text-2xl font-serif-kr font-black">
+          史
+        </div>
+        <div class="min-w-0">
+          <span class="hidden sm:block text-[11px] font-bold tracking-widest text-amber-300 uppercase">조선 후기 근현대사 · 온라인 학습</span>
+          <h1 class="font-serif-kr font-black text-[15px] sm:text-xl text-white leading-tight truncate">
+            아관파천 (俄館播遷, 1896~1897)
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="page-indicator" class="bg-white/10 text-amber-200 text-[11px] sm:text-xs font-extrabold px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg border border-white/15 whitespace-nowrap">
+          1 / 5 페이지
+        </span>
+      </div>
+    </div>
+
+    <!-- 유닛 전환 바 (1유닛 = 약 1주 학습) -->
+    <nav class="bg-[#0d1729] border-t border-white/10">
+      <div class="max-w-4xl mx-auto px-2 sm:px-4 py-1.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="goToUnit(1)" id="unit-tab-1"
+          class="unit-tab whitespace-nowrap px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-[#1b2a4a] shadow-sm transition">
+          Unit 1 · 아관파천 <span class="opacity-70 font-bold">(1주차)</span>
+        </button>
+        <button onclick="goToUnit(2)" id="unit-tab-2"
+          class="unit-tab whitespace-nowrap px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 border border-white/10 hover:text-white transition">
+          Unit 2 · 을사늑약 <span class="opacity-70">(2주차 예정)</span>
+        </button>
+        <span class="ml-auto hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-bold text-slate-400 pl-2">
+          🗓️ 유닛당 약 1주 학습 과정 · 총 2유닛
+        </span>
+      </div>
+      <div class="sm:hidden max-w-4xl mx-auto px-3 pb-1.5 text-[10px] font-bold text-slate-400">
+        🗓️ 유닛당 약 1주 학습 과정 · 총 2유닛
+      </div>
+    </nav>
+
+    <!-- 5개 페이지 내비게이션 탭 -->
+    <nav id="page-nav" class="bg-[#142038] border-t border-white/10">
+      <div class="max-w-4xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar gap-1">
+        <button onclick="goToPage(1)" id="nav-1" class="nav-btn whitespace-nowrap px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-extrabold border-b-2 border-amber-400 text-amber-300 transition">
+          1P · 전개와 결말
+        </button>
+        <button onclick="goToPage(2)" id="nav-2" class="nav-btn whitespace-nowrap px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          2P · 배경과 시작 원인
+        </button>
+        <button onclick="goToPage(3)" id="nav-3" class="nav-btn whitespace-nowrap px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          3P · 핵심 인물 탐구
+        </button>
+        <button onclick="goToPage(4)" id="nav-4" class="nav-btn whitespace-nowrap px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          4P · 한능검 기출 10제
+        </button>
+        <button onclick="goToPage(5)" id="nav-5" class="nav-btn whitespace-nowrap px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          5P · 찬반토론 광장
+        </button>
+      </div>
+    </nav>
+
+    <!-- 핵심 단어 가리기 바 (1·2·3페이지에서만 표시) -->
+    <div id="mask-bar" class="bg-amber-50 border-y border-amber-200">
+      <div class="max-w-4xl mx-auto px-3 sm:px-4 py-1.5 flex items-center gap-2">
+        <button onclick="toggleMask()" id="mask-toggle-btn"
+          class="whitespace-nowrap px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-[#1b2a4a] shadow-sm transition">
+          🙈 핵심 단어 가리기
+        </button>
+        <p id="mask-hint" class="hidden sm:block text-xs font-bold text-amber-900 leading-snug">
+          가리기를 켜면 굵은 핵심 단어가 가려져요. 눌러서 하나씩 확인할 수 있어요.
+        </p>
+        <span id="mask-count" class="sm:hidden ml-auto text-[10px] font-bold text-amber-900 whitespace-nowrap">43개</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 컨테이너 -->
+  <main class="max-w-4xl mx-auto px-4 pt-6">
+    <div id="unit-1-wrap" class="space-y-6">
+
+    <!-- ==================== PAGE 1: 아관파천의 전개 과정과 결말 ==================== -->
+    <section id="page-1" class="page-section space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-indigo-50 text-indigo-800 text-xs font-extrabold rounded-full border border-indigo-200">
+            PAGE 01 · 사건의 흐름과 결말
+          </span>
+          <span class="text-xs font-bold text-stone-400">1896년 2월 11일 ~ 1897년 2월 20일 (약 1년)</span>
+        </div>
+
+        <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900 mb-3">
+          아관파천의 전개 과정과 어떻게 끝났을까?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed bg-stone-50 p-4 rounded-xl border border-stone-200">
+          <span class="hl"><strong>아관파천(俄館播遷)</strong></span>이란 조선의 제26대 왕 <span class="hl"><strong>고종</strong></span>과 왕세자(훗날 순종)가 일본의 위협을 피해 경복궁을 탈출하여, <span class="hl"><strong>정동에 있던 러시아 공사관(아관)으로 거처를 옮겨(파천) 약 1년간 머물며 나라를 다스린 사건</strong></span>을 말합니다.
+        </p>
+
+        <!-- 단계별 전개 타임라인 -->
+        <div class="mt-7 space-y-5">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2">
+            <span>📜</span> 시간순 전개 과정
+          </h3>
+
+          <div class="relative pl-6 border-l-2 border-indigo-300 space-y-6">
+            <!-- Step 1 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-indigo-600 border-4 border-white shadow"></span>
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <span class="text-xs font-extrabold text-indigo-700">1단계 · 1896년 2월 11일 새벽</span>
+                <h4 class="font-extrabold text-slate-900 text-base mt-1">궁녀 가마를 타고 경복궁을 탈출하다</h4>
+                <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                  친러시아 성향의 이범진·이완용 등이 러시아 공사 베베르와 비밀리에 계획을 세웠습니다. 고종과 왕세자는 궁녀들이 타는 가마(교자)에 숨어 경복궁 영추문을 빠져나온 뒤, 정동에 위치한 <span class="hl"><strong>러시아 공사관</strong></span>으로 무사히 이동했습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-indigo-600 border-4 border-white shadow"></span>
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <span class="text-xs font-extrabold text-indigo-700">2단계 · 1896년 2월 11일 직후</span>
+                <h4 class="font-extrabold text-slate-900 text-base mt-1">친일 내각 붕괴와 단발령 철회</h4>
+                <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                  러시아 공사관에 도착한 고종은 곧바로 <span class="hl"><strong>친일 내각(김홍집 내각)을 무너뜨리고 역적으로 규정</strong></span>했습니다. 이 과정에서 총리대신 김홍집과 어윤중 등이 피살되었으며, 백성들의 반발을 샀던 <span class="hl"><strong>단발령을 공식 철회</strong></span>하고 친러·친미 성향의 새 내각을 구성했습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-amber-500 border-4 border-white shadow"></span>
+              <div class="bg-amber-50/50 rounded-xl p-4 border border-amber-200">
+                <span class="text-xs font-extrabold text-amber-800">3단계 · 1896년 2월 ~ 1897년 2월 (약 1년간)</span>
+                <h4 class="font-extrabold text-slate-900 text-base mt-1">러시아의 영향력 확대와 열강의 이권 침탈 심화</h4>
+                <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                  고종이 외국 공사관에 머무르면서 조선의 자주권은 크게 흔들렸습니다. 러시아는 보호를 대가로 <span class="hl"><strong>두만강·압록강 유역의 삼림 채벌권과 광산 채굴권</strong></span>을 차지했고, 미국·영국·프랑스·독일 등 다른 열강들도 <span class="hl"><strong>최혜국 대우</strong></span>를 내세워 철도 부설권·금광 채굴권 등 조선의 핵심 경제 이권을 경쟁적으로 빼앗아 갔습니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 어떻게 끝났는가 (결말) -->
+        <div class="mt-8 bg-[#1b2a4a] text-white rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 bg-amber-400 text-slate-900 text-xs font-black rounded-md">결말과 이후 변화</span>
+            <h3 class="font-serif-kr text-xl font-bold">아관파천은 어떻게 끝났을까?</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+              <h4 class="font-extrabold text-amber-300 mb-1.5">1. 백성과 지식인의 환궁 요구</h4>
+              <p class="text-slate-200 leading-relaxed">
+                국왕이 남의 나라 공사관에 1년 가까이 머무르며 나라의 이권이 넘어가자, <span class="hl"><strong>독립협회</strong></span>와 유생, 백성들이 <em>“국왕이 하루빨리 궁궐로 돌아와 자주독립을 지켜야 한다”</em>며 대대적인 <span class="hl"><strong>환궁(궁궐로 돌아옴) 요구 운동</strong></span>을 벌였습니다.
+              </p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+              <h4 class="font-extrabold text-amber-300 mb-1.5">2. 경운궁(덕수궁) 환궁과 대한제국 선포</h4>
+              <p class="text-slate-200 leading-relaxed">
+                국내외 여론이 높아지자 고종은 마침내 <span class="hl"><strong>1897년 2월 20일</strong></span>, 경복궁이 아닌 외국 공사관들과 가까워 비상시 보호받기 쉬운 <span class="hl"><strong>경운궁(현 덕수궁)으로 환궁</strong></span>하며 아관파천을 끝냈습니다. 이후 같은 해 10월 연호를 ‘광무’로 고치고 <span class="hl"><strong>대한제국</strong></span>을 선포했습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 📖 1페이지 어려운 낱말 풀이 -->
+        <div class="mt-8 pt-6 border-t-2 border-dashed border-stone-300">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2 mb-1">
+            <span>📖</span> 어려운 낱말 풀이
+          </h3>
+          <p class="text-xs text-slate-500 mb-4">이 페이지에 나오는 어려운 낱말을 초등학생 눈높이로 풀어 봤어요.</p>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">아관파천 (俄館播遷)</dt>
+              <dd class="text-slate-700 leading-relaxed">‘아관’은 러시아 공사관, ‘파천’은 임금이 궁궐을 떠남이라는 뜻이에요. 고종이 1896년 2월부터 1897년 2월까지 러시아 공사관으로 거처를 옮겨 나라를 다스린 일입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">공사관</dt>
+              <dd class="text-slate-700 leading-relaxed">다른 나라에 파견된 외교관(공사)이 일하는 건물이에요. 그 안은 그 나라의 영토처럼 여겨져 함부로 들어갈 수 없습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">친일 내각</dt>
+              <dd class="text-slate-700 leading-relaxed">일본에 협조하는 사람들로 꾸린 정부(내각)예요. 당시 김홍집이 이끄는 내각이 일본의 힘을 빌려 권력을 잡고 있었습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">단발령</dt>
+              <dd class="text-slate-700 leading-relaxed">남자들의 상투를 자르고 짧은 머리로 하라는 명령이에요. “머리를 자르는 것은 몸을 자르는 것”이라며 백성들이 크게 반발했어요.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">삼림 채벌권</dt>
+              <dd class="text-slate-700 leading-relaxed">숲의 나무를 베어 낼 수 있는 권리예요. 러시아는 보호를 대가로 두만강·압록강 유역 숲의 나무를 베어 갈 권리를 차지했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">최혜국 대우</dt>
+              <dd class="text-slate-700 leading-relaxed">어느 한 나라에 주는 가장 좋은 혜택을 다른 나라에도 똑같이 주겠다는 약속이에요. 열강은 이 조항을 내세워 이권을 함께 요구했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">철도 부설권</dt>
+              <dd class="text-slate-700 leading-relaxed">철도를 새로 놓을 수 있는 권리예요. ‘부설’은 길·다리·철도 같은 것을 새로 놓는다는 뜻입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">자주권</dt>
+              <dd class="text-slate-700 leading-relaxed">다른 나라의 간섭을 받지 않고 나라 일을 스스로 결정할 수 있는 권리, 곧 주권이에요.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">환궁</dt>
+              <dd class="text-slate-700 leading-relaxed">임금이 궁궐 밖에 있다가 다시 궁궐로 돌아오는 것이에요. 고종이 러시아 공사관에서 경운궁으로 돌아온 일이 대표적입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">연호</dt>
+              <dd class="text-slate-700 leading-relaxed">임금이 나라를 다스리는 동안 해를 세는 이름이에요. 고종은 ‘건양’을 ‘광무’로 바꾸고 대한제국을 세웠습니다.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: 보충 — 왜, 어떻게 시작되었는가 ==================== -->
+    <section id="page-2" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-rose-50 text-rose-800 text-xs font-extrabold rounded-full border border-rose-200">
+            PAGE 02 · 배경 심화 학습
+          </span>
+          <span class="text-xs font-bold text-stone-400">1페이지 보충 · 원인부터 탈출 실행까지</span>
+        </div>
+
+        <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900 mb-3">
+          아관파천은 왜, 그리고 어떻게 시작되었을까?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          한 나라의 임금이 한밤중에 몰래 자기 궁궐을 빠져나와 외국 공사관으로 피신한 전례 없는 사건 뒤에는, <span class="hl"><strong>일본의 잔혹한 내정 간섭</strong></span>과 <span class="hl"><strong>고종의 극심한 신변 위협</strong></span>이 자리 잡고 있었습니다.
+        </p>
+
+        <!-- Part A: 왜 시작되었는가 (4대 원인) -->
+        <div class="mt-7 space-y-4">
+          <h3 class="text-lg font-extrabold text-rose-900 flex items-center gap-2">
+            <span>🔥</span> 왜 시작되었을까? (4가지 결정적 원인)
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-rose-50/40 rounded-xl p-5 border border-rose-200">
+              <div class="text-xs font-black text-rose-700 mb-1">원인 01 · 삼국간섭 (1895. 4)</div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-2">러시아의 부상과 고종의 친러 정책</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                청일전쟁에서 이긴 일본이 랴오둥반도를 차지하려 하자, <span class="hl"><strong>러시아·프랑스·독일</strong></span>이 압력을 넣어 일본을 물러나게 했습니다(삼국간섭). 이를 본 고종과 명성황후는 일본의 간섭을 막기 위해 <span class="hl"><strong>러시아를 끌어들이는 친러 정책</strong></span>을 펼쳤습니다.
+              </p>
+            </div>
+
+            <div class="bg-rose-50/40 rounded-xl p-5 border border-rose-200">
+              <div class="text-xs font-black text-rose-700 mb-1">원인 02 · 을미사변 (1895. 10)</div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-2">왕후가 시해당한 충격과 고종의 공포</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                조선에서 영향력을 잃을 위기에 처한 일본은 공사 미우라 고로의 지휘 아래 경복궁에 난입해 <span class="hl"><strong>명성황후를 잔혹하게 시해(을미사변)</strong></span>했습니다. 왕후마저 궁궐 안에서 살해당하자 고종은 <em>“다음 차례는 나일 수 있다”</em>는 극심한 생명의 위협을 느꼈습니다.
+              </p>
+            </div>
+
+            <div class="bg-amber-50/40 rounded-xl p-5 border border-amber-200">
+              <div class="text-xs font-black text-amber-800 mb-1">원인 03 · 춘생문 사건의 실패 (1895. 11)</div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-2">첫 번째 탈출 시도의 좌절</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                을미사변 직후 친일 내각에 의해 사실상 경복궁에 감금된 고종을 구하기 위해, 친러·친미파 인사들이 춘생문을 넘어 고종을 모셔 오려 했으나 내통자가 생겨 <span class="hl"><strong>실패(춘생문 사건)</strong></span>했습니다. 이후 일본과 친일 내각의 감시는 더욱 삼엄해졌습니다.
+              </p>
+            </div>
+
+            <div class="bg-amber-50/40 rounded-xl p-5 border border-amber-200">
+              <div class="text-xs font-black text-amber-800 mb-1">원인 04 · 을미개혁과 을미의병 (1895 말~1896 초)</div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-2">단발령 반발과 의병 봉기라는 절호의 틈</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                친일 김홍집 내각이 <span class="hl"><strong>단발령</strong></span>을 강행하자 유생과 백성들이 분노해 전국 각지에서 <span class="hl"><strong>을미의병</strong></span>이 일어났습니다. 이를 진압하기 위해 <span class="hl"><strong>서울에 주둔하던 친위대 병력이 지방으로 파견되면서 경복궁 경비가 헐거워진 틈</strong></span>이 생겼습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: 어떻게 시작되었는가 (실행 작전) -->
+        <div class="mt-8 bg-slate-900 text-white rounded-2xl p-6 space-y-4">
+          <h3 class="font-serif-kr text-xl font-bold text-amber-300">
+            🌙 어떻게 시작되었을까? (비밀 탈출 작전의 전말)
+          </h3>
+          <div class="space-y-3 text-sm text-slate-200 leading-relaxed">
+            <p>
+              <strong class="text-white">① 사전 치밀한 준비:</strong> 러시아 공사 <span class="hl"><strong>베베르</strong></span>는 조선의 요청을 받아들여 1896년 2월 10일 인천항에 정박 중이던 러시아 군함 수병 약 100여 명을 서울 정동 러시아 공사관으로 비밀리에 불러들여 경비 태세를 갖추었습니다.
+            </p>
+            <p>
+              <strong class="text-white">② 궁녀 가마 위장 작전:</strong> 평소 궁녀들이 타고 드나드는 가마가 경비병의 검문을 느슨하게 받는 점을 이용했습니다. <span class="hl"><strong>2월 11일 동트기 전(새벽)</strong></span>, 고종과 왕세자는 각각 궁녀용 가마에 나누어 타고 상궁들의 호위를 받으며 경복궁 북서쪽 문인 <span class="hl"><strong>영추문</strong></span>을 무사히 통과했습니다.
+            </p>
+            <p>
+              <strong class="text-white">③ 러시아 공사관 입성과 정국 반전:</strong> 고종 일행이 러시아 공사관에 도착하자마자 베베르 공사가 직접 영접했고, 고종은 즉시 <span class="hl"><strong>“역적들을 처단하고 백성을 구하라”</strong></span>는 조칙을 발표하면서 아관파천이 공식화되었습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 📖 2페이지 어려운 낱말 풀이 -->
+        <div class="mt-8 pt-6 border-t-2 border-dashed border-stone-300">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2 mb-1">
+            <span>📖</span> 어려운 낱말 풀이
+          </h3>
+          <p class="text-xs text-slate-500 mb-4">이 페이지에 나오는 어려운 낱말을 초등학생 눈높이로 풀어 봤어요.</p>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">전례 없는</dt>
+              <dd class="text-slate-700 leading-relaxed">예전에 한 번도 있었던 적이 없는 일을 말해요. ‘전례’는 이전에 있었던 예(본보기)라는 뜻입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">내정 간섭</dt>
+              <dd class="text-slate-700 leading-relaxed">다른 나라의 정치·경제처럼 자기 나라 안의 일에 함부로 끼어드는 것이에요.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">시해</dt>
+              <dd class="text-slate-700 leading-relaxed">사람을 해쳐 죽인다는 뜻으로, 주로 높은 신분의 사람이 죽임을 당했을 때 써요. 명성황후가 일본 낭인들에게 시해당한 사건이 을미사변이에요.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">감금</dt>
+              <dd class="text-slate-700 leading-relaxed">사람을 가두어 밖으로 나가지 못하게 하는 것이에요. 을미사변 뒤 고종은 궁궐에 사실상 갇혀 있었습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">내통자</dt>
+              <dd class="text-slate-700 leading-relaxed">우리 편인 체하면서 상대편과 몰래 마음을 통하고, 계획을 알려 주는 사람이에요. 춘생문 사건도 내통자 때문에 실패했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">삼엄하다</dt>
+              <dd class="text-slate-700 leading-relaxed">경비나 감시가 매우 엄하고 철저하다는 뜻이에요. 쉬운 말로는 ‘빡빡하게 지킨다’라고 할 수 있어요.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">의병 봉기</dt>
+              <dd class="text-slate-700 leading-relaxed">나라를 지키려고 백성들이 스스로 모여 군대를 이루는 것이 ‘의병’, 그렇게 무리를 지어 들고일어나는 것이 ‘봉기’예요.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">친위대</dt>
+              <dd class="text-slate-700 leading-relaxed">임금을 가까이에서 지키는 군대예요. 이 병력이 지방으로 내려간 사이 경복궁 경비가 허술해졌습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">수병</dt>
+              <dd class="text-slate-700 leading-relaxed">배 위에서 일하는 군인, 곧 해군 병사를 말해요. 베베르는 인천에 정박한 군함의 수병을 서울로 불러 공사관을 지키게 했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">조칙</dt>
+              <dd class="text-slate-700 leading-relaxed">임금이 내리는 명령이나 글을 온 나라에 알리는 것이에요. 고종은 공사관에 도착하자마자 역적을 처단하라는 조칙을 내렸습니다.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: 아관파천 관련 핵심 인물 ==================== -->
+    <section id="page-3" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-emerald-50 text-emerald-800 text-xs font-extrabold rounded-full border border-emerald-200">
+            PAGE 03 · 인물 중심 역사 탐구
+          </span>
+          <span class="text-xs font-bold text-stone-400">아관파천을 움직인 7명의 주요 인물</span>
+        </div>
+
+        <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+          아관파천과 관련된 인물들은 어떤 일을 했을까?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mb-6">
+          아관파천의 기획부터 실행, 이후 정치 변화와 환궁 운동에 이르기까지 핵심 역할을 맡았던 인물들을 살펴봅시다.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 인물 1: 고종 -->
+          <div class="rounded-2xl p-5 border-2 border-indigo-200 bg-indigo-50/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-indigo-600 text-white">당사자 · 조선 국왕</span>
+              <span class="text-xs font-bold text-indigo-800">1852 ~ 1919</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">고종 (高宗)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>을미사변 이후 신변의 위협을 느껴 <span class="hl"><strong>러시아 공사관으로 피신(아관파천)</strong></span>을 결단했습니다.</li>
+              <li>아관 도착 직후 <span class="hl"><strong>친일 김홍집 내각을 해산</strong></span>하고 단발령을 철회했습니다.</li>
+              <li>약 1년간 러시아 공사관에서 정무를 보다가 <span class="hl"><strong>1897년 2월 경운궁으로 환궁</strong></span>한 뒤 <span class="hl"><strong>대한제국</strong></span>을 선포했습니다.</li>
+            </ul>
+          </div>
+
+          <!-- 인물 2: 엄상궁 (순헌황귀비 엄씨) -->
+          <div class="rounded-2xl p-5 border-2 border-fuchsia-200 bg-fuchsia-50/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-fuchsia-700 text-white">고종을 지킨 궁녀 · 훗날 순헌황귀비</span>
+              <span class="text-xs font-bold text-fuchsia-800">1854 ~ 1911</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">엄상궁 (嚴尚宮, 순헌황귀비 엄씨)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>을미사변 이후 신변의 위협을 느끼던 고종 곁을 지키며, 1896년 2월 <span class="hl"><strong>궁녀 가마를 타고 경복궁을 빠져나가는 아관파천을 안팎에서 도왔습니다</strong></span>.</li>
+              <li>파천 시기에도 고종을 가까이에서 보필했고, 대한제국이 선 뒤인 1901년 <span class="hl"><strong>순헌황귀비로 책봉</strong></span>되었습니다. (아들 영친왕의 어머니)</li>
+              <li>이후 <span class="hl"><strong>진명여학교·양정의숙 설립에 힘을 보태</strong></span> 근대 교육과 여성 교육에 앞장섰습니다.</li>
+            </ul>
+          </div>
+
+          <!-- 인물 2: 카를 베베르 -->
+          <div class="rounded-2xl p-5 border-2 border-sky-200 bg-sky-50/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-sky-700 text-white">주한 러시아 공사</span>
+              <span class="text-xs font-bold text-sky-800">Karl Waeber</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">베베르 (카를 이바노비치 베베르)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>이범진 등과 비밀리에 접촉해 <span class="hl"><strong>고종의 러시아 공사관 피신을 수락하고 설계</strong></span>했습니다.</li>
+              <li>인천에 있던 러시아 수병을 서울로 불러 공사관 경비를 강화해 고종을 보호했습니다.</li>
+              <li>아관파천 이후 조선 내각 인사 및 <span class="hl"><strong>러시아의 이권 확보</strong></span>에 막강한 영향력을 행사했습니다.</li>
+            </ul>
+          </div>
+
+          <!-- 인물 3: 이범진 -->
+          <div class="rounded-2xl p-5 border border-stone-200 bg-stone-50/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-emerald-700 text-white">친러파 핵심 기획자</span>
+              <span class="text-xs font-bold text-stone-500">1852 ~ 1911</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">이범진 (李範晉)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>대표적인 친러파 관료로, 춘생문 사건 실패 후에도 포기하지 않고 <span class="hl"><strong>베베르 공사와 함께 아관파천 작전을 주도</strong></span>했습니다.</li>
+              <li>파천 직후 수립된 친러 내각에서 법부대신·경무사를 겸임하며 <span class="hl"><strong>친일파 숙청과 새 정권 수립</strong></span>을 이끌었습니다.</li>
+            </ul>
+          </div>
+
+          <!-- 인물 4: 이완용 -->
+          <div class="rounded-2xl p-5 border border-stone-200 bg-stone-50/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-emerald-700 text-white">친미·친러파 가담자</span>
+              <span class="text-xs font-bold text-stone-500">1858 ~ 1926</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">이완용 (李完用)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>당시에는 반일·친미·친러 성향의 인물로, <span class="hl"><strong>이범진과 함께 아관파천 실행에 깊숙이 가담</strong></span>했습니다.</li>
+              <li>파천 이후 친러 내각의 외부대신·학부대신을 지내며 정권의 실세로 활동했습니다. (훗날 을사오적으로 변절함)</li>
+            </ul>
+          </div>
+
+          <!-- 인물 5: 김홍집 -->
+          <div class="rounded-2xl p-5 border border-rose-200 bg-rose-50/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-rose-700 text-white">친일 내각 총리대신</span>
+              <span class="text-xs font-bold text-rose-800">1842 ~ 1896</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">김홍집 (金弘集)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>갑오·을미개혁을 주도한 온건 개화파 관료였으나, 일본의 압력 속에 <span class="hl"><strong>친일 내각(을미 내각)의 총리대신</strong></span>을 맡아 단발령 등을 추진했습니다.</li>
+              <li>아관파천 당일 고종의 체포령이 내려지자 피신하지 않고 광화문 앞에서 <span class="hl"><strong>분노한 군중과 순검에게 피살</strong></span>되며 내각이 무너졌습니다.</li>
+            </ul>
+          </div>
+
+          <!-- 인물 6: 서재필 & 독립협회 -->
+          <div class="rounded-2xl p-5 border border-amber-200 bg-amber-50/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-amber-600 text-white">자주독립·환궁 운동</span>
+              <span class="text-xs font-bold text-amber-800">1864 ~ 1951</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">서재필과 독립협회</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>아관파천 이후 열강의 이권 침탈이 심해지자 <span class="hl"><strong>독립신문</strong></span>을 창간하고 <span class="hl"><strong>독립협회</strong></span>를 조직했습니다.</li>
+              <li>외세 의존을 비판하며 <span class="hl"><strong>고종의 조속한 환궁과 자주국권 수호 여론을 확산</strong></span>시켜 아관파천 종결에 큰 영향을 주었습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 📖 3페이지 어려운 낱말 풀이 -->
+        <div class="mt-8 pt-6 border-t-2 border-dashed border-stone-300">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2 mb-1">
+            <span>📖</span> 어려운 낱말 풀이
+          </h3>
+          <p class="text-xs text-slate-500 mb-4">인물 카드에 나오는 어려운 낱말을 초등학생 눈높이로 풀어 봤어요.</p>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">정무</dt>
+              <dd class="text-slate-700 leading-relaxed">나라의 정치에 관한 일을 말아 보는 것이에요. “공사관에서 정무를 보다”는 그곳에서 나랏일을 처리했다는 뜻입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">수락</dt>
+              <dd class="text-slate-700 leading-relaxed">상대의 요구나 조건을 받아들이는 것이에요. 베베르는 고종의 피신 요청을 수락했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">숙청</dt>
+              <dd class="text-slate-700 leading-relaxed">해로운 사람이나 맞지 않는 사람을 무리에서 깨끗이 없애 버리는 것이에요. 파천 직후 친일파 숙청이 이루어졌습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">겸임</dt>
+              <dd class="text-slate-700 leading-relaxed">한 사람이 두 가지 이상의 직책을 함께 맡는 것이에요. 이범진은 법부대신과 경무사를 겸임했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">변절</dt>
+              <dd class="text-slate-700 leading-relaxed">자기가 믿던 생각이나 태도를 바꾸고 다른 편으로 넘어가는 것이에요. 이완용은 훗날 을사오적이 되어 나라를 팔았습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">온건 개화파</dt>
+              <dd class="text-slate-700 leading-relaxed">나라를 한꺼번에 바꾸지 말고 차근차근 바꾸자고 한 무리예요. 반대로 빠르게 바꾸자고 한 쪽은 급진 개화파입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">순검</dt>
+              <dd class="text-slate-700 leading-relaxed">조선 후기부터 대한제국 때까지 밤낮으로 거리를 돌며 치안을 지키던 사람, 지금의 경찰과 비슷해요.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">창간</dt>
+              <dd class="text-slate-700 leading-relaxed">신문이나 잡지 같은 것을 처음으로 만들어 내는 것이에요. 서재필은 1896년 『독립신문』을 창간했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">조속한</dt>
+              <dd class="text-slate-700 leading-relaxed">될 수 있는 대로 빨리, 하루빨리라는 뜻이에요. ‘조속히 환궁하라’는 빨리 궁궐로 돌아오라는 말입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">자주국권</dt>
+              <dd class="text-slate-700 leading-relaxed">나라의 주권을 다른 나라에 넘기지 않고 스스로 지킨다는 것이에요. ‘자주’(스스로 주인) + ‘국권’(나라의 권리)이라는 말입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">황귀비</dt>
+              <dd class="text-slate-700 leading-relaxed">황제의 후궁(황후가 아닌, 곁에서 모시는 사람) 가운데 가장 높은 자리인 ‘귀비’가 된 사람이에요. 순헌황귀비 엄씨가 여기에 올랐습니다.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: 한국사능력검정시험 기출 유형 10문제 ==================== -->
+    <section id="page-4" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-extrabold rounded-full border border-purple-200">
+            PAGE 04 · 실전 문제 풀이
+          </span>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">
+              객관식 7 · 주관식 3 (총 10문항)
+            </span>
+            <span id="quiz-score-badge" class="hidden text-xs font-black bg-emerald-600 text-white px-3 py-1 rounded-lg">
+              점수: 0 / 100점
+            </span>
+          </div>
+        </div>
+
+        <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+          한국사능력검정시험 기출 유형 10제
+        </h2>
+        <p class="text-sm text-slate-600 mb-2">
+          선지를 클릭해 답을 고르고, <strong>4·5·6번은 답을 직접 적어 보세요.</strong> 10문항을 하나도 빼지 않고 모두 답해야 <strong>[채점 및 해설 보기]</strong>가 열립니다.
+        </p>
+        <p class="text-xs text-slate-500 mb-6">
+          💡 주관식은 띄어쓰기를 달리 써도, 다른 정답 이름으로 써도 맞게 채점됩니다.
+        </p>
+
+        <!-- 문제 렌더링 영역 -->
+        <div id="quiz-container" class="space-y-6"></div>
+
+        <!-- 미응답 안내 (화면 하단에 고정되어 스크롤해도 보임) -->
+        <div id="quiz-warning" class="hidden fixed left-1/2 -translate-x-1/2 bottom-4 z-40 w-[min(92vw,46rem)] rounded-2xl bg-rose-50 border-2 border-rose-300 px-5 py-4 text-sm text-rose-900 leading-relaxed shadow-xl"></div>
+
+        <!-- 채점 버튼 바 -->
+        <div class="mt-8 pt-6 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="resetQuiz()" class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm px-5 py-3 rounded-xl transition">
+              ↺ 다시 풀기
+            </button>
+            <span id="quiz-progress" class="text-xs sm:text-sm font-extrabold text-slate-500">답한 문항 0 / 10</span>
+          </div>
+          <button onclick="gradeQuiz()" id="grade-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm px-7 py-3.5 rounded-xl shadow-md transition disabled:opacity-60 disabled:cursor-not-allowed">
+            ✅ 채점 및 상세 해설 보기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: 찬반토론 & 나의 생각 쓰기 ==================== -->
+    <section id="page-5" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 bg-amber-100 text-amber-900 text-xs font-extrabold rounded-full border border-amber-300">
+            PAGE 05 · 역사적 사고력 찬반토론
+          </span>
+          <button onclick="window.print()" class="bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold px-3.5 py-2 rounded-xl border border-stone-300">
+            🖨️ 내 토론문 A4 인쇄하기
+          </button>
+        </div>
+
+        <div class="bg-[#1b2a4a] text-white rounded-2xl p-6 space-y-2">
+          <span class="text-xs font-bold text-amber-300">토론 논제 (Debate Topic)</span>
+          <h2 class="font-serif-kr text-xl sm:text-2xl font-black leading-snug">
+            “1896년 당시 고종의 아관파천은 위기 속에서 나라를 지키기 위한 불가피한 선택이었을까, 아니면 자주권을 훼손한 잘못된 결정이었을까?”
+          </h2>
+        </div>
+
+        <!-- 찬성 vs 반대 핵심 논거 카드 (클릭하여 입장 선택) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div onclick="chooseDebateSide('pro')" id="debate-card-pro" class="cursor-pointer rounded-2xl p-5 border-2 border-blue-200 bg-blue-50/40 hover:border-blue-500 transition space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 bg-blue-600 text-white text-xs font-extrabold rounded-lg">👍 찬성 (불가피한 자구책)</span>
+              <span id="badge-pro" class="hidden text-blue-700 font-black text-xs">✔ 내 입장 선택됨</span>
+            </div>
+            <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4 leading-relaxed">
+              <li><strong>생존과 국권 유지 우선:</strong> 이미 명성황후가 궁궐 안에서 시해당한 상황에서, 국왕마저 일본과 친일파에게 살해되거나 폐위되었다면 조선은 더 일찍 식민지가 되었을 것입니다.</li>
+              <li><strong>외교적 균형 전략:</strong> 군사력이 약한 상태에서 일본의 독주를 막기 위해 경쟁국인 러시아를 활용한 것은 당시로서는 현실적인 외교 전술이었습니다.</li>
+            </ul>
+          </div>
+
+          <div onclick="chooseDebateSide('con')" id="debate-card-con" class="cursor-pointer rounded-2xl p-5 border-2 border-rose-200 bg-rose-50/40 hover:border-rose-500 transition space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 bg-rose-600 text-white text-xs font-extrabold rounded-lg">👎 반대 (자주권 훼손 및 이권 상실)</span>
+              <span id="badge-con" class="hidden text-rose-700 font-black text-xs">✔ 내 입장 선택됨</span>
+            </div>
+            <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4 leading-relaxed">
+              <li><strong>열강의 이권 침탈 초래:</strong> 국왕이 스스로 외국 공사관에 들어가 보호를 요청함으로써, 러시아를 비롯한 서구 열강에게 삼림·광산·철도 등 알짜 이권을 모두 내주는 결과를 낳았습니다.</li>
+              <li><strong>자주개혁의 중단:</strong> 백성과 의병의 힘을 모아 내부 개혁을 추진하기보다 외세에 의존함으로써 나라의 자주적 근대화 동력이 꺾였습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 자유 서술형 토론 작성 폼 -->
+        <div class="bg-stone-50 rounded-2xl p-5 sm:p-6 border border-stone-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">✍️ 나의 생각 맘껏 적어보기</h3>
+            <span id="char-counter" class="text-xs font-bold text-slate-500">0자 작성됨</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">이름 (또는 닉네임)</label>
+              <input id="student-name" type="text" placeholder="예: 역사탐험가" class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">내가 선택한 입장</label>
+              <select id="debate-stance-select" onchange="chooseDebateSide(this.value)" class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">-- 위 카드를 누르거나 입장을 선택하세요 --</option>
+                <option value="pro">찬성: 위기 극복을 위한 불가피한 선택이었다</option>
+                <option value="con">반대: 자주권과 이권을 잃게 만든 잘못된 선택이었다</option>
+                <option value="neutral">절충: 양면성을 모두 지닌 복합적 사건이다</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">주장과 근거 (당시 고종이나 백성의 입장이 되어 자유롭게 서술해 보세요)</label>
+            <textarea id="debate-essay" rows="7" oninput="updateEssayCount()" placeholder="여기에 나의 생각을 맘껏 적어보세요. (자동으로 브라우저에 임시 저장됩니다)" class="w-full bg-white border border-stone-300 rounded-xl p-4 text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span id="save-toast" class="text-xs font-bold text-emerald-700"></span>
+            <div class="flex gap-2">
+              <button onclick="clearDebate()" class="bg-white hover:bg-stone-100 text-stone-600 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-300">
+                초기화
+              </button>
+              <button onclick="saveDebate()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm px-6 py-2.5 rounded-xl shadow-sm">
+                💾 내 토론문 저장하기
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 이전/다음 페이지 이동 버튼 -->
+    <div class="flex items-center justify-between pt-2 no-print">
+      <button onclick="prevPage()" id="btn-prev-page" class="bg-white hover:bg-stone-100 text-slate-700 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl border border-stone-300 shadow-xs disabled:opacity-40">
+        ← 이전 페이지
+      </button>
+      <button onclick="nextPage()" id="btn-next-page" class="bg-[#1b2a4a] hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-xs disabled:opacity-40">
+        다음 페이지 →
+      </button>
+    </div>
+    </div><!-- /unit-1-wrap -->
+
+    <!-- ==================== UNIT 2: 을사늑약 (2주차 예정·준비 중) ==================== -->
+    <section id="unit-2-section" class="page-section hidden">
+      <div class="bg-white rounded-2xl p-8 sm:p-12 shadow-sm border border-stone-200 text-center space-y-6">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-stone-100 border border-stone-200 flex items-center justify-center text-3xl">
+          🔒
+        </div>
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 bg-stone-100 text-stone-600 text-[11px] font-extrabold rounded-full border border-stone-200">
+            UNIT 2 · 을사늑약 · 2주차 예정
+          </span>
+          <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900">
+            2주차 학습 예정 · 아직 준비 중입니다.
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
+          Unit 1 아관파천을 1주 동안 먼저 공부한 뒤 이어갈 예정이에요.
+        </p>
+        <div class="max-w-md mx-auto bg-stone-50 border border-stone-200 rounded-2xl p-5 text-left space-y-2">
+          <p class="text-xs font-extrabold text-stone-500">📚 2주차에 다룰 내용</p>
+          <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li>을사늑약(1905)이 맺어지게 된 배경</li>
+            <li>조약의 주요 내용과 나라의 주권이 잃어가는 과정</li>
+            <li>이에 맞선 저항과 국권 회복 운동</li>
+          </ul>
+          <p class="text-[11px] text-stone-500 pt-1">학습 내용은 다음 주에 직접 정리해서 채워 드릴게요.</p>
+        </div>
+        <div class="pt-1">
+          <button onclick="goToUnit(1)" class="bg-[#1b2a4a] hover:bg-slate-800 text-white font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-md transition">
+            ← Unit 1 · 아관파천으로 돌아가기
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- A4 인쇄용 영역 (토론문 출력) -->
+  <div id="print-area" class="hidden">
+    <h1 style="font-size: 20px; font-weight: 900; margin-bottom: 6px;">[한국사 사고력 토론 활동지] 아관파천 (1896~1897)</h1>
+    <p id="print-meta" style="font-size: 13px; color: #475569; margin-bottom: 16px;"></p>
+    <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; border-radius: 8px; margin-bottom: 16px;">
+      <strong style="font-size: 14px;">토론 논제:</strong>
+      <p style="font-size: 13px; margin-top: 4px;">1896년 당시 고종의 아관파천은 위기 속에서 나라를 지키기 위한 불가피한 선택이었을까, 아니면 자주권을 훼손한 잘못된 결정이었을까?</p>
+    </div>
+    <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 8px;">나의 주장과 근거</h3>
+    <div id="print-essay-body" style="font-size: 14px; line-height: 1.8; border: 1px solid #94a3b8; padding: 16px; border-radius: 8px; min-height: 280px; white-space: pre-wrap;"></div>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    let currentUnit = 1;
+    let maskOn = false;
+    const totalPages = 5;
+
+    // 한국사능력검정시험 기출 유형 10문제 (기본 7문제 + 심화 3문제 · 그중 4·5·6번은 주관식)
+    const quizData = [
+      {
+        id: 1,
+        level: '기본',
+        question: '다음 사건이 일어난 배경으로 가장 옳은 것은?',
+        box: '1896년 2월, 고종과 왕세자는 궁녀들이 타는 가마를 이용해 경복궁을 빠져나와 정동에 있는 러시아 공사관으로 거처를 옮겼다.',
+        options: [
+          '① 임오군란으로 구식 군인들이 궁궐을 습격하였다.',
+          '② 갑신정변으로 개화당이 우정총국에서 정변을 일으켰다.',
+          '③ 을미사변으로 명성황후가 일본 낭인들에게 시해당하였다.',
+          '④ 동학 농민군이 전주성을 점령하고 폐정 개혁안을 제시하였다.',
+          '⑤ 헤이그 특사 파견을 계기로 일본이 고종을 강제 퇴위시켰다.'
+        ],
+        answer: 2,
+        explanation: '제시된 자료는 아관파천(1896)에 대한 설명입니다. 일본이 명성황후를 시해한 을미사변(1895) 이후 고종이 신변의 위협을 느껴 러시아 공사관으로 피신하면서 아관파천이 일어났습니다.'
+      },
+      {
+        id: 2,
+        level: '기본',
+        question: '아관파천이 단행된 직후에 나타난 정치적 변화로 옳은 것은?',
+        options: [
+          '① 흥선대원군이 재집권하여 경복궁을 중건하였다.',
+          '② 친일 성향의 김홍집 내각이 붕괴되고 단발령이 철회되었다.',
+          '③ 한성 조약과 톈진 조약이 연이어 체결되었다.',
+          '④ 일본의 강요로 제1차 한일 협약이 맺어졌다.',
+          '⑤ 통리기무아문이 설치되고 별기군이 창설되었다.'
+        ],
+        answer: 1,
+        explanation: '아관파천 직후 고종은 친일 김홍집 내각을 해산하고 처단 명령을 내렸으며, 백성의 반발이 컸던 단발령을 철회하고 친러·친미 내각을 구성했습니다.'
+      },
+      {
+        id: 3,
+        level: '기본',
+        question: '다음 가상 뉴스가 보도된 시기의 상황으로 옳은 것은?',
+        box: '[긴급 보도] 국왕 폐하께서 경복궁을 떠나 정동의 러시아 공사관에 머무르시며 국정을 돌보기로 하셨습니다. 이에 따라 전국 각지에서 일어나던 유생들의 의병 활동도 해산 권고를 받았습니다.',
+        options: [
+          '① 청과 일본 사이에 톈진 조약이 체결되었다.',
+          '② 영국군이 러시아를 견제하기 위해 거문도를 불법 점령하였다.',
+          '③ 서구 열강이 최혜국 대우를 내세워 각종 경제 이권을 침탈하였다.',
+          '④ 일본이 러일전쟁을 일으키고 한일의정서를 강요하였다.',
+          '⑤ 독립협회가 만민공동회를 열어 박정양 내각을 무너뜨렸다.'
+        ],
+        answer: 2,
+        explanation: '아관파천 이후 러시아가 삼림 채벌권·광산 채굴권 등을 가져가자, 미국·영국·프랑스·독일 등 열강도 최혜국 대우 조항을 내세워 조선의 경제 이권을 경쟁적으로 빼앗아 갔습니다.'
+      },
+      {
+        id: 4,
+        level: '기본',
+        type: 'short',
+        question: '고종이 약 1년간의 아관파천을 끝내고 1897년 2월에 돌아온 궁궐은 어디인가? (궁궐 이름만 쓰세요.)',
+        placeholder: '예: ○○궁',
+        answerLabel: '경운궁(덕수궁)',
+        accept: ['경운궁', '덕수궁', '경운궁(덕수궁)', '덕수궁(경운궁)', '경운궁(현 덕수궁)', '경운궁현덕수궁', '덕수궁경운궁'],
+        explanation: '독립협회와 국민들의 환궁 요구가 거세지자 고종은 1897년 2월, 외국 공사관들이 모여 있는 정동 인근의 경운궁(현 덕수궁)으로 환궁했습니다. 경복궁이 아니라 경운궁을 고른 까닭은 공사관들과 가까워 비상시에 보호받기 쉬웠기 때문입니다.'
+      },
+      {
+        id: 5,
+        level: '기본',
+        type: 'short',
+        question: '다음 (가)에 들어갈 단체의 이름을 쓰세요.',
+        box: '아관파천 이후 열강의 이권 침탈이 심화되자, 서재필 등은 ( 가 )을/를 창립하여 독립문을 세우고 고종의 환궁과 자주국권 수호 운동을 전개하였다.',
+        placeholder: '단체 이름을 쓰세요',
+        answerLabel: '독립협회',
+        accept: ['독립협회', '독립 협회', '독립협회(獨立協會)'],
+        explanation: '서재필 등이 1896년 창립한 독립협회는 독립신문 발간, 독립문 건립과 더불어 고종의 환궁을 촉구하고 열강의 이권 침탈을 규탄하는 자주국권 운동을 펼쳤습니다.'
+      },
+      {
+        id: 6,
+        level: '기본',
+        type: 'short',
+        question: '다음 인물 카드에 해당하는 인물의 이름을 쓰세요.',
+        box: '• 주한 러시아 공사로서 고종의 피신 계획을 비밀리에 도왔다.\n• 인천에 정박한 러시아 군함의 수병을 서울로 불러 공사관 경비를 강화하였다.',
+        placeholder: '인물 이름을 쓰세요',
+        answerLabel: '베베르',
+        accept: ['베베르', '카를 베베르', '베베르 공사', '카를 베베르(베베르)', '웨베르'],
+        explanation: '주한 러시아 공사 베베르는 이범진 등과 협력하여 고종이 경복궁을 탈출해 러시아 공사관으로 피신하도록 도운 핵심 인물입니다.'
+      },
+      {
+        id: 7,
+        level: '기본',
+        question: '다음 사건들을 일어난 순서대로 바르게 나열한 것은?',
+        box: '(가) 아관파천 단행\n(나) 대한제국 수립 선포\n(다) 을미사변 발생\n(라) 삼국간섭 발생',
+        options: [
+          '① (다) - (라) - (가) - (나)',
+          '② (라) - (다) - (가) - (나)',
+          '③ (라) - (가) - (다) - (나)',
+          '④ (가) - (라) - (다) - (나)',
+          '⑤ (다) - (가) - (라) - (나)'
+        ],
+        answer: 1,
+        explanation: '순서는 (라) 삼국간섭(1895. 4) → (다) 을미사변(1895. 10) → (가) 아관파천(1896. 2) → (나) 대한제국 수립 선포(1897. 10)입니다.'
+      },
+      {
+        id: 8,
+        level: '심화',
+        question: '다음 조칙이 발표된 직후의 사실로 가장 옳은 것은?',
+        box: '“아! 짐이 정사를 잘못 베풀어 난신적자들이 궁궐을 범하고 왕후를 시해하는 변고가 일어났으니… 이제 짐이 러시아 공사관으로 거처를 옮기노니, 충성스러운 신하와 백성들은 역적들을 처단하라.”',
+        options: [
+          '① 유인석·이소응 등이 주도한 을미의병이 처음으로 봉기하였다.',
+          '② 김홍집·어윤중 등이 피살되고 박정양·이완용 중심의 내각이 구성되었다.',
+          '③ 군국기무처가 설치되어 신분제 폐지와 과거제 폐지를 의결하였다.',
+          '④ 고종이 홍범 14조를 반포하여 국정 개혁의 기본 방향을 제시하였다.',
+          '⑤ 관민공동회가 개최되어 헌의 6조가 결의되고 고종의 재가를 받았다.'
+        ],
+        answer: 1,
+        explanation: '제시된 자료는 1896년 2월 11일 아관파천 직후 고종이 발표한 조칙입니다. 직후 총리대신 김홍집과 탁지부대신 어윤중 등이 피살되었고, 박정양·이완용·이범진 등이 참여한 친러·친미 내각이 수립되었습니다.'
+      },
+      {
+        id: 9,
+        level: '심화',
+        question: '(가) 시기에 있었던 사실로 옳은 것을 <보기>에서 모두 고른 것은?',
+        box: '1896년 2월 고종의 아관파천 ──▶ [ (가) ] ──▶ 1897년 2월 고종의 경운궁 환궁\n\n<보기>\nㄱ. 미국이 경인선 철도 부설권과 운산 금광 채굴권을 획득하였다.\nㄴ. 일본이 경부선 철도 부설권을 얻어 내었다.\nㄷ. 영국이 거문도를 불법으로 점령하고 포대를 구축하였다.\nㄹ. 러시아가 압록강 유역과 울릉도의 삼림 채벌권을 차지하였다.',
+        options: [
+          '① ㄱ, ㄴ',
+          '② ㄱ, ㄹ',
+          '③ ㄴ, ㄷ',
+          '④ ㄴ, ㄹ',
+          '⑤ ㄷ, ㄹ'
+        ],
+        answer: 1,
+        explanation: '(가)는 아관파천 기간(1896. 2 ~ 1897. 2)입니다. 이 시기 미국은 경인선 부설권과 운산 금광 채굴권(ㄱ)을, 러시아는 압록강·두만강 유역 및 울릉도 삼림 채벌권(ㄹ)을 차지했습니다. ㄴ의 경부선 철도 부설권은 1898년, ㄷ의 거문도 사건은 1885년입니다.'
+      },
+      {
+        id: 10,
+        level: '심화',
+        question: '다음 글이 쓰인 시기의 정세에 대한 설명으로 옳지 않은 것은?',
+        box: '“대군주 폐하께서 아관에 파천하신 지 이미 1년이 지났습니다. 나라의 산림과 광산, 철도의 이권이 모두 타국인의 손에 넘어가고, 백성들은 의지할 곳을 잃었사오니 엎드려 바라건대 속히 대궐로 환어하소서.”',
+        options: [
+          '① 열강이 최혜국 대우 조항을 근거로 이권 양여를 요구하였다.',
+          '② 유생과 독립협회 등이 연이어 상소와 여론을 통해 환궁을 촉구하였다.',
+          '③ 고종은 환궁 이후 연호를 광무로 정하고 황제 즉위식을 거행하였다.',
+          '④ 당시 러시아와 일본은 조선 문제를 두고 베베르-고무라 각서를 체결하였다.',
+          '⑤ 고종은 청군의 보호를 받기 위해 경복궁이 아닌 경운궁으로 돌아왔다.'
+        ],
+        answer: 4,
+        explanation: '고종이 경복궁이 아닌 경운궁(덕수궁)으로 환궁한 이유는 청군의 보호가 아니라, 정동 일대에 밀집한 러시아·미국·영국 등 서구 열강 공사관들의 외교적 견제와 보호를 받아 일본의 위협을 피하기 위해서였습니다.'
+      }
+    ];
+
+    let userAnswers = {};
+
+    function goToPage(pageNum) {
+      currentPage = pageNum;
+      for (let i = 1; i <= totalPages; i++) {
+        const sec = document.getElementById('page-' + i);
+        const nav = document.getElementById('nav-' + i);
+        if (i === pageNum) {
+          sec.classList.remove('hidden');
+          nav.classList.remove('border-transparent', 'text-slate-300', 'font-bold');
+          nav.classList.add('border-amber-400', 'text-amber-300', 'font-extrabold');
+        } else {
+          sec.classList.add('hidden');
+          nav.classList.remove('border-amber-400', 'text-amber-300', 'font-extrabold');
+          nav.classList.add('border-transparent', 'text-slate-300', 'font-bold');
+        }
+      }
+      document.getElementById('page-indicator').textContent = `${pageNum} / ${totalPages} 페이지`;
+      document.getElementById('btn-prev-page').disabled = (pageNum === 1);
+      document.getElementById('btn-next-page').disabled = (pageNum === totalPages);
+      updateMaskBar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ══════════ 유닛 전환 (1유닛 = 약 1주 학습) ══════════ */
+    function goToUnit(unit) {
+      currentUnit = unit;
+      document.getElementById('unit-1-wrap').classList.toggle('hidden', unit !== 1);
+      document.getElementById('unit-2-section').classList.toggle('hidden', unit !== 2);
+      document.getElementById('page-nav').classList.toggle('hidden', unit !== 1);
+
+      const t1 = document.getElementById('unit-tab-1');
+      const t2 = document.getElementById('unit-tab-2');
+      const activeCls = 'unit-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-[#1b2a4a] shadow-sm transition';
+      const idleCls = 'unit-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 border border-white/10 hover:text-white transition';
+      t1.className = (unit === 1) ? activeCls : idleCls;
+      t2.className = (unit === 2) ? activeCls : idleCls;
+
+      document.getElementById('page-indicator').textContent =
+        (unit === 1) ? `${currentPage} / ${totalPages} 페이지` : 'Unit 2 · 2주차 예정';
+      document.getElementById('btn-prev-page').disabled = (unit !== 1) || (currentPage === 1);
+      document.getElementById('btn-next-page').disabled = (unit !== 1) || (currentPage === totalPages);
+      updateMaskBar();
+      updateAnsweredCount();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ══════════ 핵심 단어 가리기 (1·2·3페이지) ══════════ */
+    function toggleMask() {
+      maskOn = !maskOn;
+      document.body.classList.toggle('mask-on', maskOn);
+      if (!maskOn) {
+        document.querySelectorAll('.hl.peek').forEach(el => el.classList.remove('peek'));
+      }
+      updateMaskBar();
+    }
+
+    function updateMaskBar() {
+      const bar = document.getElementById('mask-bar');
+      if (!bar) return;
+      bar.classList.toggle('hidden', !(currentUnit === 1 && currentPage <= 3));
+
+      const btn = document.getElementById('mask-toggle-btn');
+      const hint = document.getElementById('mask-hint');
+      const count = document.getElementById('mask-count');
+      const total = document.querySelectorAll('.hl').length;
+      if (count) count.textContent = maskOn ? `${total}개 가림` : `총 ${total}개`;
+      if (maskOn) {
+        btn.textContent = '👀 가린 단어 모두 보기';
+        btn.className = 'whitespace-nowrap px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#1b2a4a] hover:bg-slate-800 text-white shadow-sm transition';
+        hint.textContent = `핵심 단어 ${total}개 가림 · 가려진 단어를 누르면 하나씩 보여요.`;
+      } else {
+        btn.textContent = '🙈 핵심 단어 가리기';
+        btn.className = 'whitespace-nowrap px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-[#1b2a4a] shadow-sm transition';
+        hint.textContent = '가리기를 켜면 굵은 핵심 단어가 가려져요. 눌러서 하나씩 확인할 수 있어요.';
+      }
+    }
+
+    // 가려진 단어를 누르면 그 단어만 살짝 보이기 / 다시 누르면 다시 가리기
+    document.addEventListener('click', (e) => {
+      const strong = e.target.closest('.hl > strong');
+      if (!strong || !document.body.classList.contains('mask-on')) return;
+      e.preventDefault();
+      strong.parentElement.classList.toggle('peek');
+    });
+
+    function prevPage() {
+      if (currentPage > 1) goToPage(currentPage - 1);
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages) goToPage(currentPage + 1);
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizData.map((q) => {
+        const isAdvanced = q.level === '심화';
+        const isShort = q.type === 'short';
+
+        const answerArea = isShort
+          ? `
+            <div class="pt-1 space-y-2">
+              <label for="short-${q.id}" class="block text-xs font-extrabold text-slate-500">✏️ 답을 직접 적어 보세요</label>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="short-${q.id}" type="text" autocomplete="off" spellcheck="false"
+                  placeholder="${q.placeholder || '답을 입력하세요'}"
+                  oninput="onShortInput(${q.id}, this.value)"
+                  class="flex-1 min-w-[10rem] bg-white border-2 border-stone-300 rounded-xl px-4 py-3 text-sm font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200" />
+                <span id="short-state-${q.id}" class="text-xs font-black text-slate-400">미입력</span>
+              </div>
+            </div>
+            <div id="short-answer-${q.id}" class="hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-extrabold text-emerald-900">
+              ✅ 정답: ${q.answerLabel}
+            </div>
+          `
+          : `
+            <div class="space-y-2 pt-1">
+              ${q.options.map((opt, optIdx) => `
+                <button onclick="selectOption(${q.id}, ${optIdx})" id="opt-${q.id}-${optIdx}"
+                  class="opt-btn-${q.id} w-full text-left px-4 py-3 rounded-xl border border-stone-200 bg-white hover:bg-indigo-50/60 text-sm text-slate-800 font-medium transition">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          `;
+
+        return `
+          <div id="q-card-${q.id}" class="rounded-2xl p-5 border border-stone-200 bg-stone-50/60 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-black ${
+                isAdvanced ? 'bg-rose-100 text-rose-800 border border-rose-200' : 'bg-indigo-100 text-indigo-800 border border-indigo-200'
+              }">
+                문항 ${q.id} · ${q.level} · ${isShort ? '주관식' : '객관식'}
+              </span>
+              <span id="q-result-tag-${q.id}" class="hidden text-xs font-black px-2.5 py-0.5 rounded"></span>
+            </div>
+
+            <h3 class="font-extrabold text-slate-900 text-base leading-snug">
+              ${q.id}. ${q.question}
+            </h3>
+
+            ${q.box ? `
+              <div class="bg-white p-4 rounded-xl border border-stone-300 text-sm text-slate-800 leading-relaxed whitespace-pre-line font-medium">
+                ${q.box}
+              </div>
+            ` : ''}
+
+            ${answerArea}
+
+            <div id="exp-${q.id}" class="hidden mt-3 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <strong class="text-amber-900">💡 해설:</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateAnsweredCount();
+    }
+
+    function selectOption(qId, optIdx) {
+      userAnswers[qId] = optIdx;
+      document.querySelectorAll(`.opt-btn-${qId}`).forEach((btn, idx) => {
+        if (idx === optIdx) {
+          btn.classList.remove('border-stone-200', 'bg-white');
+          btn.classList.add('border-indigo-600', 'bg-indigo-50', 'font-extrabold', 'text-indigo-950');
+        } else {
+          btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'font-extrabold', 'text-indigo-950');
+          btn.classList.add('border-stone-200', 'bg-white');
+        }
+      });
+      const card = document.getElementById(`q-card-${qId}`);
+      if (card) card.classList.remove('q-missing');
+      updateAnsweredCount();
+    }
+
+    /* ── 주관식 답안 정규화·채점 (띄어쓰기·괄호·복수 정답 허용) ── */
+    function normalizeAnswer(text) {
+      return (text || '')
+        .replace(/\s+/g, '')
+        .replace(/[\(\)\[\]\{\}'"“”‘’·.,!?~\-_\/\\:;]/g, '')
+        .replace(/[（）：]/g, '')
+        .toLowerCase();
+    }
+
+    function isShortCorrect(q, input) {
+      const norm = normalizeAnswer(input);
+      if (!norm) return false;
+      return (q.accept || []).some((a) => normalizeAnswer(a) === norm);
+    }
+
+    function onShortInput(qId, value) {
+      const filled = value.trim() !== '';
+      const state = document.getElementById(`short-state-${qId}`);
+      const input = document.getElementById(`short-${qId}`);
+      if (state) {
+        state.textContent = filled ? '✅ 입력됨' : '미입력';
+        state.className = `text-xs font-black ${filled ? 'text-emerald-700' : 'text-slate-400'}`;
+      }
+      if (input) input.classList.remove('border-rose-500', 'bg-rose-50');
+      const card = document.getElementById(`q-card-${qId}`);
+      if (filled && card) card.classList.remove('q-missing');
+      updateAnsweredCount();
+    }
+
+    /* ── 답을 적지 않은 문항 찾기 ── */
+    function collectMissing() {
+      const missing = [];
+      quizData.forEach((q) => {
+        if (q.type === 'short') {
+          const input = document.getElementById(`short-${q.id}`);
+          if (!input || input.value.trim() === '') missing.push(q.id);
+        } else if (userAnswers[q.id] === undefined || userAnswers[q.id] === null) {
+          missing.push(q.id);
+        }
+      });
+      return missing;
+    }
+
+    function updateAnsweredCount() {
+      const missing = collectMissing();
+      const answered = quizData.length - missing.length;
+      const el = document.getElementById('quiz-progress');
+      if (el) {
+        el.textContent = `답한 문항 ${answered} / ${quizData.length}`;
+        el.className = answered === quizData.length
+          ? 'text-xs sm:text-sm font-extrabold text-emerald-700'
+          : 'text-xs sm:text-sm font-extrabold text-slate-500';
+      }
+      const box = document.getElementById('quiz-warning');
+      if (box && missing.length === 0) box.classList.add('hidden');
+      return { answered, missing };
+    }
+
+    function hideWarning() {
+      const box = document.getElementById('quiz-warning');
+      if (box) box.classList.add('hidden');
+      document.querySelectorAll('#quiz-container .q-missing').forEach((el) => el.classList.remove('q-missing'));
+    }
+
+    function showMissingWarning(missing) {
+      // 답·해설은 어떤 경우에도 열지 않음
+      quizData.forEach((q) => {
+        document.getElementById(`exp-${q.id}`).classList.add('hidden');
+        const tag = document.getElementById(`q-result-tag-${q.id}`);
+        if (tag) tag.classList.add('hidden');
+        const sa = document.getElementById(`short-answer-${q.id}`);
+        if (sa) sa.classList.add('hidden');
+      });
+
+      document.querySelectorAll('#quiz-container .q-missing').forEach((el) => el.classList.remove('q-missing'));
+      missing.forEach((id) => {
+        const card = document.getElementById(`q-card-${id}`);
+        if (card) card.classList.add('q-missing');
+      });
+
+      const box = document.getElementById('quiz-warning');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <p class="font-extrabold mb-1 text-[13px] sm:text-sm">
+          ⚠️ 아직 답하지 않은 문항 :
+          ${missing.map((id) => `<span class="inline-block bg-white border border-rose-300 rounded-md px-1.5 text-[11px] sm:text-xs text-rose-800 mx-0.5">${id}번</span>`).join('')}
+        </p>
+        <p class="text-[11px] sm:text-sm text-rose-800/90">10문항을 <strong>모두</strong> 답해야 정답과 해설이 열립니다.<span class="hidden sm:inline"> 빨간 테두리로 표시된 문항부터 답을 적어 주세요.</span></p>
+      `;
+
+      const first = document.getElementById(`q-card-${missing[0]}`);
+      if (first) {
+        const headerH = document.querySelector('header').getBoundingClientRect().height;
+        const targetY = window.scrollY + first.getBoundingClientRect().top - headerH - 12;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+        const input = document.getElementById(`short-${missing[0]}`);
+        if (input) setTimeout(() => input.focus({ preventScroll: true }), 450);
+      }
+    }
+
+    function gradeQuiz() {
+      // ① 먼저 검사: 빈 문항이 하나라도 있으면 채점·해설을 열지 않고 막기
+      const missing = collectMissing();
+      if (missing.length > 0) {
+        showMissingWarning(missing);
+        return;
+      }
+      hideWarning();
+
+      let correctCount = 0;
+      quizData.forEach((q) => {
+        const tag = document.getElementById(`q-result-tag-${q.id}`);
+        tag.classList.remove('hidden');
+
+        if (q.type === 'short') {
+          const input = document.getElementById(`short-${q.id}`);
+          const value = input ? input.value.trim() : '';
+          const isCorrect = isShortCorrect(q, value);
+          if (isCorrect) correctCount++;
+
+          tag.textContent = isCorrect ? '⭕ 정답' : '❌ 오답';
+          tag.className = `text-xs font-black px-2.5 py-0.5 rounded ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`;
+
+          if (input) {
+            input.classList.remove('border-stone-300', 'border-rose-500', 'border-emerald-600', 'bg-rose-50', 'bg-emerald-50');
+            input.classList.add(isCorrect ? 'border-emerald-600' : 'border-rose-500');
+            input.classList.add(isCorrect ? 'bg-emerald-50' : 'bg-rose-50');
+            input.readOnly = true;
+          }
+          const state = document.getElementById(`short-state-${q.id}`);
+          if (state) {
+            state.textContent = isCorrect ? '⭕ 정답' : '❌ 오답';
+            state.className = `text-xs font-black ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+          }
+          document.getElementById(`short-answer-${q.id}`).classList.remove('hidden');
+        } else {
+          const chosen = userAnswers[q.id];
+          const isCorrect = (chosen === q.answer);
+          if (isCorrect) correctCount++;
+
+          if (isCorrect) {
+            tag.textContent = '⭕ 정답';
+            tag.className = 'text-xs font-black px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800';
+          } else {
+            tag.textContent = `❌ 오답 (정답: ${q.answer + 1}번)`;
+            tag.className = 'text-xs font-black px-2.5 py-0.5 rounded bg-rose-100 text-rose-800';
+          }
+
+          document.querySelectorAll(`.opt-btn-${q.id}`).forEach((btn, idx) => {
+            if (idx === q.answer) {
+              btn.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-50');
+            } else if (idx === chosen && !isCorrect) {
+              btn.classList.add('ring-2', 'ring-rose-500', 'bg-rose-50');
+            }
+          });
+        }
+
+        document.getElementById(`exp-${q.id}`).classList.remove('hidden');
+      });
+
+      const badge = document.getElementById('quiz-score-badge');
+      badge.classList.remove('hidden');
+      badge.textContent = `점수: ${correctCount * 10} / 100점 (${correctCount}/10문제 정답)`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      document.getElementById('quiz-score-badge').classList.add('hidden');
+      hideWarning();
+      renderQuiz();
+    }
+
+    function chooseDebateSide(side) {
+      document.getElementById('debate-stance-select').value = side;
+      const cardPro = document.getElementById('debate-card-pro');
+      const cardCon = document.getElementById('debate-card-con');
+      const badgePro = document.getElementById('badge-pro');
+      const badgeCon = document.getElementById('badge-con');
+
+      cardPro.classList.toggle('ring-2', side === 'pro');
+      cardPro.classList.toggle('ring-blue-600', side === 'pro');
+      badgePro.classList.toggle('hidden', side !== 'pro');
+
+      cardCon.classList.toggle('ring-2', side === 'con');
+      cardCon.classList.toggle('ring-rose-600', side === 'con');
+      badgeCon.classList.toggle('hidden', side !== 'con');
+      saveDebate(true);
+    }
+
+    function updateEssayCount() {
+      const txt = document.getElementById('debate-essay').value;
+      document.getElementById('char-counter').textContent = `${txt.length}자 작성됨`;
+      saveDebate(true);
+    }
+
+    function saveDebate(silent = false) {
+      const data = {
+        name: document.getElementById('student-name').value,
+        stance: document.getElementById('debate-stance-select').value,
+        essay: document.getElementById('debate-essay').value
+      };
+      localStorage.setItem('agwan_debate_save', JSON.stringify(data));
+      updatePrintContent(data);
+      if (!silent) {
+        const toast = document.getElementById('save-toast');
+        toast.textContent = '✅ 토론문이 안전하게 저장되었습니다!';
+        setTimeout(() => { toast.textContent = ''; }, 3000);
+      }
+    }
+
+    function loadDebate() {
+      const saved = JSON.parse(localStorage.getItem('agwan_debate_save') || 'null');
+      if (saved) {
+        document.getElementById('student-name').value = saved.name || '';
+        document.getElementById('debate-stance-select').value = saved.stance || '';
+        document.getElementById('debate-essay').value = saved.essay || '';
+        if (saved.stance) chooseDebateSide(saved.stance);
+        updateEssayCount();
+        updatePrintContent(saved);
+      }
+    }
+
+    function clearDebate() {
+      if (!confirm('작성한 토론 내용을 모두 지우시겠습니까?')) return;
+      localStorage.removeItem('agwan_debate_save');
+      document.getElementById('student-name').value = '';
+      document.getElementById('debate-stance-select').value = '';
+      document.getElementById('debate-essay').value = '';
+      chooseDebateSide('');
+      updateEssayCount();
+    }
+
+    function updatePrintContent(data) {
+      const stanceMap = {
+        pro: '찬성 (불가피한 선택이었다)',
+        con: '반대 (자주권을 훼손한 잘못된 결정이었다)',
+        neutral: '절충 (양면성을 지닌 복합적 사건이다)'
+      };
+      document.getElementById('print-meta').textContent =
+        `작성자: ${data.name || '미입력'}   |   선택 입장: ${stanceMap[data.stance] || '미선택'}`;
+      document.getElementById('print-essay-body').textContent =
+        data.essay || '(작성된 내용이 없습니다)';
+    }
+
+    renderQuiz();
+    loadDebate();
+    goToUnit(1);
+    goToPage(1);
+  </script>
+</body>
+</html>
