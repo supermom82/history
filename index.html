@@ -65,8 +65,42 @@
         width: 100%;
         padding: 20px;
         background: white;
+        display: block !important;
       }
       .no-print { display: none !important; }
+
+      /* 5페이지 토론문 인쇄: 본문·헤더는 인쇄 영역만 남기고 제외 */
+      body:not(.print-page6) header,
+      body:not(.print-page6) main,
+      body:not(.print-page6) .pb-20 { display: none !important; }
+
+      /* 6페이지(1~3P 총정리) 전용 인쇄 모드 */
+      body.print-page6 * { visibility: hidden; }
+      body.print-page6 #page-6, body.print-page6 #page-6 * { visibility: visible; }
+      body.print-page6 #page-6 {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body.print-page6 #page-6 > div {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      body.print-page6 #print-area { display: none !important; }
+      body.print-page6 .no-print { display: none !important; }
+      body.print-page6 .rev-block { break-inside: avoid; page-break-inside: avoid; }
+      body.print-page6 .rev-card { break-inside: auto; }
+      body.print-page6 #page-6 h2,
+      body.print-page6 #page-6 h3,
+      body.print-page6 #page-6 h4 { break-after: avoid; page-break-after: avoid; }
+      body.print-page6 .rev-row { break-inside: avoid; page-break-inside: avoid; }
+      body.print-page6 thead { display: table-header-group; }
     }
   </style>
 </head>
@@ -89,7 +123,7 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <span id="page-indicator" class="bg-white/10 text-amber-200 text-[11px] sm:text-xs font-extrabold px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg border border-white/15 whitespace-nowrap">
-          1 / 5 페이지
+          1 / 6 페이지
         </span>
       </div>
     </div>
@@ -114,7 +148,7 @@
       </div>
     </nav>
 
-    <!-- 5개 페이지 내비게이션 탭 -->
+    <!-- 6개 페이지 내비게이션 탭 -->
     <nav id="page-nav" class="bg-[#142038] border-t border-white/10">
       <div class="max-w-4xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar gap-1">
         <button onclick="goToPage(1)" id="nav-1" class="nav-btn whitespace-nowrap px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-extrabold border-b-2 border-amber-400 text-amber-300 transition">
@@ -131,6 +165,9 @@
         </button>
         <button onclick="goToPage(5)" id="nav-5" class="nav-btn whitespace-nowrap px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-300 hover:text-white transition">
           5P · 찬반토론 광장
+        </button>
+        <button onclick="goToPage(6)" id="nav-6" class="nav-btn whitespace-nowrap px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          6P · 1~3P 총정리
         </button>
       </div>
     </nav>
@@ -723,6 +760,344 @@
       </div>
     </section>
 
+    <!-- ==================== PAGE 6: 1·2·3페이지 총정리 (복습) ==================== -->
+    <section id="page-6" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-8">
+
+        <!-- 6페이지 머리말 -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 bg-amber-100 text-amber-900 text-xs font-extrabold rounded-full border border-amber-300">
+              PAGE 06 · 1~3P 복습 총정리
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="hidden sm:inline text-xs font-bold text-stone-400">1·2·3페이지 핵심만 한 장에</span>
+              <button onclick="printReview()" class="no-print bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold px-3.5 py-2 rounded-xl border border-stone-300 transition">
+                🖨️ 총정리 인쇄하기
+              </button>
+            </div>
+          </div>
+
+          <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900 mb-3">
+            아관파천, 한 장으로 총정리!
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed bg-stone-50 p-4 rounded-xl border border-stone-200">
+            1페이지(<strong>전개·결말</strong>), 2페이지(<strong>원인·배경과 탈출 과정</strong>), 3페이지(<strong>핵심 인물</strong>)에서 배운 내용을 복습용으로 모았어요.
+            시험 전날이나 수업 끝나고 <strong>5분만 훑어보면</strong> 아관파천이 머릿속에 한 번에 정리됩니다.
+          </p>
+        </div>
+
+        <!-- ① 4단계 흐름 -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2">
+            <span>🔁</span> 한눈에 보는 아관파천 4단계 흐름
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- ① 배경·원인 -->
+            <div class="rev-block rounded-2xl p-5 border-2 border-rose-200 bg-rose-50/30 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black px-2.5 py-0.5 rounded bg-rose-700 text-white">① 배경 · 원인</span>
+                <span class="text-xs font-bold text-rose-800">1895년 봄 ~ 1896년 초</span>
+              </div>
+              <h4 class="font-serif-kr text-lg font-black text-slate-900">왜 궁궐을 떠나야 했나?</h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li><strong>삼국간섭(1895.4)</strong> 뒤 고종·명성황후는 일본을 견제하려고 러시아를 끌어들이는 <strong>친러 정책</strong>을 펼침</li>
+                <li><strong>을미사변(1895.10)</strong> — 일본 공사 미우라 고로의 지휘로 경복궁에 난입해 명성황후 시해 → 고종은 “다음은 나”라는 생명의 위협을 느낌</li>
+                <li><strong>춘생문 사건(1895.11)</strong> — 고종 구출 시도가 내통자 때문에 실패 → 감시가 더 삼엄해짐</li>
+                <li><strong>단발령·을미의병(1895말~1896초)</strong> — 친위대가 지방으로 파견되며 <strong>경복궁 경비가 허술해진 틈</strong>이 생김</li>
+              </ul>
+            </div>
+
+            <!-- ② 탈출·시작 -->
+            <div class="rev-block rounded-2xl p-5 border-2 border-indigo-200 bg-indigo-50/30 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black px-2.5 py-0.5 rounded bg-indigo-600 text-white">② 탈출 · 시작</span>
+                <span class="text-xs font-bold text-indigo-800">1896. 2. 11 새벽</span>
+              </div>
+              <h4 class="font-serif-kr text-lg font-black text-slate-900">궁녀 가마를 타고 러시아 공사관으로</h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li><strong>2월 10일</strong> — 러시아 공사 베베르가 인천에 정박 중이던 군함 수병 약 100여 명을 정동 공사관으로 비밀리에 불러 경비를 세움</li>
+                <li>친러 성향의 <strong>이범진·이완용</strong> 등이 베베르와 비밀리에 계획을 세움</li>
+                <li><strong>2월 11일 동트기 전</strong>, 고종과 왕세자가 각각 <strong>궁녀 가마(교자)</strong>에 나누어 타고 상궁들의 호위를 받으며 경복궁 북서쪽 문 <strong>영추문</strong>을 통과</li>
+                <li><strong>엄상궁</strong>이 안팎에서 이 탈출을 도움</li>
+                <li>도착하자 베베르가 직접 영접, 고종은 즉시 <strong>“역적들을 처단하고 백성을 구하라”</strong>는 조칙을 내림</li>
+              </ul>
+            </div>
+
+            <!-- ③ 공관 시절 -->
+            <div class="rev-block rounded-2xl p-5 border-2 border-amber-200 bg-amber-50/40 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black px-2.5 py-0.5 rounded bg-amber-600 text-white">③ 공관 시절</span>
+                <span class="text-xs font-bold text-amber-800">1896. 2 ~ 1897. 2 (약 1년)</span>
+              </div>
+              <h4 class="font-serif-kr text-lg font-black text-slate-900">공사관에서 나랏일을 보다</h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li><strong>친일 내각(김홍집 내각) 붕괴</strong> — 역적으로 규정되어 총리대신 김홍집과 어윤중 등이 피살</li>
+                <li>백성의 반발을 산 <strong>단발령을 공식 철회</strong>하고 친러·친미 성향의 새 내각 구성</li>
+                <li><strong>러시아</strong>는 보호를 대가로 두만강·압록강 유역의 <strong>삼림 채벌권과 광산 채굴권</strong> 확보</li>
+                <li>미국·영국·프랑스·독일 등 열강도 <strong>최혜국 대우</strong>를 내세워 철도 부설권·금광 채굴권 등 이권을 경쟁적으로 요구</li>
+                <li>서재필이 <strong>독립신문</strong>을 창간하고 <strong>독립협회</strong>를 조직 → 외세 의존 비판, 환궁·자주국권 여론 확산</li>
+              </ul>
+            </div>
+
+            <!-- ④ 결말·의의 -->
+            <div class="rev-block rounded-2xl p-5 border-2 border-emerald-200 bg-emerald-50/30 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black px-2.5 py-0.5 rounded bg-emerald-700 text-white">④ 결말 · 의의</span>
+                <span class="text-xs font-bold text-emerald-800">1897. 2. 20 / 1897. 10</span>
+              </div>
+              <h4 class="font-serif-kr text-lg font-black text-slate-900">궁궐로 돌아와 대한제국을 세우다</h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li>독립협회와 유생·백성이 <strong>“하루빨리 궁궐로 돌아와 자주독립을 지켜야 한다”</strong>며 환궁 요구 운동을 벌임</li>
+                <li><strong>1897년 2월 20일</strong>, 고종이 외국 공사관과 가까운 <strong>경운궁(현 덕수궁)으로 환궁</strong>하며 아관파천이 끝남</li>
+                <li>같은 해 10월 연호를 <strong>‘광무’</strong>로 고치고 <strong>대한제국</strong>을 선포</li>
+                <li><strong>의의와 한계</strong> — 목숨을 구하고 친일 내각을 무너뜨렸지만, 외국 공사관에 머무는 동안 <strong>조선의 자주권은 크게 흔들리고 이권이 넘어감</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ② 핵심 연표 -->
+        <div class="space-y-3 pt-2">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2">
+            <span>🗓️</span> 1·2페이지 핵심 연표
+          </h3>
+
+          <div class="rev-card rounded-2xl border border-stone-200 overflow-hidden">
+            <div class="hidden md:grid md:grid-cols-[8.5rem_9.5rem_1fr] bg-[#1b2a4a] text-white text-xs sm:text-sm font-extrabold">
+              <div class="px-4 py-2.5">시기</div>
+              <div class="px-4 py-2.5">사건</div>
+              <div class="px-4 py-2.5">핵심 내용</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-rose-800 text-xs md:text-[13px]">1895. 4</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">삼국간섭</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">삼국간섭</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">러시아·프랑스·독일의 압력으로 일본이 랴오둥반도에서 물러남 → 고종·명성황후가 친러 정책 추진</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-rose-800 text-xs md:text-[13px]">1895. 10</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">을미사변</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">을미사변</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">일본 공사 미우라 고로의 지휘로 경복궁에 난입해 명성황후 시해 → 고종의 신변 위협</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-amber-800 text-xs md:text-[13px]">1895. 11</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">춘생문 사건</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">춘생문 사건</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">친러·친미파가 고종 구출을 시도했으나 내통자 때문에 실패 → 일본과 친일 내각의 감시가 삼엄해짐</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-amber-800 text-xs md:text-[13px]">1895말~1896초</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">을미개혁·을미의병</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">을미개혁·을미의병</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">단발령 강행 → 유생·백성이 전국에서 의병 봉기 → 진압을 위해 친위대가 지방으로 파견되어 경복궁 경비가 허술해짐</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-indigo-800 text-xs md:text-[13px]">1896. 2. 10</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">사전 준비</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">사전 준비</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">베베르가 인천에 정박한 러시아 군함 수병 약 100여 명을 정동 공사관으로 비밀리에 불러들여 경비 태세를 갖춤</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-amber-50/70">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-indigo-800 text-xs md:text-[13px]">1896. 2. 11</span><span class="md:hidden ml-2 font-extrabold text-[#1b2a4a] text-sm">아관파천</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-[#1b2a4a] text-sm">아관파천</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-800 font-semibold leading-relaxed">고종과 왕세자가 궁녀 가마를 타고 새벽에 영추문을 지나 정동 러시아 공사관으로 거처를 옮김 (약 1년간 체류)</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-indigo-800 text-xs md:text-[13px]">1896. 2. 11 직후</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">정국 반전</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">정국 반전</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">친일 김홍집 내각 붕괴(김홍집·어윤중 피살), 단발령 철회, 친러·친미 성향 새 내각 구성</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-amber-800 text-xs md:text-[13px]">1896 ~ 1897</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">공관 시절</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">공관 시절</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">러시아의 삼림 채벌권·광산 채굴권, 열강의 최혜국 대우·철도 부설권 요구 → 자주권 약화, 이권 침탈 심화</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-amber-800 text-xs md:text-[13px]">1896</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">독립신문·독립협회</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">독립신문·독립협회</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">서재필이 『독립신문』을 창간하고 독립협회를 조직 → 외세 의존 비판, 환궁·자주국권 여론 확산</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-amber-50/70">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-emerald-800 text-xs md:text-[13px]">1897. 2. 20</span><span class="md:hidden ml-2 font-extrabold text-[#1b2a4a] text-sm">경운궁 환궁</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-[#1b2a4a] text-sm">경운궁 환궁</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-800 font-semibold leading-relaxed">고종이 경운궁(현 덕수궁)으로 환궁 → 아관파천 종결</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-emerald-800 text-xs md:text-[13px]">1897. 10</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">대한제국 선포</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">대한제국 선포</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">연호를 ‘광무’로 고치고 대한제국을 선포</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ② 원인 → 결과 비교 -->
+        <div class="space-y-3">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2">
+            <span>🔗</span> 원인 → 결과로 이어 보기
+          </h3>
+          <p class="text-xs text-slate-500 -mt-1">왼쪽 일이 일어나서 오른쪽 결과가 생겼어요. 화살표 방향으로 읽으면 사건이 저절로 이어집니다.</p>
+
+          <div class="rev-card rounded-2xl border border-stone-200 overflow-hidden">
+            <div class="hidden md:grid md:grid-cols-[1fr_2.5rem_1.4fr] bg-[#1b2a4a] text-white text-xs sm:text-sm font-extrabold">
+              <div class="px-4 py-2.5">원인 · 사건</div>
+              <div class="px-2 py-2.5 text-center text-amber-300">→</div>
+              <div class="px-4 py-2.5">그래서 생긴 결과</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-slate-900 text-sm">삼국간섭 (1895.4)</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span>일본을 견제하려고 러시아에 기대는 <strong>친러 정책</strong>을 펼침</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-slate-900 text-sm">을미사변 (1895.10)</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span>“다음 차례는 나일 수 있다”는 공포 → <strong>탈출(아관파천) 결심</strong></div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-slate-900 text-sm">춘생문 사건 실패 (1895.11)</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span>감시가 삼엄해져 <strong>궁녀 가마를 쓴 한밤중 비밀 작전</strong>으로 바뀜</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-slate-900 text-sm">단발령 · 을미의병</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span>친위대가 지방으로 파견 → <strong>경복궁 경비 허술</strong> → 탈출 성공의 틈</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-amber-50/70">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-[#1b2a4a] text-sm">아관파천 (1896.2.11)</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-800 font-semibold leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span>친일 내각 붕괴, 단발령 철회, 친러·친미 내각 출범</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-slate-900 text-sm">외국 공사관 체류 (약 1년)</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span>러시아·열강의 이권 침탈, <strong>자주권 약화</strong></div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-slate-900 text-sm">독립협회·백성의 환궁 요구</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span>1897.2.20 <strong>경운궁 환궁</strong> → 그해 10월 <strong>대한제국 선포</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ③ 인물 한눈에 보기 -->
+        <div class="space-y-3">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2">
+            <span>👤</span> 3페이지 핵심 인물 한눈에 보기 <span class="text-sm font-bold text-stone-400">(7명)</span>
+          </h3>
+
+          <div class="rev-card rounded-2xl border border-stone-200 overflow-hidden">
+            <div class="hidden md:grid md:grid-cols-[9.5rem_1fr_1.7fr] bg-[#1b2a4a] text-white text-xs sm:text-sm font-extrabold">
+              <div class="px-4 py-2.5">인물</div>
+              <div class="px-4 py-2.5">소속 · 입장</div>
+              <div class="px-4 py-2.5">핵심 역할 (한 줄)</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-indigo-50/40">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">고종</span><span class="text-[11px] font-bold text-indigo-800">1852~1919</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-indigo-600 text-white text-[11px] font-black">조선 국왕 · 당사자</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-indigo-600 text-white text-[11px] font-black whitespace-nowrap">조선 국왕 · 당사자</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">을미사변 뒤 러시아 공사관으로 피신을 결단하고, 환궁 뒤 대한제국을 선포한 국왕</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-fuchsia-50/30">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">엄상궁</span><span class="text-[11px] font-bold text-fuchsia-800">1854~1911</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-fuchsia-700 text-white text-[11px] font-black">고종을 지킨 상궁 · 훗날 순헌황귀비</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-fuchsia-700 text-white text-[11px] font-black">고종을 지킨 상궁 · 훗날 순헌황귀비</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">궁녀 가마 탈출을 안팎에서 도우며 고종을 보필, 훗날 진명여학교·양정의숙 설립에 힘을 보탬</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-sky-50/30">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">베베르</span><span class="text-[11px] font-bold text-sky-800">Karl Waeber</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-sky-700 text-white text-[11px] font-black">주한 러시아 공사</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-sky-700 text-white text-[11px] font-black whitespace-nowrap">주한 러시아 공사</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">고종의 피신을 수락·설계하고 수병을 동원해 공사관을 지켰으며, 파천 뒤 러시아 이권 확보에 막강한 영향력 행사</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-stone-50/70">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">이범진</span><span class="text-[11px] font-bold text-stone-500">1852~1911</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-emerald-700 text-white text-[11px] font-black">친러파 핵심 기획자</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-emerald-700 text-white text-[11px] font-black whitespace-nowrap">친러파 핵심 기획자</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">베베르와 함께 탈출 작전을 주도, 파천 뒤 법부대신·경무사를 겸임하며 친일파 숙청과 새 정권 수립을 이끎</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-stone-50/70">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">이완용</span><span class="text-[11px] font-bold text-stone-500">1858~1926</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-emerald-700 text-white text-[11px] font-black">친미·친러파 가담자</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-emerald-700 text-white text-[11px] font-black whitespace-nowrap">친미·친러파 가담자</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">이범진과 함께 파천 실행에 깊숙이 가담, 파천 뒤 외부대신·학부대신으로 실세 활동 (훗날 을사오적으로 변절)</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-rose-50/30">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">김홍집</span><span class="text-[11px] font-bold text-rose-800">1842~1896</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-rose-700 text-white text-[11px] font-black">친일 내각 총리대신</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-rose-700 text-white text-[11px] font-black whitespace-nowrap">친일 내각 총리대신</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">일본의 압력 속에 을미 내각을 이끌며 단발령을 추진, 파천 당일 광화문 앞에서 분노한 군중과 순검에게 피살</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-amber-50/40">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">서재필·독립협회</span><span class="text-[11px] font-bold text-amber-800">1864~1951</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-amber-600 text-white text-[11px] font-black">자주독립 · 환궁 운동</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-amber-600 text-white text-[11px] font-black whitespace-nowrap">자주독립 · 환궁 운동</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">독립신문 창간·독립협회 조직으로 외세 의존을 비판하고, 고종의 조속한 환궁과 자주국권 수호 여론을 확산</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 한 줄 암기 + 인쇄 -->
+        <div class="space-y-4">
+          <div class="rev-block bg-[#1b2a4a] text-white rounded-2xl p-6 space-y-2">
+            <span class="inline-block px-2.5 py-0.5 bg-amber-400 text-slate-900 text-xs font-black rounded-md">오늘의 한 줄 암기</span>
+            <p class="font-serif-kr text-base sm:text-lg font-bold leading-relaxed">
+              1896년 2월 11일, 고종은 궁녀 가마를 타고 영추문을 나와 러시아 공사관으로 갔고,<br class="hidden sm:block" />
+              1년 뒤인 1897년 2월 20일 경운궁으로 돌아와 그해 10월 <span class="text-amber-300">대한제국</span>을 선포했다.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <p class="no-print text-xs text-slate-500 leading-relaxed">
+              🖨️ 인쇄하면 이 총정리 페이지만 깔끔하게 A4로 출력됩니다. (탭·버튼은 인쇄되지 않아요)
+            </p>
+            <button onclick="printReview()" class="no-print bg-[#1b2a4a] hover:bg-slate-800 text-white font-extrabold text-sm px-6 py-3 rounded-xl shadow-md transition">
+              🖨️ 총정리 인쇄하기
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- 하단 이전/다음 페이지 이동 버튼 -->
     <div class="flex items-center justify-between pt-2 no-print">
       <button onclick="prevPage()" id="btn-prev-page" class="bg-white hover:bg-stone-100 text-slate-700 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl border border-stone-300 shadow-xs disabled:opacity-40">
@@ -786,7 +1161,7 @@
     let currentPage = 1;
     let currentUnit = 1;
     let maskOn = false;
-    const totalPages = 5;
+    const totalPages = 6;
 
     // 한국사능력검정시험 기출 유형 10문제 (기본 7문제 + 심화 3문제 · 그중 4·5·6번은 주관식)
     const quizData = [
@@ -945,6 +1320,7 @@
           nav.classList.add('border-transparent', 'text-slate-300', 'font-bold');
         }
       }
+      document.body.classList.toggle('print-page6', pageNum === 6);
       document.getElementById('page-indicator').textContent = `${pageNum} / ${totalPages} 페이지`;
       document.getElementById('btn-prev-page').disabled = (pageNum === 1);
       document.getElementById('btn-next-page').disabled = (pageNum === totalPages);
@@ -966,6 +1342,7 @@
       t1.className = (unit === 1) ? activeCls : idleCls;
       t2.className = (unit === 2) ? activeCls : idleCls;
 
+      document.body.classList.toggle('print-page6', unit === 1 && currentPage === 6);
       document.getElementById('page-indicator').textContent =
         (unit === 1) ? `${currentPage} / ${totalPages} 페이지` : 'Unit 2 · 2주차 예정';
       document.getElementById('btn-prev-page').disabled = (unit !== 1) || (currentPage === 1);
@@ -1020,6 +1397,11 @@
 
     function nextPage() {
       if (currentPage < totalPages) goToPage(currentPage + 1);
+    }
+
+    /* ══════════ 6페이지 총정리 인쇄 (이 페이지만 출력) ══════════ */
+    function printReview() {
+      window.print();
     }
 
     function renderQuiz() {
