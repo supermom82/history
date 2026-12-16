@@ -74,10 +74,12 @@
       body:not(.print-page6) main,
       body:not(.print-page6) .pb-20 { display: none !important; }
 
-      /* 6페이지(1~3P 총정리) 전용 인쇄 모드 */
+      /* 6페이지(1~3P 총정리) 전용 인쇄 모드 — Unit 1(#page-6) · Unit 2(#u2-page-6) 공통 */
       body.print-page6 * { visibility: hidden; }
-      body.print-page6 #page-6, body.print-page6 #page-6 * { visibility: visible; }
-      body.print-page6 #page-6 {
+      body.print-page6 #page-6, body.print-page6 #page-6 *,
+      body.print-page6 #u2-page-6, body.print-page6 #u2-page-6 * { visibility: visible; }
+      body.print-page6 #page-6,
+      body.print-page6 #u2-page-6 {
         position: absolute;
         left: 0;
         top: 0;
@@ -87,7 +89,8 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      body.print-page6 #page-6 > div {
+      body.print-page6 #page-6 > div,
+      body.print-page6 #u2-page-6 > div {
         border: 0 !important;
         box-shadow: none !important;
         padding: 0 !important;
@@ -98,7 +101,10 @@
       body.print-page6 .rev-card { break-inside: auto; }
       body.print-page6 #page-6 h2,
       body.print-page6 #page-6 h3,
-      body.print-page6 #page-6 h4 { break-after: avoid; page-break-after: avoid; }
+      body.print-page6 #page-6 h4,
+      body.print-page6 #u2-page-6 h2,
+      body.print-page6 #u2-page-6 h3,
+      body.print-page6 #u2-page-6 h4 { break-after: avoid; page-break-after: avoid; }
       body.print-page6 .rev-row { break-inside: avoid; page-break-inside: avoid; }
       body.print-page6 thead { display: table-header-group; }
     }
@@ -137,7 +143,7 @@
         </button>
         <button onclick="goToUnit(2)" id="unit-tab-2"
           class="unit-tab whitespace-nowrap px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 border border-white/10 hover:text-white transition">
-          Unit 2 · 을사늑약 <span class="opacity-70">(2주차 예정)</span>
+          Unit 2 · 을사늑약 <span class="opacity-70 font-bold">(2주차)</span>
         </button>
         <span class="ml-auto hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-bold text-slate-400 pl-2">
           🗓️ 유닛당 약 1주 학습 과정 · 총 2유닛
@@ -1109,49 +1115,950 @@
     </div>
     </div><!-- /unit-1-wrap -->
 
-    <!-- ==================== UNIT 2: 을사늑약 (2주차 예정·준비 중) ==================== -->
-    <section id="unit-2-section" class="page-section hidden">
-      <div class="bg-white rounded-2xl p-8 sm:p-12 shadow-sm border border-stone-200 text-center space-y-6">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-stone-100 border border-stone-200 flex items-center justify-center text-3xl">
-          🔒
-        </div>
-        <div class="space-y-2">
-          <span class="inline-block px-3 py-1 bg-stone-100 text-stone-600 text-[11px] font-extrabold rounded-full border border-stone-200">
-            UNIT 2 · 을사늑약 · 2주차 예정
+    <!-- ==================== UNIT 2: 을사늑약 (2주차) ==================== -->
+    <div id="unit-2-wrap" class="space-y-6 hidden">
+
+    <!-- ==================== PAGE 1: 을사늑약의 전개 과정과 결말 ==================== -->
+    <section id="u2-page-1" class="page-section space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-indigo-50 text-indigo-800 text-xs font-extrabold rounded-full border border-indigo-200">
+            PAGE 01 · 사건의 흐름과 결말
           </span>
-          <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900">
-            2주차 학습 예정 · 아직 준비 중입니다.
-          </h2>
+          <span class="text-xs font-bold text-stone-400">1905년 11월 17일 ~ 1910년 8월 29일</span>
         </div>
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
-          Unit 1 아관파천을 1주 동안 먼저 공부한 뒤 이어갈 예정이에요.
+
+        <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900 mb-3">
+          을사늑약의 전개 과정과 어떻게 끝났을까?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed bg-stone-50 p-4 rounded-xl border border-stone-200">
+          <span class="hl"><strong>을사늑약(乙巳勒約)</strong></span>이란 1905년(을사년) 11월 17일, 일본이 <span class="hl"><strong>경운궁 중명전</strong></span>에서 군대의 힘으로 위협하며 강제로 맺게 한 조약입니다. ‘늑약’은 ‘억지로 강제로 맺은 약속’이라는 뜻이에요. 이 조약으로 대한제국은 <span class="hl"><strong>외교권을 빼앗기고 통감부가 설치되는</strong></span> 큰 시련을 겪었습니다.
         </p>
-        <div class="max-w-md mx-auto bg-stone-50 border border-stone-200 rounded-2xl p-5 text-left space-y-2">
-          <p class="text-xs font-extrabold text-stone-500">📚 2주차에 다룰 내용</p>
-          <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
-            <li>을사늑약(1905)이 맺어지게 된 배경</li>
-            <li>조약의 주요 내용과 나라의 주권이 잃어가는 과정</li>
-            <li>이에 맞선 저항과 국권 회복 운동</li>
-          </ul>
-          <p class="text-[11px] text-stone-500 pt-1">학습 내용은 다음 주에 직접 정리해서 채워 드릴게요.</p>
+
+        <!-- 단계별 전개 타임라인 -->
+        <div class="mt-7 space-y-5">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2">
+            <span>📜</span> 시간순 전개 과정
+          </h3>
+
+          <div class="relative pl-6 border-l-2 border-indigo-300 space-y-6">
+            <!-- Step 1 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-indigo-600 border-4 border-white shadow"></span>
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <span class="text-xs font-extrabold text-indigo-700">1단계 · 1905년 11월 17일 · 경운궁 중명전</span>
+                <h4 class="font-extrabold text-slate-900 text-base mt-1">일본군의 포위 속에 열린 강제 체결</h4>
+                <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                  일본은 을사특사로 보낸 <span class="hl"><strong>이토 히로부미</strong></span>를 통해 대한제국의 외교권을 넘기라는 조약안을 내밀었습니다. 주한 일본 공사 <span class="hl"><strong>하야시 곤스케</strong></span>와 일본군은 경운궁을 겹겹이 에워싸고 대신들을 위협했어요. 회의에는 찬성하는 <span class="hl"><strong>박제순·이완용·이지용·이근택·권중현(을사오적)</strong></span> 다섯 명만 남아 강제로 서명했고, <span class="hl"><strong>고종은 끝까지 승인을 거부</strong></span>했습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-indigo-600 border-4 border-white shadow"></span>
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <span class="text-xs font-extrabold text-indigo-700">2단계 · 1905년 11월 18일 · 조약 공표</span>
+                <h4 class="font-extrabold text-slate-900 text-base mt-1">외교권 박탈과 통감부 설치</h4>
+                <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                  일본은 고종의 <span class="hl"><strong>재가(허락)를 받지 않은 채</strong></span> 다음 날 조약을 발표했습니다. 조약에 따라 대한제국은 <span class="hl"><strong>외국과 조약을 맺거나 외교관을 보낼 수 있는 외교권을 빼앗기고</strong></span>, 서울에는 일본이 파견한 <span class="hl"><strong>통감부</strong></span>가 설치되었습니다. 초대 통감은 이토 히로부미였어요. (이 조약은 ‘을사조약’·‘제2차 한일협약’이라고도 불러요.)
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-amber-500 border-4 border-white shadow"></span>
+              <div class="bg-amber-50/50 rounded-xl p-4 border border-amber-200">
+                <span class="text-xs font-extrabold text-amber-800">3단계 · 1905년 말 ~ 1910년 · 국권 회복 운동</span>
+                <h4 class="font-extrabold text-slate-900 text-base mt-1">저항의 물결, 그러나 이어지는 국권 상실</h4>
+                <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                  조약이 알려지자 장지연의 논설 <span class="hl"><strong>「시일야방성대곡」</strong></span>, 민영환의 자결, <span class="hl"><strong>을사의병</strong></span>이 잇달았습니다. 고종은 조약이 무효임을 세계에 알리려 <span class="hl"><strong>헤이그 특사(1907)</strong></span>를 파견했고, 이를 구실로 일본은 고종을 강제 퇴위시킨 뒤 <span class="hl"><strong>정미7조약</strong></span>과 <span class="hl"><strong>군대 해산</strong></span>까지 밀어붙였습니다. 결국 1910년 8월 29일 <span class="hl"><strong>한일병합조약(경술국치)</strong></span>으로 대한제국은 사라지고 말았습니다.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="pt-1">
-          <button onclick="goToUnit(1)" class="bg-[#1b2a4a] hover:bg-slate-800 text-white font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-md transition">
-            ← Unit 1 · 아관파천으로 돌아가기
+
+        <!-- 어떻게 이어졌는가 (결말) -->
+        <div class="mt-8 bg-[#1b2a4a] text-white rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 bg-amber-400 text-slate-900 text-xs font-black rounded-md">결말과 이후 변화</span>
+            <h3 class="font-serif-kr text-xl font-bold">을사늑약은 어떻게 이어졌을까?</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+              <h4 class="font-extrabold text-amber-300 mb-1.5">1. 조약이 알려지자 바로 터진 저항</h4>
+              <p class="text-slate-200 leading-relaxed">
+                황성신문에 <span class="hl"><strong>「시일야방성대곡」</strong></span>이 실리자 일본은 신문을 압수하고 장지연을 해직·투옥했습니다. 시종무관장 <span class="hl"><strong>민영환</strong></span>은 을사오적 처벌과 조약 폐기를 상소한 뒤 자결했고, 전국 각지에서는 <span class="hl"><strong>을사의병</strong></span>이 일어났습니다.
+              </p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-4 border border-white/15">
+              <h4 class="font-extrabold text-amber-300 mb-1.5">2. 헤이그 특사와 고종의 강제 퇴위</h4>
+              <p class="text-slate-200 leading-relaxed">
+                고종은 1907년 제2회 만국평화회의가 열린 헤이그에 <span class="hl"><strong>이상설·이준·이위종</strong></span>을 특사로 보내 을사늑약의 무효를 알리려 했습니다. 참석을 거부당한 가운데 이준은 헤이그에서 순국했고, 일본은 이를 구실로 그해 7월 <span class="hl"><strong>고종을 강제 퇴위</strong></span>시켰습니다. 이어 정미7조약으로 내정을 빼앗고 군대를 해산해 <span class="hl"><strong>정미의병</strong></span>이 일어났습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 📖 1페이지 어려운 낱말 풀이 -->
+        <div class="mt-8 pt-6 border-t-2 border-dashed border-stone-300">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2 mb-1">
+            <span>📖</span> 어려운 낱말 풀이
+          </h3>
+          <p class="text-xs text-slate-500 mb-4">이 페이지에 나오는 어려운 낱말을 초등학생 눈높이로 풀어 봤어요.</p>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">을사늑약 (乙巳勒約)</dt>
+              <dd class="text-slate-700 leading-relaxed">1905년(을사년)에 일본이 군대의 힘으로 대한제국을 위협해 강제로 맺게 한 조약이에요. ‘늑약’은 ‘억지로 강요한 약속’이라는 뜻입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">중명전</dt>
+              <dd class="text-slate-700 leading-relaxed">경운궁(현 덕수궁) 안에 있던 건물이에요. 1905년 11월 17일 이곳에서 을사늑약이 강제로 체결되었습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">외교권</dt>
+              <dd class="text-slate-700 leading-relaxed">다른 나라와 조약을 맺고 외교관을 보내 나라의 뜻을 전할 수 있는 권리예요. 을사늑약으로 이 권리를 일본에 빼앗겼습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">통감부</dt>
+              <dd class="text-slate-700 leading-relaxed">을사늑약으로 서울에 설치된 일본의 기관이에요. ‘통감’은 대한제국의 일을 감독하러 온 일본의 최고 관리로, 초대 통감은 이토 히로부미였습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">재가</dt>
+              <dd class="text-slate-700 leading-relaxed">임금이나 윗사람이 문서를 살펴보고 허락하는 것이에요. 일본은 고종의 재가도 없이 다음 날 조약을 발표했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">을사오적</dt>
+              <dd class="text-slate-700 leading-relaxed">을사늑약 체결에 찬성해 서명한 다섯 대신 박제순·이완용·이지용·이근택·권중현을 말해요. ‘나라를 팔아먹은 다섯 도적’이라는 뜻으로 붙은 이름입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">자결</dt>
+              <dd class="text-slate-700 leading-relaxed">스스로 목숨을 끊는 것이에요. 민영환은 나라가 기울어 가는 것을 막지 못한 책임을 지고 1905년 11월 30일 스스로 목숨을 끊으며 나라의 수치를 알렸습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">논설</dt>
+              <dd class="text-slate-700 leading-relaxed">신문이나 잡지에 시사 문제에 대한 생각을 논리적으로 쓴 글이에요. 장지연은 황성신문 논설 「시일야방성대곡」으로 을사늑약을 규탄했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">헤이그 특사</dt>
+              <dd class="text-slate-700 leading-relaxed">1907년 고종이 제2회 만국평화회의가 열린 네덜란드 헤이그에 비밀리에 보낸 사절이에요. 이상설·이준·이위종 세 사람이 을사늑약의 무효를 알리려 했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-indigo-900 mb-0.5">경술국치</dt>
+              <dd class="text-slate-700 leading-relaxed">1910년(경술년) 8월 29일 한일병합조약으로 대한제국의 국권을 완전히 빼앗긴 날이에요. ‘경술년의 나라가 망한 수치’라는 뜻입니다.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: 보충 — 왜, 어떻게 시작되었는가 ==================== -->
+    <section id="u2-page-2" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-rose-50 text-rose-800 text-xs font-extrabold rounded-full border border-rose-200">
+            PAGE 02 · 배경 심화 학습
+          </span>
+          <span class="text-xs font-bold text-stone-400">1페이지 보충 · 국제 정세부터 강제 체결까지</span>
+        </div>
+
+        <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900 mb-3">
+          을사늑약은 왜, 그리고 어떻게 맺어졌을까?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          한 나라의 외교권을 군대의 힘으로 빼앗는 조약이 가능했던 뒤에는, 일본이 전쟁을 치르며 한반도를 차지해 간 <span class="hl"><strong>국제 정세의 흐름</strong></span>과, 그 틈에 아무런 도움을 받을 곳이 없어진 <span class="hl"><strong>대한제국의 외로운 상황</strong></span>이 자리 잡고 있었습니다.
+        </p>
+
+        <!-- Part A: 왜 가능했는가 (4가지 배경) -->
+        <div class="mt-7 space-y-4">
+          <h3 class="text-lg font-extrabold text-rose-900 flex items-center gap-2">
+            <span>🔥</span> 왜 가능했을까? (4가지 결정적 배경)
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-rose-50/40 rounded-xl p-5 border border-rose-200">
+              <div class="text-xs font-black text-rose-700 mb-1">배경 01 · 러일전쟁 (1904. 2)</div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-2">한반도를 군사 요충지로 장악한 일본</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                조선과 만주를 두고 <span class="hl"><strong>러시아와 일본이 맞붙은 러일전쟁</strong></span>이 일어났습니다. 일본은 전쟁을 이유로 조선에 군대를 들여보내 인천·서울을 비롯한 한반도 곳곳을 <span class="hl"><strong>군사 요충지</strong></span>로 삼았습니다.
+              </p>
+            </div>
+
+            <div class="bg-rose-50/40 rounded-xl p-5 border border-rose-200">
+              <div class="text-xs font-black text-rose-700 mb-1">배경 02 · 한일의정서·제1차 한일협약 (1904. 2 / 1904. 8)</div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-2">군대 주둔에서 ‘고문 정치’까지</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                일본은 <span class="hl"><strong>한일의정서</strong></span>를 맺어 조선의 군사 요충지를 마음대로 쓸 수 있게 되었고, 이어 <span class="hl"><strong>제1차 한일협약</strong></span>으로 재정 고문 <span class="hl"><strong>메가타</strong></span>와 외교 고문 <span class="hl"><strong>스티븐스</strong></span>를 보내 대한제국의 외교와 재정을 쥐고 흔드는 <span class="hl"><strong>고문 정치</strong></span>를 펼쳤습니다.
+              </p>
+            </div>
+
+            <div class="bg-amber-50/40 rounded-xl p-5 border border-amber-200">
+              <div class="text-xs font-black text-amber-800 mb-1">배경 03 · 가쓰라-태프트 밀약·제2차 영일동맹 (1905. 7 / 1905. 8)</div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-2">일본의 조선 지배를 허락한 열강들</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                미국은 <span class="hl"><strong>가쓰라-태프트 밀약</strong></span>으로 필리핀에 대한 자국의 권리를 인정받는 대신 조선에 대한 일본의 지배를 허락했습니다. 영국도 <span class="hl"><strong>제2차 영일동맹</strong></span>으로 조선에서의 일본의 우월한 지위를 인정했습니다. 대한제국은 도움을 요청할 외교 상대를 잃어 갔습니다.
+              </p>
+            </div>
+
+            <div class="bg-amber-50/40 rounded-xl p-5 border border-amber-200">
+              <div class="text-xs font-black text-amber-800 mb-1">배경 04 · 포츠머스 조약 (1905. 9)</div>
+              <h4 class="font-extrabold text-slate-900 text-base mb-2">러시아가 물러나고 남은 것은 일본뿐</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                전쟁에서 이긴 일본과 러시아가 맺은 <span class="hl"><strong>포츠머스 조약</strong></span>에서 러시아는 조선에 대한 일본의 <span class="hl"><strong>우월한 지위</strong></span>를 인정했습니다. 그동안 일본을 견제하던 러시아마저 물러나자, 일본은 마음대로 조약을 강요할 수 있게 되었습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: 어떻게 시작되었는가 (강제 체결 작전) -->
+        <div class="mt-8 bg-slate-900 text-white rounded-2xl p-6 space-y-4">
+          <h3 class="font-serif-kr text-xl font-bold text-amber-300">
+            🌙 어떻게 시작되었을까? (을사늑약 강요 작전의 전말)
+          </h3>
+          <div class="space-y-3 text-sm text-slate-200 leading-relaxed">
+            <p>
+              <strong class="text-white">① 을사특사의 등장:</strong> 1905년 11월, 일본은 <span class="hl"><strong>이토 히로부미</strong></span>를 ‘을사특사’라는 이름으로 서울에 보내 대한제국에 조약안을 내밀었습니다. 이때 일본은 이미 한반도에 군대를 두고 있었습니다.
+            </p>
+            <p>
+              <strong class="text-white">② 중명전에 불려간 대신들:</strong> 11월 17일 경운궁 <span class="hl"><strong>중명전</strong></span>에 대신들을 불러 모은 뒤, <span class="hl"><strong>일본군이 궁궐 밖을 겹겹이 에워쌌습니다</strong></span>. 반대하는 대신들은 밖으로 내쫓고, 찬성하는 다섯 명만 남긴 채 외부대신 <span class="hl"><strong>박제순에게 서명을 강요</strong></span>했습니다.
+            </p>
+            <p>
+              <strong class="text-white">③ 발표와 승인 거부:</strong> 다음 날인 11월 18일, 일본은 <span class="hl"><strong>고종의 허락 없이</strong></span> 조약을 발표하고 <span class="hl"><strong>외교권을 빼앗고 통감부를 설치한다</strong></span>는 내용을 알렸습니다. 고종은 끝내 이 조약을 <span class="hl"><strong>승인하지 않았습니다</strong></span>.
+            </p>
+          </div>
+        </div>
+
+        <!-- 📖 2페이지 어려운 낱말 풀이 -->
+        <div class="mt-8 pt-6 border-t-2 border-dashed border-stone-300">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2 mb-1">
+            <span>📖</span> 어려운 낱말 풀이
+          </h3>
+          <p class="text-xs text-slate-500 mb-4">이 페이지에 나오는 어려운 낱말을 초등학생 눈높이로 풀어 봤어요.</p>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">러일전쟁</dt>
+              <dd class="text-slate-700 leading-relaxed">1904~1905년, 만주와 조선을 차지하려고 러시아와 일본이 싸운 전쟁이에요. 일본이 이기면서 한반도에 대한 일본의 힘이 훨씬 커졌습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">한일의정서</dt>
+              <dd class="text-slate-700 leading-relaxed">1904년 2월 러일전쟁이 시작되자마자 일본이 강제로 맺은 약속이에요. 일본이 조선의 군사 요충지를 마음대로 이용할 수 있게 되었습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">제1차 한일협약</dt>
+              <dd class="text-slate-700 leading-relaxed">1904년 8월에 맺은 협약이에요. 일본이 추천한 외국인 고문을 대한제국 정부에 두도록 하여 외교와 재정을 간섭했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">고문 정치</dt>
+              <dd class="text-slate-700 leading-relaxed">겉으로는 대한제국 정부가 다스리는 것처럼 보이지만, 일본이 보낸 ‘고문’들이 실제 결정을 쥐고 흔드는 일을 말해요. 고문은 도와주는 사람이 아니라 감시하고 조종하는 사람이었습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">밀약</dt>
+              <dd class="text-slate-700 leading-relaxed">다른 나라가 모르게 비밀리에 맺은 약속이에요. 가쓰라-태프트 밀약은 미국과 일본이 서로의 이해관계를 인정해 준 비밀 약속이었습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">제2차 영일동맹</dt>
+              <dd class="text-slate-700 leading-relaxed">1905년 8월 영국과 일본이 다시 맺은 동맹이에요. 영국은 조선에서 일본이 우월한 지위를 갖는 것을 인정했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">포츠머스 조약</dt>
+              <dd class="text-slate-700 leading-relaxed">1905년 9월 러일전쟁을 끝내려고 미국의 포츠머스에서 일본과 러시아가 맺은 조약이에요. 러시아는 조선에 대한 일본의 우월한 지위를 인정했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">을사특사</dt>
+              <dd class="text-slate-700 leading-relaxed">1905년(을사년) 11월 을사늑약을 강요하려고 일본이 서울에 보낸 특별 사절 이토 히로부미를 가리켜요. ‘특사’는 특별한 임무를 띠고 보내는 사절이라는 뜻입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">군사 요충지</dt>
+              <dd class="text-slate-700 leading-relaxed">전쟁에서 아주 중요한 위치에 있는 곳이에요. ‘요충지’는 꼭 차지해야 할 요긴한 곳이라는 뜻입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-rose-900 mb-0.5">강요</dt>
+              <dd class="text-slate-700 leading-relaxed">상대가 하기 싫어도 억지로 하도록 누르는 것이에요. 일본은 군대로 궁궐을 포위하고 대신들에게 서명을 강요했습니다.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: 을사늑약 관련 핵심 인물 ==================== -->
+    <section id="u2-page-3" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-emerald-50 text-emerald-800 text-xs font-extrabold rounded-full border border-emerald-200">
+            PAGE 03 · 인물 중심 역사 탐구
+          </span>
+          <span class="text-xs font-bold text-stone-400">을사늑약을 움직인 7명의 주요 인물</span>
+        </div>
+
+        <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+          을사늑약과 관련된 인물들은 어떤 일을 했을까?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mb-6">
+          을사늑약을 강요한 사람, 막으려고 목숨을 걸었던 사람, 나라를 되찾으려고 세계로 향했던 사람들을 살펴봅시다.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 인물 1: 고종 -->
+          <div class="rounded-2xl p-5 border-2 border-indigo-200 bg-indigo-50/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-indigo-600 text-white">당사자 · 대한제국 황제</span>
+              <span class="text-xs font-bold text-indigo-800">1852 ~ 1919</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">고종 (高宗)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>을사늑약이 강제로 맺어지자 <span class="hl"><strong>끝까지 승인을 거부</strong></span>하며 조약이 부당함을 밝혔습니다.</li>
+              <li>1907년 <span class="hl"><strong>헤이그 특사</strong></span>를 보내 을사늑약의 무효를 세계에 알리려 했습니다.</li>
+              <li>이를 구실로 일본에 <span class="hl"><strong>강제로 퇴위당해</strong></span> 조종(임금 자리)을 내려놓았고, 1919년에 세상을 떠났습니다.</li>
+            </ul>
+          </div>
+
+          <!-- 인물 2: 이토 히로부미 -->
+          <div class="rounded-2xl p-5 border-2 border-rose-200 bg-rose-50/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-rose-700 text-white">을사특사 · 초대 통감</span>
+              <span class="text-xs font-bold text-rose-800">1841 ~ 1909</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">이토 히로부미 (伊藤博文)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>일본의 <span class="hl"><strong>을사특사</strong></span>로 서울에 와 을사늑약 체결을 강요했습니다.</li>
+              <li>초대 <span class="hl"><strong>통감</strong></span>으로서 대한제국의 내정을 간섭했습니다.</li>
+              <li>1909년 하얼빈에서 <span class="hl"><strong>안중근 의사</strong></span>에게 저격당해 죽었습니다.</li>
+            </ul>
+          </div>
+
+          <!-- 인물 3: 하야시 곤스케 -->
+          <div class="rounded-2xl p-5 border-2 border-sky-200 bg-sky-50/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-sky-700 text-white">주한 일본 공사</span>
+              <span class="text-xs font-bold text-sky-800">1860 ~ 1939</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">하야시 곤스케 (林權助)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>서울에 주재한 일본 공사로, 일본군을 움직여 궁궐을 포위하고 <span class="hl"><strong>을사늑약 체결을 현장에서 밀어붙였습니다</strong></span>.</li>
+              <li>외부대신 박제순과 함께 조약 문서를 처리하며 대한제국 침탈에 앞장섰습니다.</li>
+            </ul>
+          </div>
+
+          <!-- 인물 4: 이완용 -->
+          <div class="rounded-2xl p-5 border border-stone-200 bg-stone-50/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-emerald-700 text-white">을사오적 대표</span>
+              <span class="text-xs font-bold text-stone-500">1858 ~ 1926</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">이완용 (李完用)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>학부대신으로서 을사늑약 체결에 <span class="hl"><strong>적극 찬성하고 앞장선 을사오적의 대표</strong></span>입니다.</li>
+              <li>훗날 초대 총리대신을 지내며 1910년 <span class="hl"><strong>한일병합조약에 조인</strong></span>하는 등 친일의 길을 걸었습니다.</li>
+              <li>Unit 1의 아관파천에 가담했던 인물이 훗날 이렇게 변절했어요.</li>
+            </ul>
+          </div>
+
+          <!-- 인물 5: 민영환 -->
+          <div class="rounded-2xl p-5 border border-rose-200 bg-rose-50/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-rose-700 text-white">시종무관장 · 순국</span>
+              <span class="text-xs font-bold text-rose-800">1861 ~ 1905</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">민영환 (閔泳煥)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>황제 곁에서 보좌하는 시종무관장으로, 을사늑약이 맺어지자 <span class="hl"><strong>을사오적 처벌과 조약 폐기를 상소</strong></span>했습니다.</li>
+              <li>고종에게 결사 항전을 건의했지만 받아들여지지 않자, 1905년 11월 30일 <span class="hl"><strong>자결</strong></span>하며 나라의 수치를 알렸습니다.</li>
+            </ul>
+          </div>
+
+          <!-- 인물 6: 장지연 -->
+          <div class="rounded-2xl p-5 border border-amber-200 bg-amber-50/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-amber-600 text-white">황성신문 논설위원</span>
+              <span class="text-xs font-bold text-amber-800">1864 ~ 1921</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">장지연 (張志淵)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>1905년 11월 20일 황성신문에 <span class="hl"><strong>「시일야방성대곡」</strong></span>이라는 논설을 실어 을사늑약의 부당함을 온 백성에게 알렸습니다.</li>
+              <li>이 논설로 신문이 압수되고 장지연은 <span class="hl"><strong>해직되어 옥고</strong></span>를 치렀습니다.</li>
+            </ul>
+          </div>
+
+          <!-- 인물 7: 이상설·이준·이위종 -->
+          <div class="rounded-2xl p-5 border border-amber-200 bg-amber-50/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-amber-600 text-white">국권 회복 외교 활동</span>
+              <span class="text-xs font-bold text-amber-800">1907 · 헤이그</span>
+            </div>
+            <h3 class="font-serif-kr text-xl font-black text-slate-900">이상설·이준·이위종 (헤이그 특사)</h3>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>고종의 밀서를 안고 <span class="hl"><strong>제2회 만국평화회의(1907, 헤이그)</strong></span>에 파견되어 을사늑약의 무효를 알리려 했습니다.</li>
+              <li>회의 참석을 거부당했지만 대한제국의 의지를 세계에 알렸고, <span class="hl"><strong>이준은 헤이그에서 순국</strong></span>했습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 📖 3페이지 어려운 낱말 풀이 -->
+        <div class="mt-8 pt-6 border-t-2 border-dashed border-stone-300">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2 mb-1">
+            <span>📖</span> 어려운 낱말 풀이
+          </h3>
+          <p class="text-xs text-slate-500 mb-4">인물 카드에 나오는 어려운 낱말을 초등학생 눈높이로 풀어 봤어요.</p>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">을사오적</dt>
+              <dd class="text-slate-700 leading-relaxed">을사늑약에 서명한 박제순·이완용·이지용·이근택·권중현 다섯 대신을 말해요. 이완용은 그 대표적인 인물입니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">시종무관장</dt>
+              <dd class="text-slate-700 leading-relaxed">황제를 가까이에서 지키고 보좌하는 군사 책임자예요. 민영환이 이 자리를 지내며 을사늑약에 반대했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">상소</dt>
+              <dd class="text-slate-700 leading-relaxed">신하나 백성이 임금에게 자신의 생각이나 요구를 글로 올려 말하는 것이에요. 민영환은 을사오적을 처벌하라는 상소를 올렸습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">자결</dt>
+              <dd class="text-slate-700 leading-relaxed">스스로 목숨을 끊는 것이에요. 민영환은 조약을 막지 못한 책임을 지고 스스로 목숨을 끊으며 나라의 수치를 알렸습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">논설</dt>
+              <dd class="text-slate-700 leading-relaxed">신문에 시사 문제에 대한 생각을 논리적으로 쓴 글이에요. 장지연은 「시일야방성대곡」에서 을사늑약의 부당함을 규탄했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">압수</dt>
+              <dd class="text-slate-700 leading-relaxed">물건을 강제로 빼앗아 거두어 가는 것이에요. 일본은 「시일야방성대곡」이 실린 황성신문을 압수했습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">옥고</dt>
+              <dd class="text-slate-700 leading-relaxed">감옥에 갇혀 지내는 고생을 말해요. 장지연은 이 논설 때문에 해직되고 옥고를 치렀습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">특사</dt>
+              <dd class="text-slate-700 leading-relaxed">특별한 임무를 띠고 다른 나라에 보내는 사절이에요. 고종은 이상설·이준·이위종을 헤이그로 보내는 특사로 삼았습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">만국평화회의</dt>
+              <dd class="text-slate-700 leading-relaxed">세계 여러 나라가 모여 평화와 관련된 일을 의논하는 회의예요. 1907년 제2회 회의가 네덜란드 헤이그에서 열렸습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">순국</dt>
+              <dd class="text-slate-700 leading-relaxed">나라를 위해 목숨을 바친다는 뜻이에요. 이준은 헤이그에서 회의 참석을 거부당한 채 세상을 떠나 순국한 인물이 되었습니다.</dd>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <dt class="font-extrabold text-emerald-900 mb-0.5">조인</dt>
+              <dd class="text-slate-700 leading-relaxed">여러 사람이 함께 문서에 서명하는 것이에요. 이완용은 1910년 한일병합조약에 조인했습니다.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: 확인 문제 10문항 ==================== -->
+    <section id="u2-page-4" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-extrabold rounded-full border border-purple-200">
+            PAGE 04 · 실전 문제 풀이
+          </span>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">
+              객관식 7 · 주관식 3 (총 10문항)
+            </span>
+            <span id="u2-quiz-score-badge" class="hidden text-xs font-black bg-emerald-600 text-white px-3 py-1 rounded-lg">
+              점수: 0 / 100점
+            </span>
+          </div>
+        </div>
+
+        <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+          한국사능력검정시험 기출 유형 10제
+        </h2>
+        <p class="text-sm text-slate-600 mb-2">
+          선지를 클릭해 답을 고르고, <strong>4·5·6번은 답을 직접 적어 보세요.</strong> 10문항을 하나도 빼지 않고 모두 답해야 <strong>[채점 및 해설 보기]</strong>가 열립니다.
+        </p>
+        <p class="text-xs text-slate-500 mb-6">
+          💡 주관식은 띄어쓰기를 달리 써도, 다른 정답 이름으로 써도 맞게 채점됩니다.
+        </p>
+
+        <!-- 문제 렌더링 영역 -->
+        <div id="u2-quiz-container" class="space-y-6"></div>
+
+        <!-- 미응답 안내 (화면 하단에 고정되어 스크롤해도 보임) -->
+        <div id="u2-quiz-warning" class="hidden fixed left-1/2 -translate-x-1/2 bottom-4 z-40 w-[min(92vw,46rem)] rounded-2xl bg-rose-50 border-2 border-rose-300 px-5 py-4 text-sm text-rose-900 leading-relaxed shadow-xl"></div>
+
+        <!-- 채점 버튼 바 -->
+        <div class="mt-8 pt-6 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="resetQuiz()" class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm px-5 py-3 rounded-xl transition">
+              ↺ 다시 풀기
+            </button>
+            <span id="u2-quiz-progress" class="text-xs sm:text-sm font-extrabold text-slate-500">답한 문항 0 / 10</span>
+          </div>
+          <button onclick="gradeQuiz()" id="u2-grade-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm px-7 py-3.5 rounded-xl shadow-md transition disabled:opacity-60 disabled:cursor-not-allowed">
+            ✅ 채점 및 상세 해설 보기
           </button>
         </div>
       </div>
     </section>
 
+    <!-- ==================== PAGE 5: 찬반토론 & 나의 생각 쓰기 ==================== -->
+    <section id="u2-page-5" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 bg-amber-100 text-amber-900 text-xs font-extrabold rounded-full border border-amber-300">
+            PAGE 05 · 역사적 사고력 찬반토론
+          </span>
+          <button onclick="window.print()" class="bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold px-3.5 py-2 rounded-xl border border-stone-300">
+            🖨️ 내 토론문 A4 인쇄하기
+          </button>
+        </div>
+
+        <div class="bg-[#1b2a4a] text-white rounded-2xl p-6 space-y-2">
+          <span class="text-xs font-bold text-amber-300">토론 논제 (Debate Topic)</span>
+          <h2 class="font-serif-kr text-xl sm:text-2xl font-black leading-snug">
+            “1905년 을사늑약에 맞선 우리 민족의 대응 — 의병처럼 무장 항쟁으로 맞서는 것이 더 나은 길이었을까, 아니면 외교·신문·교육으로 평화롭게 알리는 것이 더 나은 길이었을까?”
+          </h2>
+        </div>
+
+        <!-- 찬성 vs 반대 핵심 논거 카드 (클릭하여 입장 선택) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div onclick="chooseDebateSide('pro')" id="u2-debate-card-pro" class="cursor-pointer rounded-2xl p-5 border-2 border-blue-200 bg-blue-50/40 hover:border-blue-500 transition space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 bg-blue-600 text-white text-xs font-extrabold rounded-lg">👍 찬성 (무장 항쟁이 더 나은 길)</span>
+              <span id="u2-badge-pro" class="hidden text-blue-700 font-black text-xs">✔ 내 입장 선택됨</span>
+            </div>
+            <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4 leading-relaxed">
+              <li><strong>외교권이 사라진 뒤에는 말보다 행동:</strong> 을사늑약으로 외교권마저 빼앗긴 뒤에는 외교로 요구할 곳이 없었습니다. 을사의병·정미의병의 무장 항쟁은 조선 사람들이 스스로 나라를 지키려는 의지를 보여 주었습니다.</li>
+              <li><strong>끝까지 맞서야 하는 이유:</strong> 무력으로 빼앗아 간 조약이므로 순순히 따를 수 없다는 것을 실제 행동으로 보여 주었다는 데 뜻이 있습니다.</li>
+            </ul>
+          </div>
+
+          <div onclick="chooseDebateSide('con')" id="u2-debate-card-con" class="cursor-pointer rounded-2xl p-5 border-2 border-rose-200 bg-rose-50/40 hover:border-rose-500 transition space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 bg-rose-600 text-white text-xs font-extrabold rounded-lg">👎 반대 (평화적 알림이 더 나은 길)</span>
+              <span id="u2-badge-con" class="hidden text-rose-700 font-black text-xs">✔ 내 입장 선택됨</span>
+            </div>
+            <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4 leading-relaxed">
+              <li><strong>세계에 알리는 힘:</strong> 고종의 헤이그 특사, 장지연의 논설, 민영환의 자결은 을사늑약이 군대의 힘으로 강제로 맺어진 조약임을 세계와 후대에 알렸습니다.</li>
+              <li><strong>국민의 힘을 키우는 길:</strong> 신문과 학교로 국민을 깨우고 실력을 키우는 일은 훗날 독립운동의 밑거름이 되었습니다. 무장 항쟁에는 많은 희생이 따랐습니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 자유 서술형 토론 작성 폼 -->
+        <div class="bg-stone-50 rounded-2xl p-5 sm:p-6 border border-stone-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">✍️ 나의 생각 맘껏 적어보기</h3>
+            <span id="u2-char-counter" class="text-xs font-bold text-slate-500">0자 작성됨</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">이름 (또는 닉네임)</label>
+              <input id="u2-student-name" type="text" placeholder="예: 역사탐험가" class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">내가 선택한 입장</label>
+              <select id="u2-debate-stance-select" onchange="chooseDebateSide(this.value)" class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">-- 위 카드를 누르거나 입장을 선택하세요 --</option>
+                <option value="pro">찬성: 의병처럼 무장 항쟁으로 맞서는 것이 더 나은 길이었다</option>
+                <option value="con">반대: 외교·신문·교육으로 평화롭게 알리는 것이 더 나은 길이었다</option>
+                <option value="neutral">절충: 두 길 모두 나라를 지키는 데 필요했다</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">주장과 근거 (당시 장지연, 의병, 또는 고종의 입장이 되어 자유롭게 서술해 보세요)</label>
+            <textarea id="u2-debate-essay" rows="7" oninput="updateEssayCount()" placeholder="여기에 나의 생각을 맘껏 적어보세요. (자동으로 브라우저에 임시 저장됩니다)" class="w-full bg-white border border-stone-300 rounded-xl p-4 text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span id="u2-save-toast" class="text-xs font-bold text-emerald-700"></span>
+            <div class="flex gap-2">
+              <button onclick="clearDebate()" class="bg-white hover:bg-stone-100 text-stone-600 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-300">
+                초기화
+              </button>
+              <button onclick="saveDebate()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm px-6 py-2.5 rounded-xl shadow-sm">
+                💾 내 토론문 저장하기
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: 1·2·3페이지 총정리 (복습) ==================== -->
+    <section id="u2-page-6" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-8">
+
+        <!-- 6페이지 머리말 -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 bg-amber-100 text-amber-900 text-xs font-extrabold rounded-full border border-amber-300">
+              PAGE 06 · 1~3P 복습 총정리
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="hidden sm:inline text-xs font-bold text-stone-400">1·2·3페이지 핵심만 한 장에</span>
+              <button onclick="printReview()" class="no-print bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold px-3.5 py-2 rounded-xl border border-stone-300 transition">
+                🖨️ 총정리 인쇄하기
+              </button>
+            </div>
+          </div>
+
+          <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900 mb-3">
+            을사늑약, 한 장으로 총정리!
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed bg-stone-50 p-4 rounded-xl border border-stone-200">
+            1페이지(<strong>전개·결말</strong>), 2페이지(<strong>배경과 강제 체결 과정</strong>), 3페이지(<strong>핵심 인물</strong>)에서 배운 내용을 복습용으로 모았어요.
+            시험 전날이나 수업 끝나고 <strong>5분만 훑어보면</strong> 을사늑약이 머릿속에 한 번에 정리됩니다.
+          </p>
+        </div>
+
+        <!-- ① 4단계 흐름 -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2">
+            <span>🔁</span> 한눈에 보는 을사늑약 4단계 흐름
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- ① 배경·원인 -->
+            <div class="rev-block rounded-2xl p-5 border-2 border-rose-200 bg-rose-50/30 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black px-2.5 py-0.5 rounded bg-rose-700 text-white">① 배경 · 원인</span>
+                <span class="text-xs font-bold text-rose-800">1904 ~ 1905</span>
+              </div>
+              <h4 class="font-serif-kr text-lg font-black text-slate-900">왜 일본이 조약을 강요할 수 있었나?</h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li><strong>러일전쟁(1904.2)</strong> — 일본이 한반도를 <strong>군사 요충지</strong>로 장악</li>
+                <li><strong>한일의정서(1904.2)</strong> · <strong>제1차 한일협약(1904.8)</strong> — 군대 주둔과 <strong>고문 정치</strong>(재정 고문 메가타·외교 고문 스티븐스)</li>
+                <li><strong>가쓰라-태프트 밀약(1905.7)</strong> — 미국이 조선에 대한 일본의 지배를 허락</li>
+                <li><strong>제2차 영일동맹(1905.8)</strong> — 영국이 조선에서의 일본의 우월한 지위를 인정</li>
+                <li><strong>포츠머스 조약(1905.9)</strong> — 러시아가 조선에 대한 일본의 우월한 지위를 인정</li>
+              </ul>
+            </div>
+
+            <!-- ② 강제 체결 -->
+            <div class="rev-block rounded-2xl p-5 border-2 border-indigo-200 bg-indigo-50/30 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black px-2.5 py-0.5 rounded bg-indigo-600 text-white">② 강제 체결</span>
+                <span class="text-xs font-bold text-indigo-800">1905. 11. 17</span>
+              </div>
+              <h4 class="font-serif-kr text-lg font-black text-slate-900">일본군의 포위 속에 중명전에서</h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li><strong>을사특사 이토 히로부미</strong>와 주한 일본 공사 <strong>하야시 곤스케</strong>가 조약을 강요</li>
+                <li>경운궁 <strong>중명전</strong>에 대신들을 불러 모으고 <strong>일본군이 궁궐을 포위</strong></li>
+                <li><strong>을사오적</strong>(박제순·이완용·이지용·이근택·권중현)만 남아 강제로 서명</li>
+                <li><strong>고종은 끝까지 승인 거부</strong> → 일본은 다음 날(11.18) <strong>허락 없이 조약을 발표</strong></li>
+                <li>결과 — <strong>외교권 박탈</strong>, <strong>통감부 설치</strong>(초대 통감 이토 히로부미)</li>
+              </ul>
+            </div>
+
+            <!-- ③ 저항·국권 회복 -->
+            <div class="rev-block rounded-2xl p-5 border-2 border-amber-200 bg-amber-50/40 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black px-2.5 py-0.5 rounded bg-amber-600 text-white">③ 저항 · 국권 회복</span>
+                <span class="text-xs font-bold text-amber-800">1905. 11 ~ 1907</span>
+              </div>
+              <h4 class="font-serif-kr text-lg font-black text-slate-900">알리고, 싸우고, 세계로</h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li>장지연, 황성신문 논설 <strong>「시일야방성대곡」</strong>(1905.11.20) — 신문 압수, 해직·투옥</li>
+                <li><strong>민영환</strong> — 을사오적 처벌·조약 폐기 상소, 결사 항전 건의, 1905.11.30 <strong>자결</strong></li>
+                <li><strong>을사의병</strong> — 전국 각지에서 외세와 친일파에 맞서 봉기</li>
+                <li><strong>헤이그 특사(1907)</strong> — 이상설·이준·이위종, 제2회 만국평화회의에 파견 (이준 순국)</li>
+                <li>이를 구실로 일본이 <strong>고종 강제 퇴위</strong>(1907.7) → <strong>정미7조약</strong> → <strong>군대 해산</strong>(1907.8) → <strong>정미의병</strong></li>
+              </ul>
+            </div>
+
+            <!-- ④ 결말·의의 -->
+            <div class="rev-block rounded-2xl p-5 border-2 border-emerald-200 bg-emerald-50/30 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black px-2.5 py-0.5 rounded bg-emerald-700 text-white">④ 결말 · 의의</span>
+                <span class="text-xs font-bold text-emerald-800">1910. 8. 29</span>
+              </div>
+              <h4 class="font-serif-kr text-lg font-black text-slate-900">국권을 잃기까지</h4>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li>을사늑약으로 외교권을 잃고 <strong>통감부</strong>의 간섭을 받음</li>
+                <li>정미7조약으로 내정을 빼앗기고 군대마저 해산됨</li>
+                <li><strong>1910년 8월 29일 한일병합조약(경술국치)</strong> — 대한제국 소멸, 국권 상실</li>
+                <li><strong>의의와 한계</strong> — 군대의 힘으로 강제로 맺은 조약이었으므로 고종은 승인하지 않았고, 그 저항의 정신은 훗날 독립운동으로 이어짐</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ② 핵심 연표 -->
+        <div class="space-y-3 pt-2">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2">
+            <span>🗓️</span> 1·2페이지 핵심 연표
+          </h3>
+
+          <div class="rev-card rounded-2xl border border-stone-200 overflow-hidden">
+            <div class="hidden md:grid md:grid-cols-[8.5rem_9.5rem_1fr] bg-[#1b2a4a] text-white text-xs sm:text-sm font-extrabold">
+              <div class="px-4 py-2.5">시기</div>
+              <div class="px-4 py-2.5">사건</div>
+              <div class="px-4 py-2.5">핵심 내용</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-rose-800 text-xs md:text-[13px]">1904. 2</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">러일전쟁</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">러일전쟁</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">조선과 만주를 두고 러시아와 일본이 맞붙음 → 일본이 한반도 곳곳을 군사 요충지로 장악</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-rose-800 text-xs md:text-[13px]">1904. 2</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">한일의정서</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">한일의정서</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">일본이 조선의 군사 요충지를 마음대로 사용할 수 있게 됨</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-amber-800 text-xs md:text-[13px]">1904. 8</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">제1차 한일협약</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">제1차 한일협약</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">재정 고문 메가타·외교 고문 스티븐스 파견 → 고문 정치로 외교·재정 간섭</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-amber-800 text-xs md:text-[13px]">1905. 7</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">가쓰라-태프트 밀약</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">가쓰라-태프트 밀약</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">미국이 필리핀에 대한 권리를 인정받는 대신 조선에 대한 일본의 지배를 허락</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-amber-800 text-xs md:text-[13px]">1905. 8</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">제2차 영일동맹</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">제2차 영일동맹</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">영국이 조선에서의 일본의 우월한 지위를 인정</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-amber-800 text-xs md:text-[13px]">1905. 9</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">포츠머스 조약</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">포츠머스 조약</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">러일전쟁을 끝낸 조약 → 러시아가 조선에 대한 일본의 우월한 지위를 인정</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-amber-50/70">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-indigo-800 text-xs md:text-[13px]">1905. 11. 17</span><span class="md:hidden ml-2 font-extrabold text-[#1b2a4a] text-sm">을사늑약 체결</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-[#1b2a4a] text-sm">을사늑약 체결</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-800 font-semibold leading-relaxed">경운궁 중명전에서 일본군의 포위 속에 을사오적이 강제로 서명, 고종은 승인 거부</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-indigo-800 text-xs md:text-[13px]">1905. 11. 18</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">을사늑약 공표</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">을사늑약 공표</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">고종의 허락 없이 조약을 발표 → 대한제국 외교권 박탈, 통감부 설치</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-amber-800 text-xs md:text-[13px]">1905. 11. 20</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">시일야방성대곡</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">시일야방성대곡</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">장지연이 황성신문 논설로 을사늑약을 규탄 → 신문 압수, 해직·투옥</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-amber-800 text-xs md:text-[13px]">1905. 11. 30</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">민영환 자결</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">민영환 자결</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">을사오적 처벌과 조약 폐기를 상소한 시종무관장 민영환이 자결</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-indigo-800 text-xs md:text-[13px]">1907. 6</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">헤이그 특사</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">헤이그 특사</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">고종이 이상설·이준·이위종을 제2회 만국평화회의에 파견 → 참석 거부, 이준 순국</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-rose-800 text-xs md:text-[13px]">1907. 7~8</span><span class="md:hidden ml-2 font-extrabold text-slate-900 text-sm">고종 퇴위·군대 해산</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-slate-900 text-sm">고종 퇴위·군대 해산</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed">고종 강제 퇴위, 정미7조약으로 내정 간섭 심화 → 대한제국 군대 해산 → 정미의병</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[8.5rem_9.5rem_1fr] border-t border-stone-200 bg-amber-50/70">
+              <div class="px-4 pt-3 md:py-2.5"><span class="font-extrabold text-emerald-800 text-xs md:text-[13px]">1910. 8. 29</span><span class="md:hidden ml-2 font-extrabold text-[#1b2a4a] text-sm">한일병합조약</span></div>
+              <div class="hidden md:block px-4 py-2.5 font-extrabold text-[#1b2a4a] text-sm">한일병합조약</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-800 font-semibold leading-relaxed">한일병합조약 체결(경술국치) → 대한제국 소멸, 국권 상실</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ② 원인 → 결과 비교 -->
+        <div class="space-y-3">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2">
+            <span>🔗</span> 원인 → 결과로 이어 보기
+          </h3>
+          <p class="text-xs text-slate-500 -mt-1">왼쪽 일이 일어나서 오른쪽 결과가 생겼어요. 화살표 방향으로 읽으면 사건이 저절로 이어집니다.</p>
+
+          <div class="rev-card rounded-2xl border border-stone-200 overflow-hidden">
+            <div class="hidden md:grid md:grid-cols-[1fr_2.5rem_1.4fr] bg-[#1b2a4a] text-white text-xs sm:text-sm font-extrabold">
+              <div class="px-4 py-2.5">원인 · 사건</div>
+              <div class="px-2 py-2.5 text-center text-amber-300">→</div>
+              <div class="px-4 py-2.5">그래서 생긴 결과</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-slate-900 text-sm">러일전쟁 (1904.2)</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span>한반도가 <strong>일본군의 군사 요충지</strong>가 됨</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-slate-900 text-sm">한일의정서 · 제1차 한일협약 (1904)</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span>일본 군대 주둔 + <strong>고문 정치</strong>로 외교·재정 간섭</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-slate-900 text-sm">가쓰라-태프트 밀약 · 제2차 영일동맹 (1905)</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span>미국·영국이 <strong>일본의 조선 지배를 허락·인정</strong></div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-slate-900 text-sm">포츠머스 조약 (1905.9)</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span>러시아가 물러나 <strong>일본의 독주</strong>가 가능해짐</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-amber-50/70">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-[#1b2a4a] text-sm">을사늑약 강제 체결 (1905.11.17)</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-800 font-semibold leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span><strong>외교권 박탈</strong>, <strong>통감부 설치</strong>, 고종의 승인 거부</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-white">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-slate-900 text-sm">헤이그 특사 파견 (1907)</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span>일본이 이를 구실로 <strong>고종 강제 퇴위</strong> → 정미7조약 → 군대 해산</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[1fr_2.5rem_1.4fr] border-t border-stone-200 bg-stone-50/60">
+              <div class="px-4 pt-3 md:py-2.5 font-extrabold text-slate-900 text-sm">군대 해산 (1907.8)</div>
+              <div class="hidden md:block px-2 py-2.5 text-center text-amber-600 font-black">→</div>
+              <div class="px-4 pb-3 md:py-2.5 text-sm text-slate-700 leading-relaxed"><span class="md:hidden text-amber-600 font-black mr-1">→</span><strong>정미의병</strong> 항쟁 → 1910년 <strong>한일병합조약(경술국치)</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ③ 인물 한눈에 보기 -->
+        <div class="space-y-3">
+          <h3 class="text-lg font-extrabold text-[#1b2a4a] flex items-center gap-2">
+            <span>👤</span> 3페이지 핵심 인물 한눈에 보기 <span class="text-sm font-bold text-stone-400">(7명)</span>
+          </h3>
+
+          <div class="rev-card rounded-2xl border border-stone-200 overflow-hidden">
+            <div class="hidden md:grid md:grid-cols-[9.5rem_1fr_1.7fr] bg-[#1b2a4a] text-white text-xs sm:text-sm font-extrabold">
+              <div class="px-4 py-2.5">인물</div>
+              <div class="px-4 py-2.5">소속 · 입장</div>
+              <div class="px-4 py-2.5">핵심 역할 (한 줄)</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-indigo-50/40">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">고종</span><span class="text-[11px] font-bold text-indigo-800">1852~1919</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-indigo-600 text-white text-[11px] font-black">대한제국 황제 · 당사자</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-indigo-600 text-white text-[11px] font-black whitespace-nowrap">대한제국 황제 · 당사자</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">을사늑약 승인을 끝까지 거부, 헤이그 특사를 보내 조약의 무효를 알리려 했으며 1907년 강제 퇴위당함</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-rose-50/30">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">이토 히로부미</span><span class="text-[11px] font-bold text-rose-800">1841~1909</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-rose-700 text-white text-[11px] font-black">을사특사 · 초대 통감</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-rose-700 text-white text-[11px] font-black whitespace-nowrap">을사특사 · 초대 통감</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">을사특사로 서울에 와 을사늑약 체결을 강요, 초대 통감으로 대한제국 내정을 간섭 (1909년 안중근 의사에게 저격당함)</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-sky-50/30">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">하야시 곤스케</span><span class="text-[11px] font-bold text-sky-800">1860~1939</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-sky-700 text-white text-[11px] font-black">주한 일본 공사</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-sky-700 text-white text-[11px] font-black whitespace-nowrap">주한 일본 공사</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">일본군을 동원해 궁궐을 포위하고 을사늑약 체결을 현장에서 밀어붙여 조약 문서를 처리</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-stone-50/70">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">이완용</span><span class="text-[11px] font-bold text-stone-500">1858~1926</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-emerald-700 text-white text-[11px] font-black">을사오적 대표</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-emerald-700 text-white text-[11px] font-black whitespace-nowrap">을사오적 대표</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">을사늑약 체결에 적극 찬성·앞장선 을사오적의 대표, 훗날 한일병합조약에 조인</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-rose-50/30">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">민영환</span><span class="text-[11px] font-bold text-rose-800">1861~1905</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-rose-700 text-white text-[11px] font-black">시종무관장 · 순국</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-rose-700 text-white text-[11px] font-black whitespace-nowrap">시종무관장 · 순국</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">을사오적 처벌·조약 폐기를 상소하고 결사 항전을 건의한 뒤 1905년 11월 30일 자결</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-amber-50/40">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">장지연</span><span class="text-[11px] font-bold text-amber-800">1864~1921</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-amber-600 text-white text-[11px] font-black">황성신문 논설위원</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-amber-600 text-white text-[11px] font-black whitespace-nowrap">황성신문 논설위원</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">황성신문 논설 「시일야방성대곡」으로 을사늑약을 규탄 → 신문 압수, 해직·투옥</div>
+            </div>
+
+            <div class="rev-row grid grid-cols-1 md:grid-cols-[9.5rem_1fr_1.7fr] border-t border-stone-200 bg-amber-50/40">
+              <div class="px-4 pt-3 md:py-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="font-serif-kr font-black text-slate-900 text-base whitespace-nowrap">이상설·이준·이위종</span><span class="text-[11px] font-bold text-amber-800">1907</span></div>
+                <span class="md:hidden mt-1 inline-block px-2 py-0.5 rounded bg-amber-600 text-white text-[11px] font-black">헤이그 특사</span>
+              </div>
+              <div class="hidden md:flex px-4 py-3 items-start"><span class="inline-block px-2 py-0.5 rounded bg-amber-600 text-white text-[11px] font-black whitespace-nowrap">헤이그 특사</span></div>
+              <div class="px-4 pb-3 md:py-3 text-sm text-slate-700 leading-relaxed">고종의 밀서를 안고 제2회 만국평화회의(헤이그)에 파견되어 을사늑약의 무효를 알리려 함 (이준 순국)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 한 줄 암기 + 인쇄 -->
+        <div class="space-y-4">
+          <div class="rev-block bg-[#1b2a4a] text-white rounded-2xl p-6 space-y-2">
+            <span class="inline-block px-2.5 py-0.5 bg-amber-400 text-slate-900 text-xs font-black rounded-md">오늘의 한 줄 암기</span>
+            <p class="font-serif-kr text-base sm:text-lg font-bold leading-relaxed">
+              1905년 11월 17일, 일본군의 포위 속에 경운궁 중명전에서 을사늑약이 강제로 맺어져 외교권을 빼앗기고 통감부가 들어섰으며,<br class="hidden sm:block" />
+              고종은 끝까지 <span class="text-amber-300">승인하지 않았고</span> 1910년 한일병합조약으로 국권을 잃었다.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <p class="no-print text-xs text-slate-500 leading-relaxed">
+              🖨️ 인쇄하면 이 총정리 페이지만 깔끔하게 A4로 출력됩니다. (탭·버튼은 인쇄되지 않아요)
+            </p>
+            <button onclick="printReview()" class="no-print bg-[#1b2a4a] hover:bg-slate-800 text-white font-extrabold text-sm px-6 py-3 rounded-xl shadow-md transition">
+              🖨️ 총정리 인쇄하기
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 하단 이전/다음 페이지 이동 버튼 -->
+    <div class="flex items-center justify-between pt-2 no-print">
+      <button onclick="prevPage()" id="u2-btn-prev-page" class="bg-white hover:bg-stone-100 text-slate-700 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl border border-stone-300 shadow-xs disabled:opacity-40">
+        ← 이전 페이지
+      </button>
+      <button onclick="nextPage()" id="u2-btn-next-page" class="bg-[#1b2a4a] hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-xs disabled:opacity-40">
+        다음 페이지 →
+      </button>
+    </div>
+    </div><!-- /unit-2-wrap -->
+
+
   </main>
 
   <!-- A4 인쇄용 영역 (토론문 출력) -->
   <div id="print-area" class="hidden">
-    <h1 style="font-size: 20px; font-weight: 900; margin-bottom: 6px;">[한국사 사고력 토론 활동지] 아관파천 (1896~1897)</h1>
+    <h1 id="print-title" style="font-size: 20px; font-weight: 900; margin-bottom: 6px;">[한국사 사고력 토론 활동지] 아관파천 (1896~1897)</h1>
     <p id="print-meta" style="font-size: 13px; color: #475569; margin-bottom: 16px;"></p>
     <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; border-radius: 8px; margin-bottom: 16px;">
       <strong style="font-size: 14px;">토론 논제:</strong>
-      <p style="font-size: 13px; margin-top: 4px;">1896년 당시 고종의 아관파천은 위기 속에서 나라를 지키기 위한 불가피한 선택이었을까, 아니면 자주권을 훼손한 잘못된 결정이었을까?</p>
+      <p id="print-topic" style="font-size: 13px; margin-top: 4px;">1896년 당시 고종의 아관파천은 위기 속에서 나라를 지키기 위한 불가피한 선택이었을까, 아니면 자주권을 훼손한 잘못된 결정이었을까?</p>
     </div>
     <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 8px;">나의 주장과 근거</h3>
     <div id="print-essay-body" style="font-size: 14px; line-height: 1.8; border: 1px solid #94a3b8; padding: 16px; border-radius: 8px; min-height: 280px; white-space: pre-wrap;"></div>
@@ -1303,12 +2210,182 @@
       }
     ];
 
-    let userAnswers = {};
+    // Unit 2 · 을사늑약 확인 문제 10문항 (기본 7문제 + 심화 3문제 · 그중 4·5·6번은 주관식)
+    const quizData2 = [
+      {
+        id: 1,
+        level: '기본',
+        question: '다음 조약이 체결된 이후에 나타난 사실로 옳은 것은?',
+        box: '1905년 11월, 일본은 경운궁 중명전에서 대신들을 위협하여 외교권을 빼앗는 조약을 강제로 맺게 하였다.',
+        options: [
+          '① 대한제국이 러시아 공사관으로 거처를 옮겼다.',
+          '② 친일 내각이 무너지고 단발령이 철회되었다.',
+          '③ 대한제국의 외교권이 박탈되고 통감부가 설치되었다.',
+          '④ 갑신정변이 일어나 우정총국이 불에 탔다.',
+          '⑤ 임오군란으로 구식 군인들이 난을 일으켰다.'
+        ],
+        answer: 2,
+        explanation: '제시된 자료는 을사늑약(1905. 11. 17)에 대한 설명입니다. 이 조약으로 대한제국은 외교권을 빼앗기고 서울에 일본의 통감부가 설치되었습니다. ①·②는 1896년 아관파천과 그 직후의 일, ④는 1884년 갑신정변, ⑤는 1882년 임오군란입니다.'
+      },
+      {
+        id: 2,
+        level: '기본',
+        question: '을사늑약이 강제로 체결되게 된 배경으로 옳지 않은 것은?',
+        options: [
+          '① 러일전쟁에서 승리한 일본이 한반도를 군사 요충지로 장악하였다.',
+          '② 가쓰라-태프트 밀약으로 미국이 조선에 대한 일본의 지배를 허락하였다.',
+          '③ 포츠머스 조약으로 러시아가 조선에 대한 일본의 우월한 지위를 인정하였다.',
+          '④ 제2차 영일동맹으로 영국이 조선에서의 일본의 우월한 지위를 인정하였다.',
+          '⑤ 삼국간섭으로 일본이 랴오둥반도에서 물러나 고종이 친러 정책을 펴게 되었다.'
+        ],
+        answer: 4,
+        explanation: '⑤의 삼국간섭과 고종의 친러 정책은 1895년 아관파천 전후의 일로, 을사늑약(1905)의 배경이 아닙니다. ①~④는 모두 러일전쟁을 둘러싼 국제 정세 속에서 일본이 대한제국을 마음대로 다루게 된 배경입니다.'
+      },
+      {
+        id: 3,
+        level: '기본',
+        question: '다음 가상 뉴스가 보도된 시기의 상황으로 옳은 것은?',
+        box: '[긴급 보도] 일본이 궁궐을 군대로 둘러싸고 대한제국의 외교권을 넘기라는 조약에 서명을 강요했습니다. 고종 폐하께서는 끝까지 승인을 거부하고 계십니다.',
+        options: [
+          '① 일본은 조선의 내정을 돕기 위해 파견된 외국인 고문을 모두 철수시켰다.',
+          '② 대한제국은 외교권을 잃고 외국에 사절을 보낼 수 없게 되었다.',
+          '③ 고종은 러시아 공사관으로 피신하여 약 1년간 머물렀다.',
+          '④ 독립협회가 만민공동회를 열어 박정양 내각을 무너뜨렸다.',
+          '⑤ 청과 일본 사이에 전쟁이 일어나 랴오둥반도를 둘러싸고 싸웠다.'
+        ],
+        answer: 1,
+        explanation: '제시된 뉴스는 을사늑약(1905. 11. 17) 체결 당시의 상황입니다. 을사늑약으로 대한제국은 외교권을 빼앗겨 다른 나라와 조약을 맺거나 사절을 보낼 수 없게 되었습니다. ③④는 1896년 아관파천 이후, ⑤는 1894년 청일전쟁에 대한 설명입니다.'
+      },
+      {
+        id: 4,
+        level: '기본',
+        type: 'short',
+        question: '을사늑약으로 대한제국의 외교권을 빼앗은 일본이 서울에 설치한 기관의 이름을 쓰세요.',
+        placeholder: '기관 이름을 쓰세요',
+        answerLabel: '통감부',
+        accept: ['통감부', '통감부(統監府)', '한국통감부', '서울통감부'],
+        explanation: '을사늑약으로 일본은 서울에 통감부를 두어 대한제국의 외교와 내정을 감독하려 하였습니다. 초대 통감은 이토 히로부미였습니다.'
+      },
+      {
+        id: 5,
+        level: '기본',
+        type: 'short',
+        question: '다음 (가)에 들어갈 인물의 이름을 쓰세요.',
+        box: '1905년 11월 20일 황성신문에 논설 「시일야방성대곡」을 실어 을사늑약의 부당함을 온 백성에게 알린 인물은 ( 가 )이다.',
+        placeholder: '인물 이름을 쓰세요',
+        answerLabel: '장지연',
+        accept: ['장지연', '장지연(張志淵)', '장 지연'],
+        explanation: '장지연은 황성신문 논설위원으로, 「시일야방성대곡(이 날에 소리 높여 통곡한다)」을 통해 을사늑약이 강제로 맺어졌음을 규탄했습니다. 이 글로 신문은 압수되고 장지연은 해직·투옥되었습니다.'
+      },
+      {
+        id: 6,
+        level: '기본',
+        type: 'short',
+        question: '다음 인물 카드에 해당하는 인물의 이름을 쓰세요.',
+        box: '• 황제 곁에서 보좌하는 시종무관장으로, 을사오적 처벌과 조약 폐기를 상소하였다.\n• 고종에게 결사 항전을 건의한 뒤 1905년 11월 30일 자결하였다.',
+        placeholder: '인물 이름을 쓰세요',
+        answerLabel: '민영환',
+        accept: ['민영환', '민영환(閔泳煥)', '민 영환'],
+        explanation: '민영환은 시종무관장으로서 을사늑약이 맺어지자 을사오적의 처벌과 조약 폐기를 상소하고 고종에게 결사 항전을 건의했습니다. 뜻이 받아들여지지 않자 1905년 11월 30일 자결하여 나라의 수치를 알렸습니다.'
+      },
+      {
+        id: 7,
+        level: '기본',
+        question: '다음 사건들을 일어난 순서대로 바르게 나열한 것은?',
+        box: '(가) 을사늑약 체결\n(나) 한일의정서 체결\n(다) 포츠머스 조약\n(라) 아관파천',
+        options: [
+          '① (라) - (나) - (가) - (다)',
+          '② (라) - (나) - (다) - (가)',
+          '③ (나) - (라) - (다) - (가)',
+          '④ (나) - (다) - (라) - (가)',
+          '⑤ (라) - (다) - (나) - (가)'
+        ],
+        answer: 1,
+        explanation: '순서는 (라) 아관파천(1896. 2) → (나) 한일의정서(1904. 2) → (다) 포츠머스 조약(1905. 9) → (가) 을사늑약(1905. 11. 17)입니다.'
+      },
+      {
+        id: 8,
+        level: '심화',
+        question: '다음 글을 남긴 조약에 대한 설명으로 옳은 것은?',
+        box: '이 조약으로 대한제국은 외국과 조약을 맺을 수 있는 권리를 잃었고, 서울에는 초대 통감 이토 히로부미가 자리한 통감부가 설치되었다.',
+        options: [
+          '① 이 조약으로 대한제국은 러시아 공사관으로 거처를 옮기게 되었다.',
+          '② 러일전쟁 직전에 맺어진 한일의정서를 대신하는 조약이었다.',
+          '③ 고종의 승인 없이 강제로 체결되었고, 을사오적이 서명에 참여하였다.',
+          '④ 이 조약을 계기로 고종이 황제로 즉위하고 대한제국을 선포하였다.',
+          '⑤ 삼국간섭에 대한 보복으로 일본이 요구한 조약이었다.'
+        ],
+        answer: 2,
+        explanation: '제시된 글은 을사늑약(제2차 한일협약)에 대한 설명입니다. 이 조약은 1905년 11월 17일 경운궁 중명전에서 일본군의 포위 속에 박제순·이완용 등 을사오적이 서명하고, 고종의 승인 없이 다음 날 공표되었습니다. ①은 아관파천, ④는 1897년 대한제국 선포에 대한 설명입니다.'
+      },
+      {
+        id: 9,
+        level: '심화',
+        question: '(가) 시기에 있었던 사실로 옳은 것을 <보기>에서 모두 고른 것은?',
+        box: '1905년 11월 을사늑약의 강제 체결 ──▶ [ (가) ] ──▶ 1910년 8월 한일병합조약\n\n<보기>\nㄱ. 고종이 이상설·이준·이위종을 헤이그 만국평화회의에 보냈다.\nㄴ. 일본이 고종을 강제로 퇴위시키고 정미7조약을 맺었다.\nㄷ. 대한제국 군대가 해산되고 정미의병이 일어났다.\nㄹ. 서재필이 독립신문을 창간하고 독립협회를 조직하였다.',
+        options: [
+          '① ㄱ, ㄴ',
+          '② ㄱ, ㄷ',
+          '③ ㄴ, ㄷ',
+          '④ ㄱ, ㄴ, ㄷ',
+          '⑤ ㄴ, ㄷ, ㄹ'
+        ],
+        answer: 3,
+        explanation: '(가)는 을사늑약(1905. 11) 이후 1910년 한일병합조약 이전의 시기입니다. 헤이그 특사 파견(1907. 6), 고종 강제 퇴위와 정미7조약(1907. 7), 군대 해산과 정미의병(1907. 8)은 모두 이 시기의 일입니다. ㄹ의 독립신문 창간·독립협회 조직은 1896년 아관파천 이후의 일입니다.'
+      },
+      {
+        id: 10,
+        level: '심화',
+        question: '다음 글에서 설명하는 사건에 대한 설명으로 옳지 않은 것은?',
+        box: '“일본군이 궁궐을 둘러싼 채 대신들을 위협하여 조약에 서명하게 하였고, 며칠 뒤 황성신문에는 ‘이 날에 소리 높여 통곡한다’는 논설이 실렸다.”',
+        options: [
+          '① 일본은 고종의 승인 없이 다음 날 조약을 발표하였다.',
+          '② 박제순·이완용 등 을사오적이 서명에 참여하였다.',
+          '③ 고종은 이 사건의 부당함을 알리려 헤이그에 특사를 보냈다.',
+          '④ 이 사건 직후 일본은 고종을 강제로 퇴위시키고 군대를 해산하였다.',
+          '⑤ 민영환은 이 조약에 반대하며 스스로 목숨을 끊었다.'
+        ],
+        answer: 3,
+        explanation: '제시된 글은 을사늑약(1905. 11)에 대한 설명입니다. ④의 고종 강제 퇴위(1907. 7)와 군대 해산(1907. 8)은 을사늑약 직후가 아니라 1907년 헤이그 특사 파견을 구실로 일어난 일입니다. ①·②·③·⑤는 모두 을사늑약에 대한 옳은 설명입니다.'
+      }
+    ];
+
+    const answerStore = { 1: {}, 2: {} };
+
+    const UNIT_INFO = {
+      1: {
+        wrapId: 'unit-1-wrap',
+        storageKey: 'agwan_debate_save',
+        printTitle: '[한국사 사고력 토론 활동지] 아관파천 (1896~1897)',
+        printTopic: '1896년 당시 고종의 아관파천은 위기 속에서 나라를 지키기 위한 불가피한 선택이었을까, 아니면 자주권을 훼손한 잘못된 결정이었을까?',
+        stanceMap: {
+          pro: '찬성 (불가피한 선택이었다)',
+          con: '반대 (자주권을 훼손한 잘못된 결정이었다)',
+          neutral: '절충 (양면성을 지닌 복합적 사건이다)'
+        }
+      },
+      2: {
+        wrapId: 'unit-2-wrap',
+        storageKey: 'eulsa_debate_save',
+        printTitle: '[한국사 사고력 토론 활동지] 을사늑약 (1905)',
+        printTopic: '1905년 을사늑약에 맞선 우리 민족의 대응 — 의병처럼 무장 항쟁으로 맞서는 것이 더 나은 길이었을까, 아니면 외교·신문·교육으로 평화롭게 알리는 것이 더 나은 길이었을까?',
+        stanceMap: {
+          pro: '찬성 (무장 항쟁이 더 나은 길이었다)',
+          con: '반대 (평화적으로 알리는 것이 더 나은 길이었다)',
+          neutral: '절충 (두 길 모두 나라를 지키는 데 필요했다)'
+        }
+      }
+    };
+
+    /* Unit 1은 기존 id를 그대로 쓰고, Unit 2는 모든 id에 'u2-' 접두어를 붙여 분리합니다. */
+    function unitPrefix(unit = currentUnit) { return unit === 2 ? 'u2-' : ''; }
+    function pe(id, unit = currentUnit) { return document.getElementById(unitPrefix(unit) + id); }
+    function quizFor(unit = currentUnit) { return unit === 2 ? quizData2 : quizData; }
 
     function goToPage(pageNum) {
       currentPage = pageNum;
       for (let i = 1; i <= totalPages; i++) {
-        const sec = document.getElementById('page-' + i);
+        const sec = pe('page-' + i);
         const nav = document.getElementById('nav-' + i);
         if (i === pageNum) {
           sec.classList.remove('hidden');
@@ -1322,8 +2399,8 @@
       }
       document.body.classList.toggle('print-page6', pageNum === 6);
       document.getElementById('page-indicator').textContent = `${pageNum} / ${totalPages} 페이지`;
-      document.getElementById('btn-prev-page').disabled = (pageNum === 1);
-      document.getElementById('btn-next-page').disabled = (pageNum === totalPages);
+      pe('btn-prev-page').disabled = (pageNum === 1);
+      pe('btn-next-page').disabled = (pageNum === totalPages);
       updateMaskBar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1332,8 +2409,8 @@
     function goToUnit(unit) {
       currentUnit = unit;
       document.getElementById('unit-1-wrap').classList.toggle('hidden', unit !== 1);
-      document.getElementById('unit-2-section').classList.toggle('hidden', unit !== 2);
-      document.getElementById('page-nav').classList.toggle('hidden', unit !== 1);
+      document.getElementById('unit-2-wrap').classList.toggle('hidden', unit !== 2);
+      document.getElementById('page-nav').classList.remove('hidden');
 
       const t1 = document.getElementById('unit-tab-1');
       const t2 = document.getElementById('unit-tab-2');
@@ -1342,13 +2419,10 @@
       t1.className = (unit === 1) ? activeCls : idleCls;
       t2.className = (unit === 2) ? activeCls : idleCls;
 
-      document.body.classList.toggle('print-page6', unit === 1 && currentPage === 6);
-      document.getElementById('page-indicator').textContent =
-        (unit === 1) ? `${currentPage} / ${totalPages} 페이지` : 'Unit 2 · 2주차 예정';
-      document.getElementById('btn-prev-page').disabled = (unit !== 1) || (currentPage === 1);
-      document.getElementById('btn-next-page').disabled = (unit !== 1) || (currentPage === totalPages);
-      updateMaskBar();
-      updateAnsweredCount();
+      currentPage = 1;
+      goToPage(1);
+      updateAnsweredCount(unit);
+      updatePrintContent(unit);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1365,12 +2439,13 @@
     function updateMaskBar() {
       const bar = document.getElementById('mask-bar');
       if (!bar) return;
-      bar.classList.toggle('hidden', !(currentUnit === 1 && currentPage <= 3));
+      bar.classList.toggle('hidden', currentPage > 3);
 
       const btn = document.getElementById('mask-toggle-btn');
       const hint = document.getElementById('mask-hint');
       const count = document.getElementById('mask-count');
-      const total = document.querySelectorAll('.hl').length;
+      const wrap = document.getElementById(UNIT_INFO[currentUnit].wrapId);
+      const total = wrap ? wrap.querySelectorAll('.hl').length : 0;
       if (count) count.textContent = maskOn ? `${total}개 가림` : `총 ${total}개`;
       if (maskOn) {
         btn.textContent = '👀 가린 단어 모두 보기';
@@ -1404,32 +2479,34 @@
       window.print();
     }
 
-    function renderQuiz() {
-      const container = document.getElementById('quiz-container');
-      container.innerHTML = quizData.map((q) => {
+    function renderQuiz(unit = currentUnit) {
+      const p = unitPrefix(unit);
+      const data = quizFor(unit);
+      const container = document.getElementById(p + 'quiz-container');
+      container.innerHTML = data.map((q) => {
         const isAdvanced = q.level === '심화';
         const isShort = q.type === 'short';
 
         const answerArea = isShort
           ? `
             <div class="pt-1 space-y-2">
-              <label for="short-${q.id}" class="block text-xs font-extrabold text-slate-500">✏️ 답을 직접 적어 보세요</label>
+              <label for="${p}short-${q.id}" class="block text-xs font-extrabold text-slate-500">✏️ 답을 직접 적어 보세요</label>
               <div class="flex flex-wrap items-center gap-2">
-                <input id="short-${q.id}" type="text" autocomplete="off" spellcheck="false"
+                <input id="${p}short-${q.id}" type="text" autocomplete="off" spellcheck="false"
                   placeholder="${q.placeholder || '답을 입력하세요'}"
                   oninput="onShortInput(${q.id}, this.value)"
                   class="flex-1 min-w-[10rem] bg-white border-2 border-stone-300 rounded-xl px-4 py-3 text-sm font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200" />
-                <span id="short-state-${q.id}" class="text-xs font-black text-slate-400">미입력</span>
+                <span id="${p}short-state-${q.id}" class="text-xs font-black text-slate-400">미입력</span>
               </div>
             </div>
-            <div id="short-answer-${q.id}" class="hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-extrabold text-emerald-900">
+            <div id="${p}short-answer-${q.id}" class="hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-extrabold text-emerald-900">
               ✅ 정답: ${q.answerLabel}
             </div>
           `
           : `
             <div class="space-y-2 pt-1">
               ${q.options.map((opt, optIdx) => `
-                <button onclick="selectOption(${q.id}, ${optIdx})" id="opt-${q.id}-${optIdx}"
+                <button onclick="selectOption(${q.id}, ${optIdx})" id="${p}opt-${q.id}-${optIdx}"
                   class="opt-btn-${q.id} w-full text-left px-4 py-3 rounded-xl border border-stone-200 bg-white hover:bg-indigo-50/60 text-sm text-slate-800 font-medium transition">
                   ${opt}
                 </button>
@@ -1438,14 +2515,14 @@
           `;
 
         return `
-          <div id="q-card-${q.id}" class="rounded-2xl p-5 border border-stone-200 bg-stone-50/60 space-y-3">
+          <div id="${p}q-card-${q.id}" class="rounded-2xl p-5 border border-stone-200 bg-stone-50/60 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-md text-xs font-black ${
                 isAdvanced ? 'bg-rose-100 text-rose-800 border border-rose-200' : 'bg-indigo-100 text-indigo-800 border border-indigo-200'
               }">
                 문항 ${q.id} · ${q.level} · ${isShort ? '주관식' : '객관식'}
               </span>
-              <span id="q-result-tag-${q.id}" class="hidden text-xs font-black px-2.5 py-0.5 rounded"></span>
+              <span id="${p}q-result-tag-${q.id}" class="hidden text-xs font-black px-2.5 py-0.5 rounded"></span>
             </div>
 
             <h3 class="font-extrabold text-slate-900 text-base leading-snug">
@@ -1460,19 +2537,22 @@
 
             ${answerArea}
 
-            <div id="exp-${q.id}" class="hidden mt-3 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <div id="${p}exp-${q.id}" class="hidden mt-3 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
               <strong class="text-amber-900">💡 해설:</strong> ${q.explanation}
             </div>
           </div>
         `;
       }).join('');
 
-      updateAnsweredCount();
+      updateAnsweredCount(unit);
     }
 
     function selectOption(qId, optIdx) {
-      userAnswers[qId] = optIdx;
-      document.querySelectorAll(`.opt-btn-${qId}`).forEach((btn, idx) => {
+      const unit = currentUnit;
+      const p = unitPrefix(unit);
+      answerStore[unit][qId] = optIdx;
+      const container = document.getElementById(p + 'quiz-container');
+      container.querySelectorAll(`.opt-btn-${qId}`).forEach((btn, idx) => {
         if (idx === optIdx) {
           btn.classList.remove('border-stone-200', 'bg-white');
           btn.classList.add('border-indigo-600', 'bg-indigo-50', 'font-extrabold', 'text-indigo-950');
@@ -1481,9 +2561,9 @@
           btn.classList.add('border-stone-200', 'bg-white');
         }
       });
-      const card = document.getElementById(`q-card-${qId}`);
+      const card = document.getElementById(`${p}q-card-${qId}`);
       if (card) card.classList.remove('q-missing');
-      updateAnsweredCount();
+      updateAnsweredCount(unit);
     }
 
     /* ── 주관식 답안 정규화·채점 (띄어쓰기·괄호·복수 정답 허용) ── */
@@ -1502,71 +2582,82 @@
     }
 
     function onShortInput(qId, value) {
+      const unit = currentUnit;
+      const p = unitPrefix(unit);
       const filled = value.trim() !== '';
-      const state = document.getElementById(`short-state-${qId}`);
-      const input = document.getElementById(`short-${qId}`);
+      const state = document.getElementById(`${p}short-state-${qId}`);
+      const input = document.getElementById(`${p}short-${qId}`);
       if (state) {
         state.textContent = filled ? '✅ 입력됨' : '미입력';
         state.className = `text-xs font-black ${filled ? 'text-emerald-700' : 'text-slate-400'}`;
       }
       if (input) input.classList.remove('border-rose-500', 'bg-rose-50');
-      const card = document.getElementById(`q-card-${qId}`);
+      const card = document.getElementById(`${p}q-card-${qId}`);
       if (filled && card) card.classList.remove('q-missing');
-      updateAnsweredCount();
+      updateAnsweredCount(unit);
     }
 
     /* ── 답을 적지 않은 문항 찾기 ── */
-    function collectMissing() {
+    function collectMissing(unit = currentUnit) {
+      const p = unitPrefix(unit);
+      const data = quizFor(unit);
+      const answers = answerStore[unit];
       const missing = [];
-      quizData.forEach((q) => {
+      data.forEach((q) => {
         if (q.type === 'short') {
-          const input = document.getElementById(`short-${q.id}`);
+          const input = document.getElementById(`${p}short-${q.id}`);
           if (!input || input.value.trim() === '') missing.push(q.id);
-        } else if (userAnswers[q.id] === undefined || userAnswers[q.id] === null) {
+        } else if (answers[q.id] === undefined || answers[q.id] === null) {
           missing.push(q.id);
         }
       });
       return missing;
     }
 
-    function updateAnsweredCount() {
-      const missing = collectMissing();
-      const answered = quizData.length - missing.length;
-      const el = document.getElementById('quiz-progress');
+    function updateAnsweredCount(unit = currentUnit) {
+      const data = quizFor(unit);
+      const missing = collectMissing(unit);
+      const answered = data.length - missing.length;
+      const el = pe('quiz-progress', unit);
       if (el) {
-        el.textContent = `답한 문항 ${answered} / ${quizData.length}`;
-        el.className = answered === quizData.length
+        el.textContent = `답한 문항 ${answered} / ${data.length}`;
+        el.className = answered === data.length
           ? 'text-xs sm:text-sm font-extrabold text-emerald-700'
           : 'text-xs sm:text-sm font-extrabold text-slate-500';
       }
-      const box = document.getElementById('quiz-warning');
+      const box = pe('quiz-warning', unit);
       if (box && missing.length === 0) box.classList.add('hidden');
       return { answered, missing };
     }
 
-    function hideWarning() {
-      const box = document.getElementById('quiz-warning');
+    function hideWarning(unit = currentUnit) {
+      const box = pe('quiz-warning', unit);
       if (box) box.classList.add('hidden');
-      document.querySelectorAll('#quiz-container .q-missing').forEach((el) => el.classList.remove('q-missing'));
+      const container = pe('quiz-container', unit);
+      if (container) container.querySelectorAll('.q-missing').forEach((el) => el.classList.remove('q-missing'));
     }
 
-    function showMissingWarning(missing) {
+    function showMissingWarning(missing, unit = currentUnit) {
+      const p = unitPrefix(unit);
+      const data = quizFor(unit);
+      const container = pe('quiz-container', unit);
+
       // 답·해설은 어떤 경우에도 열지 않음
-      quizData.forEach((q) => {
-        document.getElementById(`exp-${q.id}`).classList.add('hidden');
-        const tag = document.getElementById(`q-result-tag-${q.id}`);
+      data.forEach((q) => {
+        document.getElementById(`${p}exp-${q.id}`).classList.add('hidden');
+        const tag = document.getElementById(`${p}q-result-tag-${q.id}`);
         if (tag) tag.classList.add('hidden');
-        const sa = document.getElementById(`short-answer-${q.id}`);
+        const sa = document.getElementById(`${p}short-answer-${q.id}`);
         if (sa) sa.classList.add('hidden');
       });
 
-      document.querySelectorAll('#quiz-container .q-missing').forEach((el) => el.classList.remove('q-missing'));
+      if (container) container.querySelectorAll('.q-missing').forEach((el) => el.classList.remove('q-missing'));
       missing.forEach((id) => {
-        const card = document.getElementById(`q-card-${id}`);
+        const card = document.getElementById(`${p}q-card-${id}`);
         if (card) card.classList.add('q-missing');
       });
 
-      const box = document.getElementById('quiz-warning');
+      const box = pe('quiz-warning', unit);
       box.classList.remove('hidden');
       box.innerHTML = `
         <p class="font-extrabold mb-1 text-[13px] sm:text-sm">
@@ -1576,32 +2667,38 @@
         <p class="text-[11px] sm:text-sm text-rose-800/90">10문항을 <strong>모두</strong> 답해야 정답과 해설이 열립니다.<span class="hidden sm:inline"> 빨간 테두리로 표시된 문항부터 답을 적어 주세요.</span></p>
       `;
 
-      const first = document.getElementById(`q-card-${missing[0]}`);
+      const first = document.getElementById(`${p}q-card-${missing[0]}`);
       if (first) {
         const headerH = document.querySelector('header').getBoundingClientRect().height;
         const targetY = window.scrollY + first.getBoundingClientRect().top - headerH - 12;
         window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
-        const input = document.getElementById(`short-${missing[0]}`);
+        const input = document.getElementById(`${p}short-${missing[0]}`);
         if (input) setTimeout(() => input.focus({ preventScroll: true }), 450);
       }
     }
 
     function gradeQuiz() {
+      const unit = currentUnit;
+      const p = unitPrefix(unit);
+      const data = quizFor(unit);
+      const answers = answerStore[unit];
+      const container = document.getElementById(p + 'quiz-container');
+
       // ① 먼저 검사: 빈 문항이 하나라도 있으면 채점·해설을 열지 않고 막기
-      const missing = collectMissing();
+      const missing = collectMissing(unit);
       if (missing.length > 0) {
-        showMissingWarning(missing);
+        showMissingWarning(missing, unit);
         return;
       }
-      hideWarning();
+      hideWarning(unit);
 
       let correctCount = 0;
-      quizData.forEach((q) => {
-        const tag = document.getElementById(`q-result-tag-${q.id}`);
+      data.forEach((q) => {
+        const tag = document.getElementById(`${p}q-result-tag-${q.id}`);
         tag.classList.remove('hidden');
 
         if (q.type === 'short') {
-          const input = document.getElementById(`short-${q.id}`);
+          const input = document.getElementById(`${p}short-${q.id}`);
           const value = input ? input.value.trim() : '';
           const isCorrect = isShortCorrect(q, value);
           if (isCorrect) correctCount++;
@@ -1615,14 +2712,14 @@
             input.classList.add(isCorrect ? 'bg-emerald-50' : 'bg-rose-50');
             input.readOnly = true;
           }
-          const state = document.getElementById(`short-state-${q.id}`);
+          const state = document.getElementById(`${p}short-state-${q.id}`);
           if (state) {
             state.textContent = isCorrect ? '⭕ 정답' : '❌ 오답';
             state.className = `text-xs font-black ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
           }
-          document.getElementById(`short-answer-${q.id}`).classList.remove('hidden');
+          document.getElementById(`${p}short-answer-${q.id}`).classList.remove('hidden');
         } else {
-          const chosen = userAnswers[q.id];
+          const chosen = answers[q.id];
           const isCorrect = (chosen === q.answer);
           if (isCorrect) correctCount++;
 
@@ -1634,7 +2731,7 @@
             tag.className = 'text-xs font-black px-2.5 py-0.5 rounded bg-rose-100 text-rose-800';
           }
 
-          document.querySelectorAll(`.opt-btn-${q.id}`).forEach((btn, idx) => {
+          container.querySelectorAll(`.opt-btn-${q.id}`).forEach((btn, idx) => {
             if (idx === q.answer) {
               btn.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-50');
             } else if (idx === chosen && !isCorrect) {
@@ -1643,28 +2740,29 @@
           });
         }
 
-        document.getElementById(`exp-${q.id}`).classList.remove('hidden');
+        document.getElementById(`${p}exp-${q.id}`).classList.remove('hidden');
       });
 
-      const badge = document.getElementById('quiz-score-badge');
+      const badge = pe('quiz-score-badge', unit);
       badge.classList.remove('hidden');
       badge.textContent = `점수: ${correctCount * 10} / 100점 (${correctCount}/10문제 정답)`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function resetQuiz() {
-      userAnswers = {};
-      document.getElementById('quiz-score-badge').classList.add('hidden');
-      hideWarning();
-      renderQuiz();
+      const unit = currentUnit;
+      answerStore[unit] = {};
+      pe('quiz-score-badge', unit).classList.add('hidden');
+      hideWarning(unit);
+      renderQuiz(unit);
     }
 
-    function chooseDebateSide(side) {
-      document.getElementById('debate-stance-select').value = side;
-      const cardPro = document.getElementById('debate-card-pro');
-      const cardCon = document.getElementById('debate-card-con');
-      const badgePro = document.getElementById('badge-pro');
-      const badgeCon = document.getElementById('badge-con');
+    function applyDebateSide(side, unit = currentUnit) {
+      pe('debate-stance-select', unit).value = side;
+      const cardPro = pe('debate-card-pro', unit);
+      const cardCon = pe('debate-card-con', unit);
+      const badgePro = pe('badge-pro', unit);
+      const badgeCon = pe('badge-con', unit);
 
       cardPro.classList.toggle('ring-2', side === 'pro');
       cardPro.classList.toggle('ring-blue-600', side === 'pro');
@@ -1673,66 +2771,77 @@
       cardCon.classList.toggle('ring-2', side === 'con');
       cardCon.classList.toggle('ring-rose-600', side === 'con');
       badgeCon.classList.toggle('hidden', side !== 'con');
-      saveDebate(true);
     }
 
-    function updateEssayCount() {
-      const txt = document.getElementById('debate-essay').value;
-      document.getElementById('char-counter').textContent = `${txt.length}자 작성됨`;
-      saveDebate(true);
+    function chooseDebateSide(side, unit = currentUnit) {
+      applyDebateSide(side, unit);
+      saveDebate(true, unit);
     }
 
-    function saveDebate(silent = false) {
+    function updateEssayCount(unit = currentUnit) {
+      const txt = pe('debate-essay', unit).value;
+      pe('char-counter', unit).textContent = `${txt.length}자 작성됨`;
+      saveDebate(true, unit);
+    }
+
+    function saveDebate(silent = false, unit = currentUnit) {
       const data = {
-        name: document.getElementById('student-name').value,
-        stance: document.getElementById('debate-stance-select').value,
-        essay: document.getElementById('debate-essay').value
+        name: pe('student-name', unit).value,
+        stance: pe('debate-stance-select', unit).value,
+        essay: pe('debate-essay', unit).value
       };
-      localStorage.setItem('agwan_debate_save', JSON.stringify(data));
-      updatePrintContent(data);
+      localStorage.setItem(UNIT_INFO[unit].storageKey, JSON.stringify(data));
+      updatePrintContent(unit);
       if (!silent) {
-        const toast = document.getElementById('save-toast');
+        const toast = pe('save-toast', unit);
         toast.textContent = '✅ 토론문이 안전하게 저장되었습니다!';
         setTimeout(() => { toast.textContent = ''; }, 3000);
       }
     }
 
-    function loadDebate() {
-      const saved = JSON.parse(localStorage.getItem('agwan_debate_save') || 'null');
+    function loadDebate(unit) {
+      const saved = JSON.parse(localStorage.getItem(UNIT_INFO[unit].storageKey) || 'null');
       if (saved) {
-        document.getElementById('student-name').value = saved.name || '';
-        document.getElementById('debate-stance-select').value = saved.stance || '';
-        document.getElementById('debate-essay').value = saved.essay || '';
-        if (saved.stance) chooseDebateSide(saved.stance);
-        updateEssayCount();
-        updatePrintContent(saved);
+        pe('student-name', unit).value = saved.name || '';
+        pe('debate-stance-select', unit).value = saved.stance || '';
+        pe('debate-essay', unit).value = saved.essay || '';
+        if (saved.stance) applyDebateSide(saved.stance, unit);
+        pe('char-counter', unit).textContent = `${(saved.essay || '').length}자 작성됨`;
       }
+      updatePrintContent(unit);
     }
 
     function clearDebate() {
+      const unit = currentUnit;
       if (!confirm('작성한 토론 내용을 모두 지우시겠습니까?')) return;
-      localStorage.removeItem('agwan_debate_save');
-      document.getElementById('student-name').value = '';
-      document.getElementById('debate-stance-select').value = '';
-      document.getElementById('debate-essay').value = '';
-      chooseDebateSide('');
-      updateEssayCount();
+      localStorage.removeItem(UNIT_INFO[unit].storageKey);
+      pe('student-name', unit).value = '';
+      pe('debate-stance-select', unit).value = '';
+      pe('debate-essay', unit).value = '';
+      chooseDebateSide('', unit);
+      updateEssayCount(unit);
     }
 
-    function updatePrintContent(data) {
-      const stanceMap = {
-        pro: '찬성 (불가피한 선택이었다)',
-        con: '반대 (자주권을 훼손한 잘못된 결정이었다)',
-        neutral: '절충 (양면성을 지닌 복합적 사건이다)'
+    function updatePrintContent(unit = currentUnit) {
+      if (unit !== currentUnit) return;
+      const info = UNIT_INFO[unit];
+      const data = {
+        name: pe('student-name', unit).value,
+        stance: pe('debate-stance-select', unit).value,
+        essay: pe('debate-essay', unit).value
       };
+      document.getElementById('print-title').textContent = info.printTitle;
+      document.getElementById('print-topic').textContent = info.printTopic;
       document.getElementById('print-meta').textContent =
-        `작성자: ${data.name || '미입력'}   |   선택 입장: ${stanceMap[data.stance] || '미선택'}`;
+        `작성자: ${data.name || '미입력'}   |   선택 입장: ${info.stanceMap[data.stance] || '미선택'}`;
       document.getElementById('print-essay-body').textContent =
         data.essay || '(작성된 내용이 없습니다)';
     }
 
-    renderQuiz();
-    loadDebate();
+    renderQuiz(1);
+    renderQuiz(2);
+    loadDebate(1);
+    loadDebate(2);
     goToUnit(1);
     goToPage(1);
   </script>
