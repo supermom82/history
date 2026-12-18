@@ -55,7 +55,117 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* ── 7P 심화 낱말퍼즐 ── */
+    .cw-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--cw-cols), minmax(0, 1fr));
+      gap: 2px;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 3px;
+      background: #cbd5e1;
+      border: 1px solid #94a3b8;
+      border-radius: 14px;
+    }
+    .cw-cell {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .cw-cell.cw-block { background: #1b2a4a; border-radius: 3px; }
+    .cw-cell input {
+      width: 100%; height: 100%;
+      border: 0; outline: none; background: transparent;
+      padding: 4px 0 0; margin: 0;
+      text-align: center;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: clamp(11px, 2.7vw, 22px);
+      font-weight: 900;
+      line-height: 1;
+      color: #0f172a;
+      caret-color: #1b2a4a;
+      border-radius: 4px;
+    }
+    .cw-cell .cw-num {
+      position: absolute; z-index: 2; top: 1px; left: 2px;
+      font-size: clamp(6px, 1.35vw, 10px);
+      line-height: 1; font-weight: 900; color: #64748b;
+      pointer-events: none;
+    }
+    .cw-cell.cw-in-word { background: #fffbeb; }
+    .cw-cell.cw-in-word .cw-num { color: #92400e; }
+    .cw-cell.cw-active {
+      background: #fde68a;
+      outline: 3px solid #b45309;
+      outline-offset: -3px;
+      z-index: 1;
+    }
+    .cw-cell.cw-correct { background: #d1fae5 !important; }
+    .cw-cell.cw-wrong { background: #ffe4e6 !important; }
+    .cw-cell.cw-wrong input { color: #be123c; }
+    .cw-cell.cw-empty { outline: 2px dashed #d97706; outline-offset: -3px; }
+    .cw-cell.cw-hinted input { color: #1d4ed8; }
+
+    .cw-clues-wrap { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px) { .cw-clues-wrap { grid-template-columns: 1fr 1fr; } }
+    .cw-clue-col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; }
+    .cw-clue-col h3 { font-size: 14px; font-weight: 900; color: #1b2a4a; margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
+    .cw-clue-list { display: flex; flex-direction: column; gap: 6px; }
+    .cw-clue {
+      display: flex; gap: 8px; width: 100%; text-align: left;
+      padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 10px;
+      background: #fff; color: #334155;
+      font-size: 12px; line-height: 1.48; font-weight: 500;
+      transition: background-color .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .cw-clue:hover { background: #fefce8; border-color: #fcd34d; }
+    .cw-clue.cw-clue-active { background: #fffbeb; border-color: #d97706; box-shadow: 0 0 0 2px rgba(245, 158, 11, .16); }
+    .cw-clue.cw-clue-correct { background: #ecfdf5; border-color: #34d399; }
+    .cw-clue-no { flex: 0 0 auto; min-width: 20px; font-weight: 900; color: #1b2a4a; }
+    .cw-clue-dir { flex: 0 0 auto; font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 5px; height: fit-content; margin-top: 1px; }
+    .cw-dir-across { background: #dbeafe; color: #1e40af; }
+    .cw-dir-down { background: #ede9fe; color: #5b21b6; }
+    .cw-clue-text { min-width: 0; }
+    .cw-feedback { line-height: 1.55; }
+    .cw-feedback.fb-good { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .cw-feedback.fb-info { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+    .cw-feedback.fb-warn { background: #fffbeb; border-color: #fcd34d; color: #78350f; }
+    .cw-feedback.fb-bad { background: #fff1f2; border-color: #fda4af; color: #9f1239; }
+
+    /* 인쇄 전용 퍼즐 시트 (화면에서는 숨김) */
+    .cw-print-sheet { display: none; }
+    .cw-print-head { text-align: center; margin: 0 0 4mm; }
+    .cw-print-title { font-family: 'Noto Serif KR', serif; font-size: 17pt; font-weight: 900; margin: 0 0 1.5mm; color: #0f172a; }
+    .cw-print-sub { font-size: 8.5pt; color: #475569; margin: 0; }
+    .cw-print-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--cw-cols), 8mm);
+      grid-auto-rows: 8mm;
+      width: max-content;
+      margin: 0 auto 4mm;
+      padding: 0.7mm;
+      gap: 0.35mm;
+      background: #94a3b8;
+      border: 1.2pt solid #1b2a4a;
+      border-radius: 1.5mm;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .cw-pcell { position: relative; width: 8mm; height: 8mm; background: #fff; border-radius: 0.4mm; }
+    .cw-pcell.cw-pblock { background: #1b2a4a; }
+    .cw-pnum { position: absolute; top: 0.55mm; left: 0.75mm; font-size: 6.2pt; line-height: 1; font-weight: 900; color: #334155; }
+    .cw-print-clues { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }
+    .cw-print-clue-col h3 { font-size: 9.5pt; font-weight: 900; color: #1b2a4a; margin: 0 0 1.6mm; padding-bottom: 0.9mm; border-bottom: 1pt solid #cbd5e1; }
+    .cw-print-clue { display: flex; gap: 1.5mm; margin: 0 0 1.15mm; font-size: 8.1pt; line-height: 1.34; color: #1e293b; break-inside: avoid; page-break-inside: avoid; }
+    .cw-print-clue b { flex: 0 0 auto; min-width: 5.5mm; color: #1b2a4a; font-weight: 900; }
+
     @media print {
+      @page { size: A4 portrait; margin: 10mm; }
       body * { visibility: hidden; }
       #print-area, #print-area * { visibility: visible; }
       #print-area {
@@ -70,9 +180,9 @@
       .no-print { display: none !important; }
 
       /* 5페이지 토론문 인쇄: 본문·헤더는 인쇄 영역만 남기고 제외 */
-      body:not(.print-page6) header,
-      body:not(.print-page6) main,
-      body:not(.print-page6) .pb-20 { display: none !important; }
+      body:not(.print-page6):not(.print-page7) header,
+      body:not(.print-page6):not(.print-page7) main,
+      body:not(.print-page6):not(.print-page7) .pb-20 { display: none !important; }
 
       /* 6페이지(1~3P 총정리) 전용 인쇄 모드 — Unit 1(#page-6) · Unit 2(#u2-page-6) 공통 */
       body.print-page6 * { visibility: hidden; }
@@ -107,6 +217,38 @@
       body.print-page6 #u2-page-6 h4 { break-after: avoid; page-break-after: avoid; }
       body.print-page6 .rev-row { break-inside: avoid; page-break-inside: avoid; }
       body.print-page6 thead { display: table-header-group; }
+
+      /* 7페이지(심화 낱말퍼즐) 전용 인쇄 모드 — Unit 1(#page-7) · Unit 2(#u2-page-7) 공통 */
+      body.print-page7 * { visibility: hidden; }
+      body.print-page7 #page-7, body.print-page7 #page-7 *,
+      body.print-page7 #u2-page-7, body.print-page7 #u2-page-7 * { visibility: visible; }
+      body.print-page7 #page-7,
+      body.print-page7 #u2-page-7 {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body.print-page7 #page-7 > div,
+      body.print-page7 #u2-page-7 > div {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+      }
+      body.print-page7 header,
+      body.print-page7 #mask-bar { display: none !important; }
+      body.print-page7 #print-area { display: none !important; }
+      body.print-page7 .no-print,
+      body.print-page7 .cw-interactive,
+      body.print-page7 .cw-toolbar { display: none !important; }
+      body.print-page7 .cw-print-sheet { display: block !important; width: 100%; color: #0f172a; }
     }
   </style>
 </head>
@@ -129,7 +271,7 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <span id="page-indicator" class="bg-white/10 text-amber-200 text-[11px] sm:text-xs font-extrabold px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg border border-white/15 whitespace-nowrap">
-          1 / 6 페이지
+          1 / 7 페이지
         </span>
       </div>
     </div>
@@ -154,7 +296,7 @@
       </div>
     </nav>
 
-    <!-- 6개 페이지 내비게이션 탭 -->
+    <!-- 7개 페이지 내비게이션 탭 -->
     <nav id="page-nav" class="bg-[#142038] border-t border-white/10">
       <div class="max-w-4xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar gap-1">
         <button onclick="goToPage(1)" id="nav-1" class="nav-btn whitespace-nowrap px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-extrabold border-b-2 border-amber-400 text-amber-300 transition">
@@ -174,6 +316,9 @@
         </button>
         <button onclick="goToPage(6)" id="nav-6" class="nav-btn whitespace-nowrap px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-300 hover:text-white transition">
           6P · 1~3P 총정리
+        </button>
+        <button onclick="goToPage(7)" id="nav-7" class="nav-btn whitespace-nowrap px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          7P · 낱말퍼즐
         </button>
       </div>
     </nav>
@@ -1101,6 +1246,34 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7: Unit 1 심화 낱말퍼즐 ==================== -->
+    <section id="page-7" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-4 sm:p-8 shadow-sm border border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-indigo-50 text-indigo-800 text-xs font-extrabold rounded-full border border-indigo-200">
+            PAGE 07 · 심화 낱말퍼즐
+          </span>
+          <span class="text-xs font-bold text-stone-400">가로 7 · 세로 6 · 총 13단어</span>
+        </div>
+        <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+          아관파천, 교차 낱말퍼즐로 완성하기
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed bg-stone-50 p-4 rounded-xl border border-stone-200 mb-4">
+          배경·원인·인물·결과를 떠올리며 가로와 세로 열쇠를 풀어 보세요. 열쇠를 누르면 해당 단어의 첫 칸으로 이동하고, 입력한 내용은 이 기기에 자동 저장됩니다.
+        </p>
+        <div class="cw-toolbar no-print flex flex-wrap items-center gap-2 mb-3">
+          <button type="button" onclick="gradePuzzle(1)" class="bg-[#1b2a4a] hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">✅ 채점하기</button>
+          <button type="button" onclick="hintPuzzle(1)" class="bg-amber-400 hover:bg-amber-300 text-[#1b2a4a] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">💡 한 글자 힌트</button>
+          <button type="button" onclick="resetPuzzle(1)" class="bg-white hover:bg-stone-100 text-slate-700 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-300 shadow-xs transition">↺ 초기화</button>
+          <button type="button" onclick="printPuzzle(1)" class="bg-white hover:bg-stone-100 text-slate-700 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-300 shadow-xs transition">🖨️ 퍼즐 인쇄</button>
+          <span id="cw-status-1" class="ml-auto text-[11px] sm:text-xs font-extrabold text-slate-500 whitespace-nowrap">입력 0 / 0칸</span>
+        </div>
+        <div id="cw-feedback-1" class="cw-feedback no-print hidden rounded-xl p-4 text-xs sm:text-sm font-extrabold border mb-3"></div>
+        <div id="cw-interactive-1" class="cw-interactive space-y-4"></div>
+        <div id="cw-print-1" class="cw-print-sheet"></div>
       </div>
     </section>
 
@@ -2038,6 +2211,34 @@
       </div>
     </section>
 
+    <!-- ==================== PAGE 7: Unit 2 심화 낱말퍼즐 ==================== -->
+    <section id="u2-page-7" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-4 sm:p-8 shadow-sm border border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 bg-indigo-50 text-indigo-800 text-xs font-extrabold rounded-full border border-indigo-200">
+            PAGE 07 · 심화 낱말퍼즐
+          </span>
+          <span class="text-xs font-bold text-stone-400">가로 7 · 세로 7 · 총 14단어</span>
+        </div>
+        <h2 class="font-serif-kr text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+          을사늑약, 교차 낱말퍼즐로 완성하기
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed bg-stone-50 p-4 rounded-xl border border-stone-200 mb-4">
+          국제 정세·강제 체결·저항·결과를 떠올리며 가로와 세로 열쇠를 풀어 보세요. 열쇠를 누르면 해당 단어의 첫 칸으로 이동하고, 입력한 내용은 이 기기에 자동 저장됩니다.
+        </p>
+        <div class="cw-toolbar no-print flex flex-wrap items-center gap-2 mb-3">
+          <button type="button" onclick="gradePuzzle(2)" class="bg-[#1b2a4a] hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">✅ 채점하기</button>
+          <button type="button" onclick="hintPuzzle(2)" class="bg-amber-400 hover:bg-amber-300 text-[#1b2a4a] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">💡 한 글자 힌트</button>
+          <button type="button" onclick="resetPuzzle(2)" class="bg-white hover:bg-stone-100 text-slate-700 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-300 shadow-xs transition">↺ 초기화</button>
+          <button type="button" onclick="printPuzzle(2)" class="bg-white hover:bg-stone-100 text-slate-700 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-300 shadow-xs transition">🖨️ 퍼즐 인쇄</button>
+          <span id="cw-status-2" class="ml-auto text-[11px] sm:text-xs font-extrabold text-slate-500 whitespace-nowrap">입력 0 / 0칸</span>
+        </div>
+        <div id="cw-feedback-2" class="cw-feedback no-print hidden rounded-xl p-4 text-xs sm:text-sm font-extrabold border mb-3"></div>
+        <div id="cw-interactive-2" class="cw-interactive space-y-4"></div>
+        <div id="cw-print-2" class="cw-print-sheet"></div>
+      </div>
+    </section>
+
     <!-- 하단 이전/다음 페이지 이동 버튼 -->
     <div class="flex items-center justify-between pt-2 no-print">
       <button onclick="prevPage()" id="u2-btn-prev-page" class="bg-white hover:bg-stone-100 text-slate-700 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl border border-stone-300 shadow-xs disabled:opacity-40">
@@ -2068,7 +2269,7 @@
     let currentPage = 1;
     let currentUnit = 1;
     let maskOn = false;
-    const totalPages = 6;
+    const totalPages = 7;
 
     // 한국사능력검정시험 기출 유형 10문제 (기본 7문제 + 심화 3문제 · 그중 4·5·6번은 주관식)
     const quizData = [
@@ -2352,6 +2553,8 @@
 
     const answerStore = { 1: {}, 2: {} };
 
+    const CROSSWORD_DATA = {"1":{"unit":1,"title":"Unit 1 · 아관파천 심화 낱말퍼즐","storageKey":"history-crossword-unit1-v1","cols":12,"rows":17,"grid":["......최혜국대우.",".........한..",".........제..","........삼국간섭","........림...","........채...","......자.벌...",".....자주국권...","......독.....",".....독립협회...",".....립......","...광화문......","...무........","...개........","을미개혁........","..화.........","아관파천........"],"numgrid":[["","","","","","","1","","","2","",""],["","","","","","","","","","","",""],["","","","","","","","","","","",""],["","","","","","","","","3","","",""],["","","","","","","","","","","",""],["","","","","","","","","","","",""],["","","","","","","4","","","","",""],["","","","","","5","","","","","",""],["","","","","","","","","","","",""],["","","","","","6","","","","","",""],["","","","","","","","","","","",""],["","","","7","","","","","","","",""],["","","","","","","","","","","",""],["","","","","","","","","","","",""],["8","","9","","","","","","","","",""],["","","","","","","","","","","",""],["10","","","","","","","","","","",""]],"words":[{"no":1,"dir":"A","row":0,"col":6,"answer":"최혜국대우","clue":"어느 한 나라에 주는 가장 좋은 혜택을 다른 나라에도 똑같이 주는 조항으로, 열강이 이를 내세워 철도·금광 이권을 요구한 근거","id":0},{"no":2,"dir":"D","row":0,"col":9,"answer":"대한제국","clue":"1897년 10월 고종이 환궁 뒤 새 연호를 정하고 선포한 나라로, 자주독립의 의지를 내세운 황제국","id":1},{"no":3,"dir":"A","row":3,"col":8,"answer":"삼국간섭","clue":"1895년 청일전쟁 뒤 일본이 랴오둥반도를 차지하려 하자 러시아·프랑스·독일이 압력을 넣어 물러나게 한 일","id":2},{"no":3,"dir":"D","row":3,"col":8,"answer":"삼림채벌권","clue":"러시아가 공사관 보호를 구실로 두만강·압록강 유역에서 숲의 나무를 베어 갈 수 있게 얻은 권리","id":3},{"no":4,"dir":"D","row":6,"col":6,"answer":"자주독립","clue":"고종이 하루빨리 궁궐로 돌아와 외세에 기대지 않고 스스로 나라를 지켜야 한다는 환궁 요구 운동의 구호","id":4},{"no":5,"dir":"A","row":7,"col":5,"answer":"자주국권","clue":"다른 나라의 간섭 없이 나라일을 스스로 결정하고 지키는 권리로, 독립협회가 수호에 앞장선 것","id":5},{"no":6,"dir":"A","row":9,"col":5,"answer":"독립협회","clue":"1896년 서재필 등이 조직해 고종의 환궁과 자주국권을 요구하고 열강의 이권 침탈을 비판한 단체","id":6},{"no":6,"dir":"D","row":9,"col":5,"answer":"독립문","clue":"서재필이 이끌던 단체가 세워 자주국권의 뜻을 드러낸 서양식 석조 문","id":7},{"no":7,"dir":"A","row":11,"col":3,"answer":"광화문","clue":"아관파천 당일 체포령을 피하지 못한 김홍집 총리대신이 군중과 순검에게 피살된 궁궐 앞 거리","id":8},{"no":7,"dir":"D","row":11,"col":3,"answer":"광무개혁","clue":"1897년 연호를 바꾸고 황제국을 선포한 고종이 추진한 근대적 군제·재정·상공업 개혁","id":9},{"no":8,"dir":"A","row":14,"col":0,"answer":"을미개혁","clue":"1895년 김홍집 내각이 단발령과 신식 군제 개편을 밀어붙이며 백성의 반발을 산 일련의 개혁","id":10},{"no":9,"dir":"D","row":14,"col":2,"answer":"개화파","clue":"나라를 차근차근 바꾸자며 갑오·을미개혁을 이끌었으나, 일본에 기대 김홍집 내각을 꾸린 온건한 개화 세력","id":11},{"no":10,"dir":"A","row":16,"col":0,"answer":"아관파천","clue":"1896년 2월 11일 새벽, 고종과 왕세자가 궁녀 가마를 타고 경복궁을 빠져나가 러시아 공사관으로 거처를 옮긴 일","id":12}]},"2":{"unit":2,"title":"Unit 2 · 을사늑약 심화 낱말퍼즐","storageKey":"history-crossword-unit2-v1","cols":15,"rows":10,"grid":[".........헤....정",".........이토히로부미",".........그....칠",".........특..을.조",".........사.을사늑약","..시일야방성대곡...특..","이위종....한...을사오적","준.무....제...사...","..관...만국평화회의...","..장지연......병..."],"numgrid":[["","","","","","","","","","1","","","","","2"],["","","","","","","","","","3","","","","",""],["","","","","","","","","","","","","","",""],["","","","","","","","","","","","","4","",""],["","","","","","","","","","","","5","","",""],["","","6","","","","","7","","","","","","",""],["8","","","","","","","","","","","9","","",""],["","","","","","","","","","","","","","",""],["","","","","","","10","","","","","","","",""],["","","11","","","","","","","","","","","",""]],"words":[{"no":1,"dir":"D","row":0,"col":9,"answer":"헤이그특사","clue":"1907년 고종의 밀서를 안고 네덜란드 국제 회의에 파견돼 조약의 무효를 알리려 했으나 참석을 거부당한 사절단","id":0},{"no":2,"dir":"D","row":0,"col":14,"answer":"정미칠조약","clue":"1907년 고종이 국제 회의에 사절을 보낸 일을 구실로 고종을 강제 퇴위시킨 일본이 내정 간섭을 본격화하며 맺게 한 조약","id":1},{"no":3,"dir":"A","row":1,"col":9,"answer":"이토히로부미","clue":"일본이 조약 체결을 강요하려고 서울로 보낸 특별 사절로, 초대 통감이 되어 대한제국 내정을 간섭한 인물","id":2},{"no":4,"dir":"D","row":3,"col":12,"answer":"을사특사","clue":"1905년 11월 일본이 조약 체결을 강요하려고 서울로 보낸 특별 사절의 이름","id":3},{"no":5,"dir":"A","row":4,"col":11,"answer":"을사늑약","clue":"1905년 11월 17일 경운궁 중명전에서 일본군의 포위 속에 다섯 대신만 남겨 서명하게 한 조약으로, 고종은 끝내 재가하지 않았다","id":4},{"no":6,"dir":"A","row":5,"col":2,"answer":"시일야방성대곡","clue":"1905년 11월 20일 한 신문 논설에 실려 일본이 조약을 강제로 맺게 한 부당함을 온 백성에게 알린 글","id":5},{"no":6,"dir":"D","row":5,"col":2,"answer":"시종무관장","clue":"황제 곁에서 호위하며 보좌하던 군사 책임자로, 다섯 매국 대신의 처벌과 조약 폐기를 상소한 뒤 자결한 민영환의 직책","id":6},{"no":7,"dir":"D","row":5,"col":7,"answer":"대한제국","clue":"1897년 고종이 환궁 뒤 선포한 황제국으로, 1905년 이 조약으로 외교권을 빼앗기고 1910년 국권을 잃은 나라","id":7},{"no":8,"dir":"A","row":6,"col":0,"answer":"이위종","clue":"1907년 국제 회의에 파견된 세 사절 가운데 한 사람으로, 동료 두 사람과 함께 고종의 밀서를 들고 간 인물","id":8},{"no":8,"dir":"D","row":6,"col":0,"answer":"이준","clue":"1907년 국제 회의에 파견된 특사 중 한 사람으로, 회의 참석을 거부당한 충격 속에 그곳에서 순국한 인물","id":9},{"no":9,"dir":"A","row":6,"col":11,"answer":"을사오적","clue":"1905년 조약 서명에 찬성한 박제순·이완용·이지용·이근택·권중현 다섯 대신을 가리키는 말","id":10},{"no":9,"dir":"D","row":6,"col":11,"answer":"을사의병","clue":"1905년 조약이 알려진 뒤 전국 각지에서 외세와 친일파에 맞서 유생과 백성이 무장 봉기한 군대","id":11},{"no":10,"dir":"A","row":8,"col":6,"answer":"만국평화회의","clue":"1907년 네덜란드에서 열린 제2회 국제 평화 회의로, 고종이 밀서를 든 사절을 보내 조약 무효를 알리려 한 곳","id":12},{"no":11,"dir":"A","row":9,"col":2,"answer":"장지연","clue":"1905년 11월 20일 신문 논설에 조약을 규탄하는 글을 실어 해직과 투옥을 당한 언론인","id":13}]}};
+
     const UNIT_INFO = {
       1: {
         wrapId: 'unit-1-wrap',
@@ -2398,6 +2601,7 @@
         }
       }
       document.body.classList.toggle('print-page6', pageNum === 6);
+      document.body.classList.toggle('print-page7', pageNum === 7);
       document.getElementById('page-indicator').textContent = `${pageNum} / ${totalPages} 페이지`;
       pe('btn-prev-page').disabled = (pageNum === 1);
       pe('btn-next-page').disabled = (pageNum === totalPages);
@@ -2838,6 +3042,523 @@
         data.essay || '(작성된 내용이 없습니다)';
     }
 
+    /* ══════════ 7페이지 심화 낱말퍼즐 (Unit 1·2 개별 상태) ══════════ */
+    function cwKey(r, c) { return r + ',' + c; }
+    function cwWordCells(w) {
+      const dr = w.dir === 'A' ? 0 : 1;
+      const dc = w.dir === 'A' ? 1 : 0;
+      return Array.from(w.answer, (_, i) => [w.row + i * dr, w.col + i * dc]);
+    }
+    function cwEmptyState() {
+      return {
+        answers: {}, hinted: new Set(), currentWordId: null, currentDir: 'A',
+        activeCell: null, graded: false, inputs: {}, cells: {},
+        wordsById: {}, wordsByCell: {}, wordCells: {}, rendered: false
+      };
+    }
+    const cwState = { 1: cwEmptyState(), 2: cwEmptyState() };
+
+    function cwData(unit) { return CROSSWORD_DATA[unit]; }
+    function cwInteractiveEl(unit) { return document.getElementById('cw-interactive-' + unit); }
+    function cwFeedbackEl(unit) { return document.getElementById('cw-feedback-' + unit); }
+
+    function cwRender(unit) {
+      const st = cwState[unit];
+      const data = cwData(unit);
+      const root = cwInteractiveEl(unit);
+      if (!root || st.rendered) return;
+      root.innerHTML = '';
+      st.wordsById = {}; st.wordsByCell = {}; st.wordCells = {};
+      data.words.forEach((w) => {
+        st.wordsById[w.id] = w;
+        const cells = cwWordCells(w);
+        st.wordCells[w.id] = cells;
+        cells.forEach(([r, c]) => {
+          const k = cwKey(r, c);
+          if (!st.wordsByCell[k]) st.wordsByCell[k] = [];
+          st.wordsByCell[k].push(w.id);
+        });
+      });
+
+      const grid = document.createElement('div');
+      grid.className = 'cw-grid';
+      grid.id = 'cw-grid-' + unit;
+      grid.style.setProperty('--cw-cols', data.cols);
+
+      for (let r = 0; r < data.rows; r++) {
+        for (let c = 0; c < data.cols; c++) {
+          const ch = data.grid[r][c];
+          const cell = document.createElement('div');
+          if (ch === '.') {
+            cell.className = 'cw-cell cw-block';
+            grid.appendChild(cell);
+            continue;
+          }
+          cell.className = 'cw-cell';
+          cell.dataset.row = r; cell.dataset.col = c;
+          const num = data.numgrid[r][c];
+          if (num) {
+            const span = document.createElement('span');
+            span.className = 'cw-num';
+            span.textContent = num;
+            cell.appendChild(span);
+          }
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.inputMode = 'text';
+          inp.maxLength = 2;
+          inp.autocomplete = 'off';
+          inp.autocapitalize = 'off';
+          inp.spellcheck = false;
+          inp.dataset.row = r; inp.dataset.col = c;
+          inp.dataset.composing = '0';
+          inp.setAttribute('aria-label', `낱말퍼즐 ${r + 1}행 ${c + 1}열`);
+          inp.addEventListener('focus', () => cwOnCellFocus(unit, r, c));
+          inp.addEventListener('compositionstart', () => { inp.dataset.composing = '1'; });
+          inp.addEventListener('compositionend', (e) => {
+            inp.dataset.composing = '0';
+            inp.dataset.justComposed = '1';
+            const val = (e.data && e.data.length) ? e.data : inp.value;
+            cwCommitCell(unit, inp, val, true);
+            setTimeout(() => { inp.dataset.justComposed = '0'; }, 120);
+          });
+          inp.addEventListener('input', (e) => {
+            if (inp.dataset.composing === '1' || e.isComposing) return;
+            if (inp.dataset.justComposed === '1') return;
+            cwCommitCell(unit, inp, inp.value, true);
+          });
+          inp.addEventListener('keydown', (e) => cwCellKeydown(unit, e, inp));
+          cell.appendChild(inp);
+          grid.appendChild(cell);
+          const k = cwKey(r, c);
+          st.cells[k] = cell; st.inputs[k] = inp;
+        }
+      }
+      root.appendChild(grid);
+
+      const cluesWrap = document.createElement('div');
+      cluesWrap.className = 'cw-clues-wrap';
+      [['A', '가로 열쇠', '➡'], ['D', '세로 열쇠', '⬇']].forEach(([dir, label, icon]) => {
+        const words = data.words.filter((w) => w.dir === dir).sort((a, b) => a.no - b.no || a.id - b.id);
+        const col = document.createElement('div');
+        col.className = 'cw-clue-col';
+        const h3 = document.createElement('h3');
+        h3.textContent = `${icon} ${label} (${words.length}개)`;
+        col.appendChild(h3);
+        const list = document.createElement('div');
+        list.className = 'cw-clue-list';
+        words.forEach((w) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cw-clue';
+          btn.dataset.cwClue = w.id;
+          const no = document.createElement('span');
+          no.className = 'cw-clue-no'; no.textContent = w.no;
+          const d = document.createElement('span');
+          d.className = 'cw-clue-dir ' + (w.dir === 'A' ? 'cw-dir-across' : 'cw-dir-down');
+          d.textContent = w.dir === 'A' ? '가로' : '세로';
+          const txt = document.createElement('span');
+          txt.className = 'cw-clue-text';
+          txt.textContent = w.clue;
+          btn.appendChild(no); btn.appendChild(d); btn.appendChild(txt);
+          btn.addEventListener('click', () => cwSelectWord(unit, w.id, null, true));
+          list.appendChild(btn);
+        });
+        col.appendChild(list);
+        cluesWrap.appendChild(col);
+      });
+      root.appendChild(cluesWrap);
+      st.rendered = true;
+    }
+
+    function cwApplyHighlight(unit) {
+      const st = cwState[unit];
+      Object.values(st.cells).forEach((el) => el.classList.remove('cw-in-word', 'cw-active'));
+      document.querySelectorAll(`#cw-interactive-${unit} .cw-clue`).forEach((b) => b.classList.remove('cw-clue-active'));
+      if (st.currentWordId === null || st.currentWordId === undefined) return;
+      const cells = st.wordCells[st.currentWordId] || [];
+      cells.forEach(([r, c]) => {
+        const el = st.cells[cwKey(r, c)];
+        if (el) el.classList.add('cw-in-word');
+      });
+      const clue = document.querySelector(`#cw-interactive-${unit} .cw-clue[data-cw-clue="${st.currentWordId}"]`);
+      if (clue) clue.classList.add('cw-clue-active');
+      if (st.activeCell) {
+        const act = st.cells[st.activeCell];
+        if (act) act.classList.add('cw-active');
+      }
+    }
+
+    function cwSelectWord(unit, wordId, cellIndex = null, focus = false) {
+      const st = cwState[unit];
+      const w = st.wordsById[wordId];
+      if (!w) return;
+      st.currentWordId = wordId;
+      st.currentDir = w.dir;
+      const cells = st.wordCells[wordId];
+      let target = cells[0];
+      if (typeof cellIndex === 'number' && cells[cellIndex]) target = cells[cellIndex];
+      else {
+        const firstEmpty = cells.find(([r, c]) => !st.answers[cwKey(r, c)]);
+        if (firstEmpty) target = firstEmpty;
+      }
+      st.activeCell = cwKey(target[0], target[1]);
+      cwApplyHighlight(unit);
+      if (focus) {
+        const inp = st.inputs[st.activeCell];
+        if (inp) {
+          inp.focus({ preventScroll: true });
+          inp.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+        }
+      }
+    }
+
+    function cwOnCellFocus(unit, r, c) {
+      const st = cwState[unit];
+      const k = cwKey(r, c);
+      st.activeCell = k;
+      const ids = st.wordsByCell[k] || [];
+      const curInCell = st.currentWordId !== null && ids.includes(st.currentWordId);
+      if (!curInCell && ids.length) {
+        let pick = ids.find((id) => st.wordsById[id].dir === st.currentDir);
+        if (pick === undefined) pick = ids[0];
+        st.currentWordId = pick;
+        st.currentDir = st.wordsById[pick].dir;
+      }
+      cwApplyHighlight(unit);
+    }
+
+    function cwMoveByArrow(unit, inp, dr, dc) {
+      const data = cwData(unit), st = cwState[unit];
+      let r = Number(inp.dataset.row) + dr, c = Number(inp.dataset.col) + dc;
+      while (r >= 0 && r < data.rows && c >= 0 && c < data.cols) {
+        const k = cwKey(r, c);
+        if (st.inputs[k]) { st.inputs[k].focus({ preventScroll: true }); return; }
+        r += dr; c += dc;
+      }
+    }
+
+    function cwMoveToNextInWord(unit, inp) {
+      const st = cwState[unit];
+      const r = Number(inp.dataset.row), c = Number(inp.dataset.col), k = cwKey(r, c);
+      const ids = st.wordsByCell[k] || [];
+      if (st.currentWordId === null || !ids.includes(st.currentWordId)) {
+        if (ids.length) {
+          let pick = ids.find((id) => st.wordsById[id].dir === st.currentDir);
+          if (pick === undefined) pick = ids[0];
+          st.currentWordId = pick;
+          st.currentDir = st.wordsById[pick].dir;
+          st.activeCell = k;
+          cwApplyHighlight(unit);
+        }
+      }
+      if (st.currentWordId !== null) {
+        const cells = st.wordCells[st.currentWordId] || [];
+        const idx = cells.findIndex(([rr, cc]) => rr === r && cc === c);
+        if (idx >= 0 && idx + 1 < cells.length) {
+          const nextKey = cwKey(cells[idx + 1][0], cells[idx + 1][1]);
+          const next = st.inputs[nextKey];
+          if (next) next.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    function cwCommitCell(unit, inp, raw, shouldMove) {
+      const st = cwState[unit], data = cwData(unit);
+      const r = Number(inp.dataset.row), c = Number(inp.dataset.col), k = cwKey(r, c);
+      const chars = Array.from(String(raw || '')).filter((ch) => ch >= '가' && ch <= '힣');
+      const ch = chars.length ? chars[chars.length - 1] : '';
+      inp.value = ch;
+      if (ch) st.answers[k] = ch; else delete st.answers[k];
+      const el = st.cells[k];
+      if (el) {
+        el.classList.remove('cw-correct', 'cw-wrong', 'cw-empty');
+        if (ch === data.grid[r][c]) {
+          if (st.hinted.has(k)) el.classList.add('cw-hinted');
+        } else {
+          st.hinted.delete(k);
+          el.classList.remove('cw-hinted');
+        }
+      }
+      if (st.graded) cwClearGrading(unit);
+      cwSave(unit); cwUpdateStatus(unit);
+      if (shouldMove && ch) cwMoveToNextInWord(unit, inp);
+    }
+
+    function cwCellKeydown(unit, e, inp) {
+      if (e.isComposing || e.key === 'Process' || inp.dataset.composing === '1') return;
+      const st = cwState[unit];
+      const r = Number(inp.dataset.row), c = Number(inp.dataset.col), k = cwKey(r, c);
+      if (e.key === 'ArrowLeft') { e.preventDefault(); cwMoveByArrow(unit, inp, 0, -1); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); cwMoveByArrow(unit, inp, 0, 1); return; }
+      if (e.key === 'ArrowUp') { e.preventDefault(); cwMoveByArrow(unit, inp, -1, 0); return; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); cwMoveByArrow(unit, inp, 1, 0); return; }
+      if (e.key === 'Backspace' || e.key === 'Delete') {
+        e.preventDefault();
+        if (st.answers[k]) { cwCommitCell(unit, inp, '', false); return; }
+        if (e.key === 'Backspace' && st.currentWordId !== null) {
+          const cells = st.wordCells[st.currentWordId] || [];
+          const idx = cells.findIndex(([rr, cc]) => rr === r && cc === c);
+          if (idx > 0) {
+            const prevKey = cwKey(cells[idx - 1][0], cells[idx - 1][1]);
+            const prev = st.inputs[prevKey];
+            if (prev) { prev.focus({ preventScroll: true }); cwCommitCell(unit, prev, '', false); }
+          }
+        }
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (st.currentWordId !== null) {
+          const cells = st.wordCells[st.currentWordId] || [];
+          const idx = cells.findIndex(([rr, cc]) => rr === r && cc === c);
+          for (let i = idx + 1; i < cells.length; i++) {
+            const nk = cwKey(cells[i][0], cells[i][1]);
+            if (!st.answers[nk] && st.inputs[nk]) { st.inputs[nk].focus({ preventScroll: true }); break; }
+          }
+        }
+      }
+    }
+
+    function cwCounts(unit) {
+      const st = cwState[unit], data = cwData(unit);
+      let total = 0, filled = 0, correctCells = 0, correctWords = 0;
+      data.grid.forEach((row, r) => {
+        Array.from(row).forEach((ch, c) => {
+          if (ch === '.') return;
+          total++;
+          const val = st.answers[cwKey(r, c)] || '';
+          if (val) filled++;
+          if (val === ch) correctCells++;
+        });
+      });
+      data.words.forEach((w) => {
+        const ok = cwWordCells(w).every(([r, c]) => (st.answers[cwKey(r, c)] || '') === data.grid[r][c]);
+        if (ok) correctWords++;
+      });
+      return { total, filled, correctCells, correctWords, totalWords: data.words.length };
+    }
+
+    function cwUpdateStatus(unit) {
+      const el = document.getElementById('cw-status-' + unit);
+      if (!el) return;
+      const n = cwCounts(unit);
+      el.textContent = `입력 ${n.filled} / ${n.total}칸 · 완성 ${n.correctWords} / ${n.totalWords}`;
+    }
+
+    function cwSave(unit) {
+      const st = cwState[unit], data = cwData(unit);
+      try {
+        localStorage.setItem(data.storageKey, JSON.stringify({
+          answers: st.answers,
+          hinted: Array.from(st.hinted)
+        }));
+      } catch (e) {}
+    }
+
+    function cwLoad(unit) {
+      const st = cwState[unit], data = cwData(unit);
+      try {
+        const raw = localStorage.getItem(data.storageKey);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || typeof saved !== 'object') return;
+        if (saved.answers && typeof saved.answers === 'object') {
+          Object.entries(saved.answers).forEach(([k, v]) => {
+            if (typeof v === 'string' && st.inputs[k] && /[가-힣]/.test(v)) st.answers[k] = v;
+          });
+        }
+        if (Array.isArray(saved.hinted)) {
+          saved.hinted.forEach((k) => { if (typeof k === 'string' && st.cells[k]) st.hinted.add(k); });
+        }
+      } catch (e) {}
+      Object.entries(st.answers).forEach(([k, v]) => {
+        const inp = st.inputs[k];
+        if (inp) inp.value = v;
+        if (st.hinted.has(k) && st.cells[k]) st.cells[k].classList.add('cw-hinted');
+      });
+    }
+
+    function cwClearGrading(unit) {
+      const st = cwState[unit];
+      Object.values(st.cells).forEach((el) => el.classList.remove('cw-correct', 'cw-wrong', 'cw-empty'));
+      document.querySelectorAll(`#cw-interactive-${unit} .cw-clue`).forEach((b) => b.classList.remove('cw-clue-correct'));
+      const fb = cwFeedbackEl(unit);
+      if (fb) { fb.classList.add('hidden'); fb.innerHTML = ''; }
+      st.graded = false;
+    }
+
+    function cwShowFeedback(unit, html, type) {
+      const el = cwFeedbackEl(unit);
+      if (!el) return;
+      const cls = { good: 'fb-good', info: 'fb-info', warn: 'fb-warn', bad: 'fb-bad' }[type] || 'fb-info';
+      el.className = `cw-feedback no-print rounded-xl p-4 text-xs sm:text-sm font-extrabold border mb-3 ${cls}`;
+      el.innerHTML = html;
+      el.classList.remove('hidden');
+    }
+
+    function gradePuzzle(unit) {
+      const st = cwState[unit], data = cwData(unit);
+      cwClearGrading(unit);
+      let correctCells = 0, wrongCells = 0, emptyCells = 0;
+      data.grid.forEach((row, r) => {
+        Array.from(row).forEach((ch, c) => {
+          if (ch === '.') return;
+          const k = cwKey(r, c);
+          const el = st.cells[k];
+          const val = st.answers[k] || '';
+          if (!val) { el.classList.add('cw-empty'); emptyCells++; }
+          else if (val === ch) { el.classList.add('cw-correct'); correctCells++; }
+          else { el.classList.add('cw-wrong'); wrongCells++; }
+        });
+      });
+      let correctWords = 0;
+      data.words.forEach((w) => {
+        const ok = cwWordCells(w).every(([r, c]) => (st.answers[cwKey(r, c)] || '') === data.grid[r][c]);
+        if (ok) {
+          correctWords++;
+          const clue = document.querySelector(`#cw-interactive-${unit} .cw-clue[data-cw-clue="${w.id}"]`);
+          if (clue) clue.classList.add('cw-clue-correct');
+        }
+      });
+      st.graded = true;
+      const totalCells = correctCells + wrongCells + emptyCells;
+      const totalWords = data.words.length;
+      if (correctWords === totalWords) {
+        cwShowFeedback(unit,
+          `🎉 완벽 정답! 맞힌 단어 <strong>${correctWords} / ${totalWords}</strong> · 맞힌 칸 <strong>${correctCells} / ${totalCells}</strong><div class="font-medium mt-1">모든 교차 글자와 열쇠를 정확히 맞혔어요. 이 단원의 핵심 개념을 완전히 장악했어요!</div>`,
+          'good');
+      } else {
+        const sub = (wrongCells > 0)
+          ? '빨간 칸은 틀린 글자, 노란 점선 칸은 비어 있어요. 열쇠를 다시 읽고 고쳐 보세요.'
+          : (emptyCells > 0 ? '틀린 칸은 없어요! 노란 점선으로 표시된 빈칸을 채워 보세요.' : '조금만 더 다듬어 보세요.');
+        cwShowFeedback(unit,
+          `📊 맞힌 단어 <strong>${correctWords} / ${totalWords}</strong> · 맞힌 칸 <strong>${correctCells} / ${totalCells}</strong><div class="font-medium mt-1">${sub}</div>`,
+          wrongCells > 0 ? 'bad' : (emptyCells > 0 ? 'warn' : 'info'));
+      }
+      cwUpdateStatus(unit);
+    }
+
+    function hintPuzzle(unit) {
+      const st = cwState[unit], data = cwData(unit);
+      const wordCorrect = (w) => cwWordCells(w).every(([r, c]) => (st.answers[cwKey(r, c)] || '') === data.grid[r][c]);
+      let w = st.currentWordId !== null ? st.wordsById[st.currentWordId] : null;
+      if (!w || wordCorrect(w)) w = data.words.find((item) => !wordCorrect(item));
+      if (!w) {
+        cwShowFeedback(unit, '🎉 이미 모든 단어를 맞혔어요! <strong>[채점하기]</strong>를 눌러 최종 점검을 해 보세요.', 'good');
+        return;
+      }
+      const cells = st.wordCells[w.id];
+      const idx = cells.findIndex(([r, c]) => (st.answers[cwKey(r, c)] || '') !== data.grid[r][c]);
+      if (idx < 0) return;
+      const [r, c] = cells[idx];
+      const k = cwKey(r, c);
+      const ch = data.grid[r][c];
+      if (st.graded) cwClearGrading(unit);
+      st.answers[k] = ch;
+      st.hinted.add(k);
+      const inp = st.inputs[k];
+      if (inp) inp.value = ch;
+      const el = st.cells[k];
+      if (el) { el.classList.remove('cw-wrong', 'cw-empty'); el.classList.add('cw-hinted'); }
+      cwSave(unit); cwUpdateStatus(unit);
+      cwSelectWord(unit, w.id, idx, true);
+      cwShowFeedback(unit,
+        `💡 <strong>${w.no}번 ${w.dir === 'A' ? '가로' : '세로'}</strong> 열쇠의 ${idx + 1}번째 글자 <strong>‘${ch}’</strong>을(를) 채워 넣었어요.`,
+        'info');
+    }
+
+    function resetPuzzle(unit) {
+      if (!confirm('이 단원의 낱말퍼즐 입력을 모두 지우시겠습니까?')) return;
+      const st = cwState[unit], data = cwData(unit);
+      cwClearGrading(unit);
+      st.answers = {}; st.hinted = new Set();
+      st.currentWordId = null; st.activeCell = null;
+      Object.values(st.inputs).forEach((inp) => { inp.value = ''; });
+      Object.values(st.cells).forEach((el) => el.classList.remove('cw-in-word', 'cw-active', 'cw-hinted'));
+      document.querySelectorAll(`#cw-interactive-${unit} .cw-clue`).forEach((b) => b.classList.remove('cw-clue-active', 'cw-clue-correct'));
+      try { localStorage.removeItem(data.storageKey); } catch (e) {}
+      const fb = cwFeedbackEl(unit);
+      if (fb) { fb.classList.add('hidden'); fb.innerHTML = ''; }
+      cwUpdateStatus(unit);
+    }
+
+    function printPuzzle(unit) {
+      if (currentUnit !== unit || currentPage !== 7) return;
+      window.print();
+    }
+
+    function cwBuildPrintSheet(unit) {
+      const data = cwData(unit);
+      const sheet = document.getElementById('cw-print-' + unit);
+      if (!sheet) return;
+      sheet.innerHTML = '';
+
+      const head = document.createElement('div');
+      head.className = 'cw-print-head';
+      const title = document.createElement('div');
+      title.className = 'cw-print-title';
+      title.textContent = '역사를 만나다! · ' + data.title;
+      const sub = document.createElement('div');
+      sub.className = 'cw-print-sub';
+      const acrossCount = data.words.filter((w) => w.dir === 'A').length;
+      const downCount = data.words.filter((w) => w.dir === 'D').length;
+      sub.textContent = `이름: ____________________     날짜: ______월 ______일    ·    가로 ${acrossCount}개 · 세로 ${downCount}개 · 총 ${data.words.length}단어`;
+      head.appendChild(title); head.appendChild(sub);
+      sheet.appendChild(head);
+
+      const grid = document.createElement('div');
+      grid.className = 'cw-print-grid';
+      grid.style.setProperty('--cw-cols', data.cols);
+      data.grid.forEach((row, r) => {
+        Array.from(row).forEach((ch, c) => {
+          const cell = document.createElement('div');
+          cell.className = 'cw-pcell' + (ch === '.' ? ' cw-pblock' : '');
+          if (ch !== '.' && data.numgrid[r][c]) {
+            const num = document.createElement('span');
+            num.className = 'cw-pnum';
+            num.textContent = data.numgrid[r][c];
+            cell.appendChild(num);
+          }
+          grid.appendChild(cell);
+        });
+      });
+      sheet.appendChild(grid);
+
+      const clues = document.createElement('div');
+      clues.className = 'cw-print-clues';
+      [['A', '가로 열쇠'], ['D', '세로 열쇠']].forEach(([dir, label]) => {
+        const col = document.createElement('div');
+        col.className = 'cw-print-clue-col';
+        const h3 = document.createElement('h3');
+        h3.textContent = label;
+        col.appendChild(h3);
+        data.words.filter((w) => w.dir === dir).sort((a, b) => a.no - b.no || a.id - b.id).forEach((w) => {
+          const line = document.createElement('div');
+          line.className = 'cw-print-clue';
+          const no = document.createElement('b');
+          no.textContent = w.no + '.';
+          const span = document.createElement('span');
+          span.textContent = w.clue;
+          line.appendChild(no); line.appendChild(span);
+          col.appendChild(line);
+        });
+        clues.appendChild(col);
+      });
+      sheet.appendChild(clues);
+    }
+
+    function initCrossword(unit) {
+      const st = cwState[unit];
+      if (st.rendered) return;
+      cwRender(unit);
+      cwLoad(unit);
+      cwBuildPrintSheet(unit);
+      cwUpdateStatus(unit);
+    }
+
+    initCrossword(1);
+    initCrossword(2);
     renderQuiz(1);
     renderQuiz(2);
     loadDebate(1);
