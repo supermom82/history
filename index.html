@@ -109,6 +109,52 @@
     .cw-cell.cw-empty { outline: 2px dashed #d97706; outline-offset: -3px; }
     .cw-cell.cw-hinted input { color: #1d4ed8; }
 
+    /* 단어 단위 입력 패널 (한글 IME 안전 입력) */
+    .cw-panel {
+      position: sticky;
+      top: 58px;
+      z-index: 25;
+      background: #fffdf5;
+      border: 2px solid #d97706;
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, .08);
+    }
+    @media (min-width: 640px) { .cw-panel { top: 70px; padding: 12px 14px; } }
+    .cw-panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 8px; }
+    .cw-panel-badge {
+      flex: 0 0 auto; font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 6px;
+      background: #e2e8f0; color: #334155;
+    }
+    .cw-panel-badge-across { background: #dbeafe; color: #1e40af; }
+    .cw-panel-badge-down { background: #ede9fe; color: #5b21b6; }
+    .cw-panel-clue { font-size: 12px; line-height: 1.45; font-weight: 700; color: #1e293b; min-width: 0; }
+    .cw-panel-empty .cw-panel-clue { color: #64748b; font-weight: 600; }
+    .cw-panel-form { display: flex; gap: 8px; align-items: stretch; }
+    .cw-word-input {
+      flex: 1 1 auto; min-width: 0;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; background: #fff;
+      padding: 10px 12px;
+      font-family: 'Noto Sans KR', sans-serif; font-size: 16px; font-weight: 800; color: #0f172a;
+      outline: none;
+    }
+    .cw-word-input:focus { border-color: #d97706; box-shadow: 0 0 0 3px rgba(245, 158, 11, .22); }
+    .cw-word-input:disabled { background: #f1f5f9; color: #94a3b8; }
+    .cw-word-input::placeholder { color: #94a3b8; font-weight: 600; font-size: 14px; }
+    .cw-word-submit {
+      flex: 0 0 auto;
+      background: #1b2a4a; color: #fff; border: 0; border-radius: 10px;
+      padding: 10px 18px; font-size: 14px; font-weight: 900; cursor: pointer;
+    }
+    .cw-word-submit:hover { background: #334155; }
+    .cw-word-submit:disabled { opacity: .45; cursor: default; }
+    .cw-panel-msg { margin-top: 6px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #64748b; }
+    .cw-panel-msg:empty { display: none; }
+    .cw-panel-msg.ok { color: #047857; }
+    .cw-panel-msg.warn { color: #b45309; }
+    .cw-cell:not(.cw-block) { cursor: pointer; }
+    .cw-cell:not(.cw-block) input { pointer-events: none; }
+
     .cw-clues-wrap { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 640px) { .cw-clues-wrap { grid-template-columns: 1fr 1fr; } }
     .cw-clue-col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; }
@@ -247,8 +293,10 @@
       body.print-page7 #mask-bar { display: none !important; }
       body.print-page7 #print-area { display: none !important; }
       body.print-page7 .no-print,
+      body.print-page7 .cw-panel,
       body.print-page7 .cw-interactive,
       body.print-page7 .cw-toolbar { display: none !important; }
+      .cw-panel { display: none !important; }
       body.print-page7 #page-7 > div > :not(.cw-print-sheet),
       body.print-page7 #u2-page-7 > div > :not(.cw-print-sheet) { display: none !important; }
       body.print-page7 .cw-print-sheet { display: block !important; width: 100%; color: #0f172a; }
@@ -1265,7 +1313,7 @@
           아관파천, 교차 낱말퍼즐로 완성하기
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed bg-stone-50 p-4 rounded-xl border border-stone-200 mb-4">
-          배경·원인·인물·결과를 떠올리며 가로와 세로 열쇠를 풀어 보세요. 열쇠를 누르면 해당 단어의 첫 칸으로 이동하고, 입력한 내용은 이 기기에 자동 저장됩니다.
+          배경·원인·인물·결과를 떠올리며 가로와 세로 열쇠를 풀어 보세요. 격자 칸이나 열쇠를 누르면 위의 입력창에 단어를 통째로 입력할 수 있고, 입력한 내용은 이 기기에 자동 저장됩니다.
         </p>
         <div class="cw-toolbar no-print flex flex-wrap items-center gap-2 mb-3">
           <button type="button" onclick="gradePuzzle(1)" class="bg-[#1b2a4a] hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">✅ 채점하기</button>
@@ -2227,7 +2275,7 @@
           을사늑약, 교차 낱말퍼즐로 완성하기
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed bg-stone-50 p-4 rounded-xl border border-stone-200 mb-4">
-          국제 정세·강제 체결·저항·결과를 떠올리며 가로와 세로 열쇠를 풀어 보세요. 열쇠를 누르면 해당 단어의 첫 칸으로 이동하고, 입력한 내용은 이 기기에 자동 저장됩니다.
+          국제 정세·강제 체결·저항·결과를 떠올리며 가로와 세로 열쇠를 풀어 보세요. 격자 칸이나 열쇠를 누르면 위의 입력창에 단어를 통째로 입력할 수 있고, 입력한 내용은 이 기기에 자동 저장됩니다.
         </p>
         <div class="cw-toolbar no-print flex flex-wrap items-center gap-2 mb-3">
           <button type="button" onclick="gradePuzzle(2)" class="bg-[#1b2a4a] hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">✅ 채점하기</button>
@@ -3056,7 +3104,9 @@
       return {
         answers: {}, hinted: new Set(), currentWordId: null, currentDir: 'A',
         activeCell: null, graded: false, inputs: {}, cells: {},
-        wordsById: {}, wordsByCell: {}, wordCells: {}, rendered: false
+        wordsById: {}, wordsByCell: {}, wordCells: {}, rendered: false,
+        composing: false, lastCommitAt: 0, panel: null, panelBadge: null,
+        panelClue: null, panelMsg: null, wordInput: null, wordSubmit: null
       };
     }
     const cwState = { 1: cwEmptyState(), 2: cwEmptyState() };
@@ -3083,6 +3133,75 @@
         });
       });
 
+      const panel = document.createElement('div');
+      panel.className = 'cw-panel no-print cw-panel-empty';
+      panel.id = 'cw-panel-' + unit;
+      const panelHead = document.createElement('div');
+      panelHead.className = 'cw-panel-head';
+      const badge = document.createElement('span');
+      badge.className = 'cw-panel-badge';
+      badge.id = 'cw-panel-badge-' + unit;
+      const clueText = document.createElement('span');
+      clueText.className = 'cw-panel-clue';
+      clueText.id = 'cw-panel-clue-' + unit;
+      panelHead.appendChild(badge);
+      panelHead.appendChild(clueText);
+      panel.appendChild(panelHead);
+
+      const form = document.createElement('form');
+      form.className = 'cw-panel-form';
+      form.id = 'cw-panel-form-' + unit;
+      form.autocomplete = 'off';
+      form.noValidate = true;
+      const wordInput = document.createElement('input');
+      wordInput.type = 'text';
+      wordInput.id = 'cw-word-input-' + unit;
+      wordInput.className = 'cw-word-input';
+      wordInput.placeholder = '먼저 단어를 선택하세요';
+      wordInput.autocomplete = 'off';
+      wordInput.autocapitalize = 'off';
+      wordInput.spellcheck = false;
+      wordInput.setAttribute('enterkeyhint', 'done');
+      wordInput.setAttribute('aria-label', '선택한 단어의 정답 입력');
+      wordInput.disabled = true;
+      const submitBtn = document.createElement('button');
+      submitBtn.type = 'submit';
+      submitBtn.className = 'cw-word-submit';
+      submitBtn.id = 'cw-word-submit-' + unit;
+      submitBtn.textContent = '입력';
+      submitBtn.disabled = true;
+      form.appendChild(wordInput);
+      form.appendChild(submitBtn);
+      panel.appendChild(form);
+
+      const msg = document.createElement('div');
+      msg.className = 'cw-panel-msg';
+      msg.id = 'cw-panel-msg-' + unit;
+      panel.appendChild(msg);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (st.composing) return;
+        cwCommitWord(unit);
+      });
+      wordInput.addEventListener('compositionstart', () => { st.composing = true; });
+      wordInput.addEventListener('compositionend', () => {
+        st.composing = false;
+        cwTryAutoCommitWord(unit);
+      });
+      wordInput.addEventListener('input', (e) => {
+        if (e.isComposing || st.composing) return;
+        cwTryAutoCommitWord(unit);
+      });
+
+      st.panel = panel;
+      st.panelBadge = badge;
+      st.panelClue = clueText;
+      st.panelMsg = msg;
+      st.wordInput = wordInput;
+      st.wordSubmit = submitBtn;
+      root.appendChild(panel);
+
       const grid = document.createElement('div');
       grid.className = 'cw-grid';
       grid.id = 'cw-grid-' + unit;
@@ -3108,29 +3227,14 @@
           }
           const inp = document.createElement('input');
           inp.type = 'text';
-          inp.inputMode = 'text';
-          inp.maxLength = 2;
+          inp.readOnly = true;
+          inp.tabIndex = -1;
           inp.autocomplete = 'off';
           inp.autocapitalize = 'off';
           inp.spellcheck = false;
           inp.dataset.row = r; inp.dataset.col = c;
-          inp.dataset.composing = '0';
           inp.setAttribute('aria-label', `낱말퍼즐 ${r + 1}행 ${c + 1}열`);
-          inp.addEventListener('focus', () => cwOnCellFocus(unit, r, c));
-          inp.addEventListener('compositionstart', () => { inp.dataset.composing = '1'; });
-          inp.addEventListener('compositionend', (e) => {
-            inp.dataset.composing = '0';
-            inp.dataset.justComposed = '1';
-            const val = (e.data && e.data.length) ? e.data : inp.value;
-            cwCommitCell(unit, inp, val, true);
-            setTimeout(() => { inp.dataset.justComposed = '0'; }, 120);
-          });
-          inp.addEventListener('input', (e) => {
-            if (inp.dataset.composing === '1' || e.isComposing) return;
-            if (inp.dataset.justComposed === '1') return;
-            cwCommitCell(unit, inp, inp.value, true);
-          });
-          inp.addEventListener('keydown', (e) => cwCellKeydown(unit, e, inp));
+          cell.addEventListener('click', () => cwOnCellClick(unit, r, c));
           cell.appendChild(inp);
           grid.appendChild(cell);
           const k = cwKey(r, c);
@@ -3172,6 +3276,7 @@
       });
       root.appendChild(cluesWrap);
       st.rendered = true;
+      cwUpdatePanel(unit);
     }
 
     function cwApplyHighlight(unit) {
@@ -3192,135 +3297,158 @@
       }
     }
 
+    function cwHangulChars(raw) {
+      return Array.from(String(raw || '')).filter((ch) => ch >= '가' && ch <= '힣');
+    }
+
+    function cwSetPanelMsg(unit, text, kind) {
+      const st = cwState[unit];
+      if (!st.panelMsg) return;
+      st.panelMsg.textContent = text || '';
+      st.panelMsg.className = 'cw-panel-msg' + (kind ? ' ' + kind : '');
+    }
+
+    function cwUpdatePanel(unit) {
+      const st = cwState[unit];
+      if (!st.panel) return;
+      const w = st.currentWordId !== null ? st.wordsById[st.currentWordId] : null;
+      if (!w) {
+        st.panel.classList.add('cw-panel-empty');
+        st.panelBadge.className = 'cw-panel-badge';
+        st.panelBadge.textContent = '단어 선택';
+        st.panelClue.textContent = '격자 칸이나 가로·세로 열쇠를 눌러 입력할 단어를 고르세요.';
+        st.wordInput.disabled = true;
+        st.wordInput.value = '';
+        st.wordInput.placeholder = '먼저 단어를 선택하세요';
+        st.wordSubmit.disabled = true;
+        return;
+      }
+      st.panel.classList.remove('cw-panel-empty');
+      const dirLabel = w.dir === 'A' ? '가로' : '세로';
+      st.panelBadge.className = 'cw-panel-badge ' + (w.dir === 'A' ? 'cw-panel-badge-across' : 'cw-panel-badge-down');
+      st.panelBadge.textContent = `${w.no}번 ${dirLabel} · ${w.answer.length}글자`;
+      st.panelClue.textContent = w.clue;
+      st.wordInput.disabled = false;
+      st.wordSubmit.disabled = false;
+      st.wordInput.placeholder = `정답 단어를 입력하세요 (${w.answer.length}글자)`;
+    }
+
     function cwSelectWord(unit, wordId, cellIndex = null, focus = false) {
       const st = cwState[unit];
       const w = st.wordsById[wordId];
       if (!w) return;
+      const changed = st.currentWordId !== wordId;
       st.currentWordId = wordId;
       st.currentDir = w.dir;
       const cells = st.wordCells[wordId];
       let target = cells[0];
       if (typeof cellIndex === 'number' && cells[cellIndex]) target = cells[cellIndex];
-      else {
+      else if (changed) {
         const firstEmpty = cells.find(([r, c]) => !st.answers[cwKey(r, c)]);
         if (firstEmpty) target = firstEmpty;
+      } else if (st.activeCell) {
+        const [ar, ac] = st.activeCell.split(',').map(Number);
+        const same = cells.find(([r, c]) => r === ar && c === ac);
+        if (same) target = same;
       }
       st.activeCell = cwKey(target[0], target[1]);
+      st.wordInput.value = '';
+      cwSetPanelMsg(unit, '', '');
       cwApplyHighlight(unit);
+      cwUpdatePanel(unit);
       if (focus) {
-        const inp = st.inputs[st.activeCell];
-        if (inp) {
-          inp.focus({ preventScroll: true });
-          inp.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+        const wi = st.wordInput;
+        if (wi && !wi.disabled) {
+          wi.focus({ preventScroll: true });
+          const rect = st.panel.getBoundingClientRect();
+          const headerOffset = window.innerWidth >= 640 ? 72 : 60;
+          if (rect.top < headerOffset || rect.bottom > window.innerHeight) {
+            st.panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
         }
       }
     }
 
-    function cwOnCellFocus(unit, r, c) {
+    function cwOnCellClick(unit, r, c) {
       const st = cwState[unit];
       const k = cwKey(r, c);
-      st.activeCell = k;
       const ids = st.wordsByCell[k] || [];
-      const curInCell = st.currentWordId !== null && ids.includes(st.currentWordId);
-      if (!curInCell && ids.length) {
-        let pick = ids.find((id) => st.wordsById[id].dir === st.currentDir);
+      if (!ids.length) return;
+      let pick;
+      if (st.activeCell === k && ids.length > 1 && ids.includes(st.currentWordId)) {
+        pick = ids[(ids.indexOf(st.currentWordId) + 1) % ids.length];
+      } else if (st.currentWordId !== null && ids.includes(st.currentWordId)) {
+        pick = st.currentWordId;
+      } else {
+        pick = ids.find((id) => st.wordsById[id].dir === st.currentDir);
         if (pick === undefined) pick = ids[0];
-        st.currentWordId = pick;
-        st.currentDir = st.wordsById[pick].dir;
       }
+      const cells = st.wordCells[pick];
+      const idx = cells.findIndex(([rr, cc]) => rr === r && cc === c);
+      cwSelectWord(unit, pick, idx >= 0 ? idx : null, true);
+    }
+
+    function cwApplyWord(unit, w, chars) {
+      const st = cwState[unit], data = cwData(unit);
+      const cells = st.wordCells[w.id];
+      cells.forEach(([r, c], i) => {
+        const k = cwKey(r, c);
+        const ch = chars[i] || '';
+        const inp = st.inputs[k];
+        if (inp) inp.value = ch;
+        if (ch) st.answers[k] = ch; else delete st.answers[k];
+        const el = st.cells[k];
+        if (el) {
+          el.classList.remove('cw-correct', 'cw-wrong', 'cw-empty');
+          if (ch && ch === data.grid[r][c]) {
+            if (st.hinted.has(k)) el.classList.add('cw-hinted');
+          } else {
+            st.hinted.delete(k);
+            el.classList.remove('cw-hinted');
+          }
+        }
+      });
+    }
+
+    function cwCommitWord(unit) {
+      const st = cwState[unit];
+      if (st.composing) return;
+      const w = st.currentWordId !== null ? st.wordsById[st.currentWordId] : null;
+      if (!w) {
+        cwSetPanelMsg(unit, '먼저 격자 칸이나 열쇠를 눌러 단어를 선택해 주세요.', 'warn');
+        return;
+      }
+      const chars = cwHangulChars(st.wordInput.value);
+      const len = w.answer.length;
+      if (!chars.length) {
+        if (Date.now() - (st.lastCommitAt || 0) < 900) return;
+        cwSetPanelMsg(unit, '한글 단어를 입력해 주세요.', 'warn');
+        st.wordInput.focus({ preventScroll: true });
+        return;
+      }
+      if (chars.length !== len) {
+        cwSetPanelMsg(unit, `이 열쇠는 ${len}글자예요. 지금 ${chars.length}글자 입력했어요.`, 'warn');
+        st.wordInput.focus({ preventScroll: true });
+        return;
+      }
+      if (st.graded) cwClearGrading(unit);
+      cwApplyWord(unit, w, chars);
+      st.wordInput.value = '';
+      st.lastCommitAt = Date.now();
+      cwSave(unit);
+      cwUpdateStatus(unit);
+      cwUpdatePanel(unit);
+      cwSetPanelMsg(unit, `${w.no}번 ${w.dir === 'A' ? '가로' : '세로'} 단어를 격자에 채웠어요. 고치려면 다시 입력하세요.`, 'ok');
       cwApplyHighlight(unit);
     }
 
-    function cwMoveByArrow(unit, inp, dr, dc) {
-      const data = cwData(unit), st = cwState[unit];
-      let r = Number(inp.dataset.row) + dr, c = Number(inp.dataset.col) + dc;
-      while (r >= 0 && r < data.rows && c >= 0 && c < data.cols) {
-        const k = cwKey(r, c);
-        if (st.inputs[k]) { st.inputs[k].focus({ preventScroll: true }); return; }
-        r += dr; c += dc;
-      }
-    }
-
-    function cwMoveToNextInWord(unit, inp) {
+    function cwTryAutoCommitWord(unit) {
       const st = cwState[unit];
-      const r = Number(inp.dataset.row), c = Number(inp.dataset.col), k = cwKey(r, c);
-      const ids = st.wordsByCell[k] || [];
-      if (st.currentWordId === null || !ids.includes(st.currentWordId)) {
-        if (ids.length) {
-          let pick = ids.find((id) => st.wordsById[id].dir === st.currentDir);
-          if (pick === undefined) pick = ids[0];
-          st.currentWordId = pick;
-          st.currentDir = st.wordsById[pick].dir;
-          st.activeCell = k;
-          cwApplyHighlight(unit);
-        }
-      }
-      if (st.currentWordId !== null) {
-        const cells = st.wordCells[st.currentWordId] || [];
-        const idx = cells.findIndex(([rr, cc]) => rr === r && cc === c);
-        if (idx >= 0 && idx + 1 < cells.length) {
-          const nextKey = cwKey(cells[idx + 1][0], cells[idx + 1][1]);
-          const next = st.inputs[nextKey];
-          if (next) next.focus({ preventScroll: true });
-        }
-      }
-    }
-
-    function cwCommitCell(unit, inp, raw, shouldMove) {
-      const st = cwState[unit], data = cwData(unit);
-      const r = Number(inp.dataset.row), c = Number(inp.dataset.col), k = cwKey(r, c);
-      const chars = Array.from(String(raw || '')).filter((ch) => ch >= '가' && ch <= '힣');
-      const ch = chars.length ? chars[chars.length - 1] : '';
-      inp.value = ch;
-      if (ch) st.answers[k] = ch; else delete st.answers[k];
-      const el = st.cells[k];
-      if (el) {
-        el.classList.remove('cw-correct', 'cw-wrong', 'cw-empty');
-        if (ch === data.grid[r][c]) {
-          if (st.hinted.has(k)) el.classList.add('cw-hinted');
-        } else {
-          st.hinted.delete(k);
-          el.classList.remove('cw-hinted');
-        }
-      }
-      if (st.graded) cwClearGrading(unit);
-      cwSave(unit); cwUpdateStatus(unit);
-      if (shouldMove && ch) cwMoveToNextInWord(unit, inp);
-    }
-
-    function cwCellKeydown(unit, e, inp) {
-      if (e.isComposing || e.key === 'Process' || inp.dataset.composing === '1') return;
-      const st = cwState[unit];
-      const r = Number(inp.dataset.row), c = Number(inp.dataset.col), k = cwKey(r, c);
-      if (e.key === 'ArrowLeft') { e.preventDefault(); cwMoveByArrow(unit, inp, 0, -1); return; }
-      if (e.key === 'ArrowRight') { e.preventDefault(); cwMoveByArrow(unit, inp, 0, 1); return; }
-      if (e.key === 'ArrowUp') { e.preventDefault(); cwMoveByArrow(unit, inp, -1, 0); return; }
-      if (e.key === 'ArrowDown') { e.preventDefault(); cwMoveByArrow(unit, inp, 1, 0); return; }
-      if (e.key === 'Backspace' || e.key === 'Delete') {
-        e.preventDefault();
-        if (st.answers[k]) { cwCommitCell(unit, inp, '', false); return; }
-        if (e.key === 'Backspace' && st.currentWordId !== null) {
-          const cells = st.wordCells[st.currentWordId] || [];
-          const idx = cells.findIndex(([rr, cc]) => rr === r && cc === c);
-          if (idx > 0) {
-            const prevKey = cwKey(cells[idx - 1][0], cells[idx - 1][1]);
-            const prev = st.inputs[prevKey];
-            if (prev) { prev.focus({ preventScroll: true }); cwCommitCell(unit, prev, '', false); }
-          }
-        }
-        return;
-      }
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        if (st.currentWordId !== null) {
-          const cells = st.wordCells[st.currentWordId] || [];
-          const idx = cells.findIndex(([rr, cc]) => rr === r && cc === c);
-          for (let i = idx + 1; i < cells.length; i++) {
-            const nk = cwKey(cells[i][0], cells[i][1]);
-            if (!st.answers[nk] && st.inputs[nk]) { st.inputs[nk].focus({ preventScroll: true }); break; }
-          }
-        }
-      }
+      if (st.composing) return;
+      const w = st.currentWordId !== null ? st.wordsById[st.currentWordId] : null;
+      if (!w || !st.wordInput || st.wordInput.disabled) return;
+      const chars = cwHangulChars(st.wordInput.value);
+      if (chars.length === w.answer.length) cwCommitWord(unit);
     }
 
     function cwCounts(unit) {
@@ -3483,6 +3611,9 @@
       try { localStorage.removeItem(data.storageKey); } catch (e) {}
       const fb = cwFeedbackEl(unit);
       if (fb) { fb.classList.add('hidden'); fb.innerHTML = ''; }
+      if (st.wordInput) st.wordInput.value = '';
+      cwUpdatePanel(unit);
+      cwSetPanelMsg(unit, '', '');
       cwUpdateStatus(unit);
     }
 
