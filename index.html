@@ -3699,6 +3699,16 @@
     updateCwStickyOffset();
     window.addEventListener('resize', updateCwStickyOffset);
     window.addEventListener('load', updateCwStickyOffset);
+    (function observeCwHeader() {
+      const headerEl = document.querySelector('header');
+      if (!headerEl) return;
+      if (window.ResizeObserver) {
+        new ResizeObserver(updateCwStickyOffset).observe(headerEl);
+      }
+      updateCwStickyOffset();
+      setTimeout(updateCwStickyOffset, 300);
+      setTimeout(updateCwStickyOffset, 1200);
+    })();
 
     initCrossword(1);
     initCrossword(2);
