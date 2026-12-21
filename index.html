@@ -112,7 +112,7 @@
     /* 단어 단위 입력 패널 (한글 IME 안전 입력) */
     .cw-panel {
       position: sticky;
-      top: 58px;
+      top: calc(var(--cw-header-h, 0px) + 8px);
       z-index: 25;
       background: #fffdf5;
       border: 2px solid #d97706;
@@ -120,7 +120,7 @@
       padding: 10px 12px;
       box-shadow: 0 6px 16px rgba(15, 23, 42, .08);
     }
-    @media (min-width: 640px) { .cw-panel { top: 70px; padding: 12px 14px; } }
+    @media (min-width: 640px) { .cw-panel { padding: 12px 14px; } }
     .cw-panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 8px; }
     .cw-panel-badge {
       flex: 0 0 auto; font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 6px;
@@ -3361,8 +3361,8 @@
         if (wi && !wi.disabled) {
           wi.focus({ preventScroll: true });
           const rect = st.panel.getBoundingClientRect();
-          const headerOffset = window.innerWidth >= 640 ? 72 : 60;
-          if (rect.top < headerOffset || rect.bottom > window.innerHeight) {
+          const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cw-header-h')) || 0;
+          if (rect.top < headerH + 4 || rect.bottom > window.innerHeight) {
             st.panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
           }
         }
@@ -3690,6 +3690,15 @@
       cwBuildPrintSheet(unit);
       cwUpdateStatus(unit);
     }
+
+    function updateCwStickyOffset() {
+      const header = document.querySelector('header');
+      const h = header ? Math.round(header.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty('--cw-header-h', h + 'px');
+    }
+    updateCwStickyOffset();
+    window.addEventListener('resize', updateCwStickyOffset);
+    window.addEventListener('load', updateCwStickyOffset);
 
     initCrossword(1);
     initCrossword(2);
