@@ -3181,18 +3181,18 @@
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        if (st.composing) return;
+        // 사용자가 입력 버튼·Enter(완료)를 누른 이때만 단어를 격자에 채운다.
+        // 조합 중이던 마지막 글자까지 확정된 값으로 판정하도록 조합을 먼저 끝낸다.
+        if (st.composing) {
+          st.composing = false;
+          try { wordInput.blur(); } catch (_) {}
+          setTimeout(() => cwCommitWord(unit), 0);
+          return;
+        }
         cwCommitWord(unit);
       });
       wordInput.addEventListener('compositionstart', () => { st.composing = true; });
-      wordInput.addEventListener('compositionend', () => {
-        st.composing = false;
-        cwTryAutoCommitWord(unit);
-      });
-      wordInput.addEventListener('input', (e) => {
-        if (e.isComposing || st.composing) return;
-        cwTryAutoCommitWord(unit);
-      });
+      wordInput.addEventListener('compositionend', () => { st.composing = false; });
 
       st.panel = panel;
       st.panelBadge = badge;
@@ -3412,7 +3412,6 @@
 
     function cwCommitWord(unit) {
       const st = cwState[unit];
-      if (st.composing) return;
       const w = st.currentWordId !== null ? st.wordsById[st.currentWordId] : null;
       if (!w) {
         cwSetPanelMsg(unit, '먼저 격자 칸이나 열쇠를 눌러 단어를 선택해 주세요.', 'warn');
@@ -3440,15 +3439,6 @@
       cwUpdatePanel(unit);
       cwSetPanelMsg(unit, `${w.no}번 ${w.dir === 'A' ? '가로' : '세로'} 단어를 격자에 채웠어요. 고치려면 다시 입력하세요.`, 'ok');
       cwApplyHighlight(unit);
-    }
-
-    function cwTryAutoCommitWord(unit) {
-      const st = cwState[unit];
-      if (st.composing) return;
-      const w = st.currentWordId !== null ? st.wordsById[st.currentWordId] : null;
-      if (!w || !st.wordInput || st.wordInput.disabled) return;
-      const chars = cwHangulChars(st.wordInput.value);
-      if (chars.length === w.answer.length) cwCommitWord(unit);
     }
 
     function cwCounts(unit) {
